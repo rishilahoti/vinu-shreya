@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vinamra &amp; Shreya's Wedding Ride</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
+<style>
+/* Layout: one fixed screen. A cream watercolour map (the invite's own art) scrolls under a car on a winding path;
+   each function card opens out of its pin. Single look, matching the printed invite, so colours are explicit. */
+:root{
+  --page:#fbf5e5;      /* cream baked into the PDF art */
+  --paper:#fefaee;
+  --ink:#3b3920;       /* olive ink */
+  --ink-soft:#4c412d;
+  --gold:#a6824f;
+  --gold-light:#d9c49a;
+  --gold-ink:#7f6032;  /* deeper gold for small text, so it holds up on phones */
+  --sindoor:#6e4330;
+  --shadow:rgba(78,66,30,.16);
+  --f-display:"Cinzel Decorative","Cinzel","Trajan Pro",Georgia,serif;
+  --f-text:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --f-deva:"Noto Serif Devanagari","Tiro Devanagari Hindi","Mangal",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{background:var(--page)}
+body{background:var(--page);color:var(--ink);font-family:var(--f-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#root{height:100%}
+p{margin:0}
+button{font-family:var(--f-text)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.scene{position:fixed;inset:0;overflow:hidden;background:var(--page)}
+.world{position:absolute;top:0;left:0;right:0;margin:0 auto;width:min(100%,480px);will-change:transform}
+.world svg{display:block;width:100%;height:auto;overflow:visible}
+.tint-layer{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+.tint-morning{background:linear-gradient(180deg,rgba(255,236,205,.18),rgba(255,236,205,0) 60%)}
+.tint-afternoon{background:linear-gradient(180deg,rgba(242,196,120,.22),rgba(242,196,120,.08))}
+.tint-night{background:linear-gradient(180deg,rgba(62,52,118,.34),rgba(110,31,42,.16))}
+.tint-midday{background:linear-gradient(180deg,rgba(255,232,190,.14),rgba(255,232,190,.04))}
+
+.svgLabel{fill:var(--ink);font:700 14px var(--f-display)}
+.svgSub{fill:var(--gold-ink);font:italic 700 14px var(--f-text);font-variant-numeric:tabular-nums}
+.svgVenue{fill:var(--ink);font:700 13px var(--f-display)}
+.pinNum{fill:var(--ink);font:700 13px var(--f-display)}
+.pin{cursor:pointer;outline:none}
+.pin:focus-visible .plabel{stroke:var(--ink);stroke-width:2}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.8);opacity:0}}
+
+/* HUD */
+.hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(180deg,rgba(251,245,229,.96),rgba(251,245,229,.75) 65%,rgba(251,245,229,0));pointer-events:none}
+.mono{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
+.mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:18px}
+.dots{display:flex;gap:6px}
+.dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background .3s,transform .3s}
+.dots .d.on{background:var(--gold)}
+.dots .d.cur{transform:scale(1.35)}
+
+/* shared type */
+.eyebrow{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.22em;padding-left:.22em;font-size:13.5px;line-height:1.3}
+.italic{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--ink-soft);font-size:19px;line-height:1.36}
+.name{font-family:var(--f-display);font-weight:400;color:var(--ink);line-height:1.12;text-wrap:balance;margin:0}
+.name.couple{font-weight:700;font-size:clamp(25px,7.6vw,30px)}
+.name.sm{font-weight:700;font-size:17px}
+.and{font-family:var(--f-text);font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;font-size:13px;font-weight:700;color:var(--gold-ink);margin:4px 0}
+.hint{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16.5px}
+button.primary{flex:1;font-weight:700;font-size:18px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
+button.ghost{font-weight:600;font-size:17px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
+button.primary:active,button.ghost:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* cover: Shri Ganesh, as card 1 of the invite */
+.cover{position:fixed;inset:0;z-index:20;background:var(--page);display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(12px,env(safe-area-inset-left,0px))}
+.card{position:relative;display:block;width:min(100%,calc((100dvh - 24px) * .5625),460px);aspect-ratio:9/16;background:var(--page);
+  border-radius:3.2cqw;overflow:hidden;container-type:inline-size;border:0;padding:0;cursor:pointer;color:inherit;
+  box-shadow:0 1px 2px var(--shadow),0 14px 34px -14px var(--shadow)}
+.card .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;animation:grow 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scale(1.08)}to{transform:scale(1)}}
+.center{position:absolute;left:0;right:0;text-align:center;display:block}
+.c1 .om{top:8.4%;font-family:var(--f-deva);font-weight:600;color:var(--sindoor);font-size:max(18px,5.4cqw);animation:word 1.1s ease both}
+.c1 .shloka{top:14.9%;font-family:var(--f-deva);font-weight:500;color:var(--sindoor);font-size:max(14px,4.1cqw);line-height:1.62;padding:0 9cqw}
+.c1 .w{display:inline-block;animation:word 1s ease both;white-space:pre}
+@keyframes word{from{opacity:0;filter:blur(2px);transform:translateY(1.5cqw)}to{opacity:1;filter:none;transform:none}}
+.tapcue{bottom:4%;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-text);font-style:italic;font-weight:700;color:var(--ink);font-size:max(16px,4.6cqw);
+  background:rgba(254,250,238,.92);border:1px solid var(--gold-light);border-radius:999px;padding:.35em 1.1em .45em;box-shadow:0 4px 14px -6px var(--shadow)}
+.tapcue i{display:inline-block;vertical-align:middle;width:7px;height:7px;border-radius:50%;background:var(--gold);margin:0 .55em .12em 0;animation:dot 1.8s ease-in-out infinite}
+.tapcue{text-shadow:0 0 6px #fefaee,0 0 12px #fefaee}
+@keyframes dot{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.5);opacity:.45}}
+
+/* invitation sheet */
+.sheetWrap{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;pointer-events:none}
+.sheetInner{width:100%;max-width:480px;pointer-events:auto}
+.sheet{background:var(--paper) url(img/scroll-paper.png) repeat-y top left/100% auto;border-radius:22px 22px 0 0;border-top:1px solid var(--gold);
+  box-shadow:0 -10px 30px -8px var(--shadow);display:flex;flex-direction:column;max-height:62vh;max-height:62dvh}
+.sheetScroll{overflow-y:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:18px max(22px,env(safe-area-inset-right,0px)) 10px max(22px,env(safe-area-inset-left,0px))}
+.sheet .logo{width:88px;height:auto;margin-bottom:4px}
+.sheet .italic{font-size:18px;margin:4px 0}
+.datepill{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink);font-size:18px;border:1px solid var(--gold-light);border-radius:999px;padding:4px 14px;background:#fffaf0}
+.venue{font-weight:600;color:var(--ink);font-size:18px;line-height:1.35;margin-top:6px}
+.blessings{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--gold-light);width:100%;display:flex;flex-direction:column;align-items:center}
+.pair-gap{display:block;width:44px;border-top:1px solid var(--gold);opacity:.55;margin:12px auto}
+.sheetActions{display:flex;flex-direction:column;align-items:center;gap:6px;border-top:1px solid rgba(166,130,79,.25);
+  padding:12px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(20px,env(safe-area-inset-left,0px))}
+.sheetActions .primary{width:100%}
+
+/* stop: the function card opens from its pin */
+.stopLayer{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;align-items:stretch;
+  background:radial-gradient(120% 80% at 50% 40%,#f7efdb 0%,#efe3c6 100%)}
+.stopInner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;max-width:520px;height:100%;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
+.fnWrap{width:min(100%,calc((100dvh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px);flex:none}
+.actions{display:flex;gap:10px;width:100%;max-width:min(100%,470px)}
+.stopTag{margin:0;background:rgba(254,250,238,.94);border:1px solid var(--gold-light);border-radius:999px;padding:3px 12px 3px calc(12px + .22em);font-size:12.5px}
+
+/* function card, from the invite */
+.fn{position:relative;width:100%;aspect-ratio:9/16;border-radius:3.2cqw;overflow:hidden;background:var(--page);
+  container-type:inline-size;box-shadow:0 1px 2px var(--shadow),0 18px 36px -14px rgba(78,66,30,.35);text-align:center}
+.fn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.fn .col{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
+.fn .fname{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:max(22px,9.4cqw);line-height:1.05;text-wrap:balance;margin:1cqw 0}
+.fn .fdate{font-family:var(--f-display);font-weight:700;color:var(--gold-ink);font-size:max(22px,9cqw);line-height:1}
+.fn .fdate sup{font-size:.55em;vertical-align:.55em;margin-left:.05em}
+.fn .fday{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;font-size:max(11.5px,4.2cqw);margin-top:-1cqw}
+.fn .ftime{font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:max(15px,5.8cqw);line-height:1.15}
+.fn .fvenue{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--ink-soft);font-size:max(14.5px,5.4cqw);line-height:1.25;text-wrap:balance}
+.f1 .col{left:3%;width:55%;top:20%}
+.f2 .col{left:8%;width:84%;top:34%}
+.f3 .col{left:37%;width:57%;top:16%}
+.f4 .col{left:37%;width:60%;top:16%}
+.f6 .col{left:5%;width:60%;top:24%}
+.f5 .col{left:14%;width:72%;top:30%}
+.fn .layer{position:absolute;inset:auto;height:auto;object-fit:contain;max-width:none}
+.fn .layer.bells{top:0;width:13%}
+.fn .layer.bells.l{left:6%}
+.fn .layer.bells.r{right:6%}
+.fn .layer.lotus{left:0;bottom:0;width:100%}
+.f5 .fname{font-size:max(24px,11cqw)}
+.f5 .fday{font-size:max(12px,4.4cqw)}
+.f3 .fname{font-size:max(20px,8.4cqw)}
+.fn .col{text-shadow:0 0 8px rgba(254,250,238,.9),0 0 2px rgba(254,250,238,.9)}
+.fn img.feather{inset:auto;height:auto;object-fit:contain}
+.fn img.feather.tl{top:0;left:0;width:40%}
+.fn img.feather.br{right:0;bottom:0;width:36%}
+
+/* finale */
+.finale{position:fixed;inset:0;z-index:8;overflow-y:auto;background:rgba(251,245,229,.97);-webkit-overflow-scrolling:touch}
+.finaleInner{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:18px;
+  padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(16px,env(safe-area-inset-left,0px))}
+.panel{position:relative;overflow:hidden;text-align:center;background:var(--page);border-radius:14px;padding:64px 20px 24px;
+  box-shadow:0 1px 2px var(--shadow),0 14px 34px -14px var(--shadow);display:flex;flex-direction:column;align-items:center;gap:8px}
+.panel>*{position:relative;z-index:1}
+.panel .corner{position:absolute;z-index:0;pointer-events:none;height:auto;max-width:none}
+.panel .corner.tr{top:0;right:0;width:min(26%,110px)}
+.panel .corner.tl{top:0;left:0;width:min(36%,124px)}
+.venue-panel{padding-top:40px}
+.venue-panel>.eyebrow,.venue-panel>.vname,.venue-panel>.addr{padding-right:22%;padding-left:22%}
+.vname{font-weight:700;font-size:27px;margin-top:4px}
+.addr{font-weight:600;color:var(--ink-soft);font-size:19px;line-height:1.4}
+.mapbtn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--ink);border:1px solid var(--gold);border-radius:999px;
+  padding:8px 20px;background:#fff9ec;text-decoration:none;margin-top:6px}
+.cd{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.cd .unit{width:58px;padding:9px 0 7px;border:1px solid var(--gold-light);border-radius:10px;background:rgba(255,250,238,.9)}
+.cd .num{display:block;font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.cd .lbl{display:block;margin-top:5px;font-weight:700;color:var(--gold-ink);font-size:13px;line-height:1}
+.cd-done{font-size:20px;margin-top:8px}
+.list{list-style:none;margin:12px 0 0;padding:0;width:100%;border-top:1px solid var(--gold-light);text-align:left}
+.list li{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--gold-light)}
+.list .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);justify-self:center}
+.list .ln{min-width:0}
+.list b{display:block;font-family:var(--f-display);font-weight:700;font-size:15.5px;color:var(--ink)}
+.list small{display:block;font-style:italic;font-weight:600;font-size:16.5px;color:var(--ink-soft)}
+.list .when{text-align:right;font-weight:700;font-size:16.5px;font-variant-numeric:tabular-nums}
+.title{font-weight:700;font-size:25px;margin-top:4px}
+.rsvp{font-weight:700;font-size:40px;margin:4px 0 6px}
+.wish-form,.rs-form{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:8px}
+.wish-form input,.wish-form textarea,.rs-form input,.rs-form textarea{width:100%;font-family:var(--f-text);font-size:18px;font-weight:600;color:var(--ink);
+  background:#fffbf2;border:1px solid var(--gold-light);border-radius:10px;padding:9px 12px;outline:none;-webkit-appearance:none;appearance:none}
+.wish-form textarea{height:84px;resize:none}
+.rs-form textarea{height:72px;resize:none}
+input::placeholder,textarea::placeholder{color:#8f7f60;font-style:italic;font-weight:500}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,130,79,.15)}
+.wa-btns{display:flex;flex-direction:column;gap:9px;align-items:center}
+.wa-btn{display:inline-flex;justify-content:center;gap:.28em;width:100%;font-weight:700;font-size:18px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
+  border-radius:999px;padding:9px 18px;text-decoration:none}
+.wa-btn[aria-disabled="true"],.rs-send[aria-disabled="true"]{opacity:.62;pointer-events:none}
+.wa-note,.rs-hint{text-align:center;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:16.5px}
+.rs-form{padding:16px 14px;background:rgba(255,251,242,.94);border:1px solid var(--gold-light);border-radius:12px}
+.rs-q{display:block;font-weight:700;color:var(--ink);font-size:17.5px;margin:0 0 6px}
+.rs-seg,.rs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs-opt{font-weight:700;font-size:17px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:10px;padding:10px 6px;cursor:pointer;line-height:1.2}
+.rs-opt[aria-pressed="true"],.rs-opt[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fffaf0}
+.rs-tile{text-align:left;padding:9px 11px}
+.rs-tile b{display:block;font-size:17px}
+.rs-tile span{display:block;margin-top:3px;font-weight:600;font-size:15.5px;opacity:.9}
+.rs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rs-head .rs-q{margin:0}
+.rs-all{font-weight:700;font-size:15px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:999px;padding:4px 12px;cursor:pointer}
+.rs-stepper{display:flex;align-items:center;gap:12px}
+.rs-step{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold-light);background:#f6eedb;color:var(--ink);font-size:22px;cursor:pointer;padding:0}
+.rs-step:disabled{opacity:.4;cursor:default}
+.rs-count{min-width:84px;text-align:center;font-weight:700;font-size:18px}
+.rs-send{display:flex;justify-content:center;font-weight:700;font-size:19px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px;text-decoration:none}
+.contacts{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.contacts .row{font-weight:600;color:var(--ink);font-size:18px}
+.contacts .tel{color:var(--gold-ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:tabular-nums}
+.endActions{display:flex;flex-direction:column;align-items:center;gap:8px}
+.endActions .primary{width:100%;max-width:360px}
+.proto{font-style:italic;font-weight:600;color:var(--ink-soft);font-size:15px}
+
+/* petals, from the invite */
+.petal-sky{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.petal{position:absolute;top:-40px;left:0;pointer-events:none;will-change:transform;animation:fall var(--t,7s) cubic-bezier(.35,.1,.6,1) var(--d,0s) forwards}
+.petal b{display:block;width:100%;height:100%;animation:sway var(--sw,2.2s) ease-in-out infinite alternate}
+.petal.rose b{border-radius:60% 60% 55% 55% / 70% 70% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#f39aa8 0%,#d9536d 55%,#a8304b 100%)}
+.petal.lotus b{border-radius:50% 50% 50% 50% / 85% 85% 15% 15%;background:linear-gradient(180deg,#f7b9c8 0%,#fbd9e1 55%,#fff3ea 100%)}
+@keyframes fall{0%{transform:translate3d(0,0,0) rotate(var(--r0,0deg));opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx,0px),calc(100vh + 80px),0) rotate(var(--r1,360deg));opacity:0}}
+@keyframes sway{from{transform:translateX(calc(var(--sx,14px) * -1)) rotateX(0deg)}to{transform:translateX(var(--sx,14px)) rotateX(60deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .pulse,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
+  .petal-sky{display:none}
+}
+</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const { useState, useRef, useEffect, useLayoutEffect, useCallback } = React, W = 400, H = 2510, ROAD_D = "M200,170 C200,300 110,350 110,470 S290,630 290,750 S110,910 110,1030 S290,1190 290,1310 S110,1470 110,1590 S290,1750 290,1870 S110,2030 140,2150 S200,2200 200,2250", VENUE = "Heaven Space Resort", ADDRESS = "Mhow-Manpur Road, Indore", MAPS_URL = "https://www.google.com/maps/place/Heaven+sppace+resort/data=!4m2!3m1!1s0x0:0x61ed38f0ca569a2c?sa=X&ved=1t:2428&ictx=111", RSVP_NUM = "917354513427", VARMAALA_AT = "2027-02-02T13:00:00+05:30", LOOKS = [
+  { img: null, groom: { coat: "#f2c14e", safa: "#c0392b", trim: "#7a1f1f" }, bride: { dress: "#e86a1c", dupatta: "#f2c14e" } },
+  { img: null, groom: { coat: "#e3a531", safa: "#b3202e", trim: "#1f6b4f" }, bride: { dress: "#b3202e", dupatta: "#e3a531" } },
+  { img: null, groom: { coat: "#1a9aa0", safa: "#f2b705", trim: "#c2185b" }, bride: { dress: "#c2185b", dupatta: "#f2b705" } },
+  { img: null, groom: { coat: "#1f2a52", safa: "#6e1f2a", trim: "#c9a24a" }, bride: { dress: "#6e1f2a", dupatta: "#c9a24a" } },
+  { img: null, groom: { coat: "#c9a24a", safa: "#d4502a", trim: "#7a1f1f" }, bride: { dress: "#8e1b3a", dupatta: "#c9a24a" } },
+  { img: null, groom: { coat: "#f4ecd8", safa: "#a5122a", trim: "#c8a04a" }, bride: { dress: "#a5122a", dupatta: "#c8a04a" } }
+], FUNCS = [
+  {
+    name: "Ganesh Pujan",
+    layers: [["img/c3-bells.jpg", "bells l"], ["img/c3-bells.jpg", "bells r"], ["img/c3-lotus.jpg", "lotus"]],
+    cls: "f5",
+    d: "1",
+    sfx: "st",
+    day: "Feb 2027, Monday",
+    short: "Mon 1 Feb",
+    time: "8:00 AM onwards",
+    t: "8:00 AM",
+    venue: null,
+    dot: "#d4502a",
+    tint: "morning",
+    anchor: { x: 110, y: 470 },
+    pin: { x: 226, y: 460 },
+    side: 1
+  },
+  {
+    name: "Maayra",
+    art: "img/fn3.jpg",
+    cls: "f1",
+    d: "1",
+    sfx: "st",
+    day: "Feb 2027, Monday",
+    short: "Mon 1 Feb",
+    time: "10:00 AM onwards",
+    t: "10:00 AM",
+    venue: "The Golden Royal Hall",
+    dot: "#b3202e",
+    tint: "morning",
+    anchor: { x: 290, y: 750 },
+    pin: { x: 200, y: 740 },
+    side: -1
+  },
+  {
+    name: "Raas Leela",
+    feathers: !0,
+    cls: "f2",
+    d: "1",
+    sfx: "st",
+    day: "Feb 2027, Monday",
+    short: "Mon 1 Feb",
+    time: "2:00 PM onwards",
+    t: "2:00 PM",
+    venue: "Outside Courtyard",
+    dot: "#c2185b",
+    tint: "afternoon",
+    anchor: { x: 110, y: 1030 },
+    pin: { x: 226, y: 1020 },
+    side: 1
+  },
+  {
+    name: "Reception",
+    art: "img/fn2.jpg",
+    cls: "f3",
+    d: "1",
+    sfx: "st",
+    day: "Feb 2027, Monday",
+    short: "Mon 1 Feb",
+    time: "8:00 PM onwards",
+    t: "8:00 PM",
+    venue: "The Grand Lawn",
+    dot: "#1f2a52",
+    tint: "night",
+    anchor: { x: 290, y: 1310 },
+    pin: { x: 200, y: 1300 },
+    side: -1
+  },
+  {
+    name: "Baraat",
+    art: "img/fn1.jpg",
+    cls: "f6",
+    d: "2",
+    sfx: "nd",
+    day: "Feb 2027, Tuesday",
+    short: "Tue 2 Feb",
+    time: "10:00 AM onwards",
+    t: "10:00 AM",
+    venue: "Heaven Space Resort",
+    dot: "#d4502a",
+    tint: "morning",
+    anchor: { x: 110, y: 1590 },
+    pin: { x: 226, y: 1580 },
+    side: 1
+  },
+  {
+    name: "Varmaala & Phere",
+    art: "img/fn4.jpg",
+    cls: "f4",
+    d: "2",
+    sfx: "nd",
+    day: "Feb 2027, Tuesday",
+    short: "Tue 2 Feb",
+    time: "1:00 PM onwards",
+    t: "1:00 PM",
+    venue: "The Lotus",
+    dot: "#a5122a",
+    tint: "midday",
+    anchor: { x: 290, y: 1870 },
+    pin: { x: 212, y: 1860 },
+    side: -1
+  }
+], NUM_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"], MAP_ART = [
+  { src: "img/c2-tl.jpg", x: 0, y: 0, w: 200, h: 108 },
+  { src: "img/c3-bells.jpg", x: 330, y: 0, w: 50, h: 154 },
+  { src: "img/c8-tr.jpg", x: 310, y: 470, w: 90, h: 196 },
+  { src: "img/c4-tl.jpg", x: 0, y: 750, w: 80, h: 158 },
+  { src: "img/c2-br.jpg", x: 260, y: 1020, w: 140, h: 150 },
+  { src: "img/c7-bl.jpg", x: 0, y: 1320, w: 120, h: 162 },
+  { src: "img/c4-br.jpg", x: 300, y: 1590, w: 100, h: 119 },
+  { src: "img/c9-tl.jpg", x: 0, y: 1880, w: 150, h: 81 },
+  { src: "img/c8-bot.jpg", x: 0, y: 2250, w: 400, h: 256 }
+], TINTS = ["morning", "afternoon", "night", "midday"], reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function labelBox(f) {
+  const sub = `${f.short} \xB7 ${f.t}`, w = Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
+  return { x: f.side > 0 ? f.pin.x + 18 : Math.max(6, f.pin.x - 18 - w), y: f.pin.y - 52, w, h: 46 };
+}
+function petals(count) {
+  if (reduceMotion) return;
+  let sky = document.querySelector(".petal-sky");
+  sky || (sky = document.createElement("div"), sky.className = "petal-sky", sky.setAttribute("aria-hidden", "true"), document.body.appendChild(sky));
+  const Wd = window.innerWidth || 390;
+  for (let p = 0; p < count; p++) {
+    const lotus = p % 3 === 0, el = document.createElement("i");
+    el.className = "petal " + (lotus ? "lotus" : "rose");
+    const s = 0.75 + Math.random() * 0.6;
+    el.style.width = (lotus ? 11 : 14) * s + "px", el.style.height = (lotus ? 22 : 13) * s + "px", el.style.left = Math.random() * 100 + "%", el.style.setProperty("--t", (5.6 + Math.random() * 1.4).toFixed(2) + "s"), el.style.setProperty("--d", (Math.random() * 0.8).toFixed(2) + "s"), el.style.setProperty("--dx", Math.round((Math.random() - 0.5) * Wd * 0.35) + "px"), el.style.setProperty("--r0", Math.round(Math.random() * 360) + "deg"), el.style.setProperty("--r1", Math.round(200 + Math.random() * 400) * (Math.random() < 0.5 ? -1 : 1) + "deg"), el.style.setProperty("--sx", Math.round(8 + Math.random() * 16) + "px"), el.style.setProperty("--sw", (1.6 + Math.random() * 1.4).toFixed(2) + "s"), el.innerHTML = "<b></b>", el.addEventListener("animationend", function(e) {
+      e.animationName === "fall" && this.remove();
+    }), sky.appendChild(el);
+  }
+}
+function Couple({ look, armRef }) {
+  const L = LOOKS[look];
+  if (L.img) return /* @__PURE__ */ React.createElement("image", { href: L.img, x: -46, y: -108, width: 76, height: 76 });
+  const skin = "#b97a56", hair = "#2b1a1a";
+  return /* @__PURE__ */ React.createElement("g", null, /* @__PURE__ */ React.createElement("g", { transform: "translate(-24,0)" }, /* @__PURE__ */ React.createElement("circle", { cx: -2, cy: -69, r: 9, fill: hair }), /* @__PURE__ */ React.createElement("circle", { cx: -10, cy: -66, r: 4.2, fill: hair }), /* @__PURE__ */ React.createElement("rect", { x: -8, y: -58, width: 16, height: 30, rx: 6, fill: L.bride.dress }), /* @__PURE__ */ React.createElement("circle", { cx: 1, cy: -67, r: 7.6, fill: skin }), /* @__PURE__ */ React.createElement("path", { d: "M-11,-64 Q-1,-84 11,-66 L12,-40 Q7,-48 8,-60 Q0,-72 -7,-61 L-12,-38 Z", fill: L.bride.dupatta, opacity: 0.93 }), /* @__PURE__ */ React.createElement("circle", { cx: 1.5, cy: -74.5, r: 1.6, fill: "#c8a04a" })), /* @__PURE__ */ React.createElement("g", { transform: "translate(4,0)" }, /* @__PURE__ */ React.createElement("rect", { x: -9, y: -62, width: 18, height: 34, rx: 6, fill: L.groom.coat, stroke: "rgba(59,57,32,.25)", strokeWidth: 0.8 }), /* @__PURE__ */ React.createElement("circle", { cx: 0, cy: -55, r: 1.3, fill: L.groom.trim }), /* @__PURE__ */ React.createElement("circle", { cx: 0, cy: -49, r: 1.3, fill: L.groom.trim }), /* @__PURE__ */ React.createElement("circle", { cx: 0, cy: -71, r: 8.4, fill: skin }), /* @__PURE__ */ React.createElement("path", { d: "M-10,-76 Q0,-90 10,-76 Q11,-73 9,-72 L-9,-72 Q-11,-73 -10,-76 Z", fill: L.groom.safa }), /* @__PURE__ */ React.createElement("circle", { cx: 7, cy: -84, r: 2.4, fill: L.groom.trim }), /* @__PURE__ */ React.createElement("g", { ref: armRef }, /* @__PURE__ */ React.createElement("rect", { x: 6, y: -77, width: 5, height: 20, rx: 2.5, fill: L.groom.coat, stroke: "rgba(59,57,32,.25)", strokeWidth: 0.8 }), /* @__PURE__ */ React.createElement("circle", { cx: 8.5, cy: -78, r: 3, fill: skin }))));
+}
+function Car({ look, refs }) {
+  const garland = [];
+  for (let x = -52, i = 0; x <= 16; x += 6.8, i++)
+    garland.push(/* @__PURE__ */ React.createElement("circle", { key: x, cx: x, cy: -38, r: 3.2, fill: i % 2 ? "#e3a531" : "#d9536d" }));
+  const wheel = (cx, ref) => /* @__PURE__ */ React.createElement("g", { key: cx, ref, transform: `translate(${cx},-10)` }, /* @__PURE__ */ React.createElement("circle", { r: 11, fill: "#3b3920" }), /* @__PURE__ */ React.createElement("circle", { r: 5.5, fill: "#d9c49a" }), /* @__PURE__ */ React.createElement("rect", { x: -1, y: -10, width: 2, height: 20, fill: "#d9c49a", opacity: 0.8 }), /* @__PURE__ */ React.createElement("rect", { x: -10, y: -1, width: 20, height: 2, fill: "#d9c49a", opacity: 0.8 }));
+  return /* @__PURE__ */ React.createElement("g", { ref: refs.squash }, /* @__PURE__ */ React.createElement("g", { ref: refs.bob }, /* @__PURE__ */ React.createElement("ellipse", { cx: 0, cy: 2, rx: 56, ry: 5, fill: "#3b3920", opacity: 0.14 }), /* @__PURE__ */ React.createElement("g", { clipPath: "url(#seatClip)" }, /* @__PURE__ */ React.createElement("g", { ref: refs.couple }, /* @__PURE__ */ React.createElement(Couple, { look, armRef: refs.arm }))), /* @__PURE__ */ React.createElement("polygon", { points: "18,-38 28,-38 21,-62 15,-62", fill: "rgba(217,196,154,0.35)", stroke: "#a6824f", strokeWidth: 1.4 }), /* @__PURE__ */ React.createElement("path", { d: "M-58,-12 L-58,-28 Q-58,-38 -46,-38 L22,-38 Q44,-38 54,-30 Q60,-26 60,-18 L60,-12 Q60,-8 56,-8 L-54,-8 Q-58,-8 -58,-12 Z", fill: "#4a4526" }), /* @__PURE__ */ React.createElement("line", { x1: -56, y1: -26, x2: 58, y2: -26, stroke: "#c8a04a", strokeWidth: 2 }), /* @__PURE__ */ React.createElement("line", { x1: -12, y1: -36, x2: -12, y2: -12, stroke: "#2e2c17", strokeWidth: 1.4 }), /* @__PURE__ */ React.createElement("circle", { cx: 57, cy: -21, r: 3.6, fill: "#f4e2a6" }), /* @__PURE__ */ React.createElement("rect", { x: -60.5, y: -24, width: 3, height: 7, rx: 1, fill: "#b3202e" }), garland, /* @__PURE__ */ React.createElement("circle", { cx: -33, cy: -10, r: 14, fill: "#fbf5e5", opacity: 0 }), wheel(-33, refs.w1), wheel(33, refs.w2)));
+}
+function FnCard({ f }) {
+  return /* @__PURE__ */ React.createElement("div", { className: `fn ${f.cls}` }, f.layers ? f.layers.map(([src, c], k) => /* @__PURE__ */ React.createElement("img", { key: k, className: `layer ${c}`, src, alt: "" })) : f.feathers ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("img", { className: "feather tl", src: "img/feather-tl.webp", alt: "", width: "245", height: "340" }), /* @__PURE__ */ React.createElement("img", { className: "feather br", src: "img/feather-br.webp", alt: "", width: "211", height: "316" })) : /* @__PURE__ */ React.createElement("img", { src: f.art, alt: "", width: "780", height: "1388" }), /* @__PURE__ */ React.createElement("span", { className: "col" }, /* @__PURE__ */ React.createElement("span", { className: "fdate", "data-in": !0 }, f.d, /* @__PURE__ */ React.createElement("sup", null, f.sfx)), /* @__PURE__ */ React.createElement("span", { className: "fday", "data-in": !0 }, f.day), /* @__PURE__ */ React.createElement("span", { className: "fname", "data-in": !0 }, f.name), /* @__PURE__ */ React.createElement("span", { className: "ftime", "data-in": !0 }, f.time), /* @__PURE__ */ React.createElement("span", { className: "fvenue", "data-in": !0 }, f.venue ? `at ${f.venue}` : "Venue to be shared soon")));
+}
+function Cover({ onOpen, coverRef }) {
+  const words = ["\u0935\u0915\u094D\u0930\u0924\u0941\u0923\u094D\u0921", "\u092E\u0939\u093E\u0915\u093E\u092F", "\u0938\u0942\u0930\u094D\u092F\u0915\u094B\u091F\u093F", "\u0938\u092E\u092A\u094D\u0930\u092D\u0964", null, "\u0928\u093F\u0930\u094D\u0935\u093F\u0918\u094D\u0928\u0902", "\u0915\u0941\u0930\u0941", "\u092E\u0947", "\u0926\u0947\u0935", "\u0938\u0930\u094D\u0935\u0915\u093E\u0930\u094D\u092F\u0947\u0937\u0941", "\u0938\u0930\u094D\u0935\u0926\u093E\u0965"];
+  let n = 0;
+  return /* @__PURE__ */ React.createElement("div", { className: "cover", ref: coverRef }, /* @__PURE__ */ React.createElement("button", { className: "card c1", type: "button", onClick: onOpen, "aria-label": "Shri Ganesh. Tap to open the invitation" }, /* @__PURE__ */ React.createElement("img", { className: "full", src: "img/c1-ganesh.jpg", alt: "", width: "780", height: "1387" }), /* @__PURE__ */ React.createElement("span", { className: "center om", lang: "hi" }, "\u0950 \u0936\u094D\u0930\u0940 \u0917\u0923\u0947\u0936\u093E\u092F \u0928\u092E\u0903"), /* @__PURE__ */ React.createElement("span", { className: "center shloka", lang: "hi" }, words.map((w, k) => w === null ? /* @__PURE__ */ React.createElement("br", { key: k }) : /* @__PURE__ */ React.createElement("span", { key: k, className: "w", style: { animationDelay: (0.7 + n++ * 0.28).toFixed(2) + "s" } }, w, " "))), /* @__PURE__ */ React.createElement("span", { className: "center tapcue" }, /* @__PURE__ */ React.createElement("i", null), "Tap to begin the journey")));
+}
+function IntroSheet({ onStart }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "sheet" }, /* @__PURE__ */ React.createElement("div", { className: "sheetScroll" }, /* @__PURE__ */ React.createElement("img", { className: "logo", src: "img/logo.webp", alt: "Shreya and Vinamra wedding logo", "data-reveal": !0 }), /* @__PURE__ */ React.createElement("p", { className: "eyebrow", "data-reveal": !0 }, "Wedding Invitation"), /* @__PURE__ */ React.createElement("p", { className: "italic", "data-reveal": !0 }, "Shri Nilesh Rathi & Smt. Krishna Rathi", /* @__PURE__ */ React.createElement("br", null), "request your presence at the wedding of"), /* @__PURE__ */ React.createElement("h1", { className: "name couple", "data-reveal": !0 }, "Vinamra Rathi"), /* @__PURE__ */ React.createElement("p", { className: "and", "data-reveal": !0 }, "and"), /* @__PURE__ */ React.createElement("h1", { className: "name couple", "data-reveal": !0 }, "Shreya Ladha"), /* @__PURE__ */ React.createElement("p", { className: "italic", "data-reveal": !0 }, "Shri Madhav Ladha & Smt. Meena Ladha"), /* @__PURE__ */ React.createElement("p", { className: "datepill", "data-reveal": !0 }, "1st & 2nd Feb 2027, Mon & Tue"), /* @__PURE__ */ React.createElement("p", { className: "venue", "data-reveal": !0 }, VENUE, ",", /* @__PURE__ */ React.createElement("br", null), ADDRESS), /* @__PURE__ */ React.createElement("div", { className: "blessings", "data-reveal": !0 }, /* @__PURE__ */ React.createElement("p", { className: "italic" }, "With the blessings of"), /* @__PURE__ */ React.createElement("p", { className: "name sm" }, "Lt. Shri Govind Narayan Rathi"), /* @__PURE__ */ React.createElement("p", { className: "and" }, "and"), /* @__PURE__ */ React.createElement("p", { className: "name sm" }, "Smt. Shashi Bala Rathi"), /* @__PURE__ */ React.createElement("span", { className: "pair-gap", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("p", { className: "name sm" }, "Shri Gopal Ji Ladha"), /* @__PURE__ */ React.createElement("p", { className: "and" }, "and"), /* @__PURE__ */ React.createElement("p", { className: "name sm" }, "Smt. Sarla Devi Ladha"))), /* @__PURE__ */ React.createElement("div", { className: "sheetActions" }, /* @__PURE__ */ React.createElement("button", { id: "start", className: "primary", onClick: onStart }, "Ride to the celebrations"), /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Tap any pin on the map to jump to it")));
+}
+function useCountdown(iso) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1e3);
+    return () => clearInterval(t);
+  }, []);
+  const diff = Math.max(0, Date.parse(iso) - now);
+  return { d: Math.floor(diff / 864e5), h: Math.floor(diff / 36e5) % 24, m: Math.floor(diff / 6e4) % 60, s: Math.floor(diff / 1e3) % 60, done: diff === 0 };
+}
+function Wishes() {
+  const [name, setName] = useState(""), [msg, setMsg] = useState(""), ready = name.trim() && msg.trim(), href = (num) => "https://wa.me/" + num + "?text=" + encodeURIComponent(msg.trim() + `
+
+- ` + name.trim());
+  return /* @__PURE__ */ React.createElement("section", { className: "panel" }, /* @__PURE__ */ React.createElement("img", { className: "corner tl", src: "img/c9-tl.jpg", alt: "" }), /* @__PURE__ */ React.createElement("p", { className: "eyebrow" }, "For ", /* @__PURE__ */ React.createElement("b", null, "Vinamra"), " & ", /* @__PURE__ */ React.createElement("b", null, "Shreya")), /* @__PURE__ */ React.createElement("h2", { className: "name title" }, "Send Your Wishes"), /* @__PURE__ */ React.createElement("form", { className: "wish-form", onSubmit: (e) => e.preventDefault() }, /* @__PURE__ */ React.createElement("label", { htmlFor: "wishName", className: "sr" }, "Your name"), /* @__PURE__ */ React.createElement("input", { id: "wishName", value: name, onChange: (e) => setName(e.target.value), placeholder: "Your name", maxLength: 80, autoComplete: "name" }), /* @__PURE__ */ React.createElement("label", { htmlFor: "wishMsg", className: "sr" }, "Your message"), /* @__PURE__ */ React.createElement("textarea", { id: "wishMsg", value: msg, onChange: (e) => setMsg(e.target.value), placeholder: "Write a message for the couple", maxLength: 1e3 }), /* @__PURE__ */ React.createElement("div", { className: "wa-btns" }, /* @__PURE__ */ React.createElement("a", { className: "wa-btn", href: ready ? href("917354513427") : void 0, "aria-disabled": !ready, target: "_blank", rel: "noopener" }, "Send to the groom \xB7 ", /* @__PURE__ */ React.createElement("b", null, "Vinamra")), /* @__PURE__ */ React.createElement("a", { className: "wa-btn", href: ready ? href("916262734181") : void 0, "aria-disabled": !ready, target: "_blank", rel: "noopener" }, "Send to the bride \xB7 ", /* @__PURE__ */ React.createElement("b", null, "Shreya"))), /* @__PURE__ */ React.createElement("p", { className: "wa-note" }, ready ? "Each button opens WhatsApp with your wish ready to send." : "Add your name and a message to send it.")));
+}
+function Rsvp() {
+  const [name, setName] = useState(""), [going, setGoing] = useState(!0), [count, setCount] = useState(1), [cer, setCer] = useState([]), [note, setNote] = useState(""), toggle = (n) => setCer((c) => c.includes(n) ? c.filter((x) => x !== n) : [...c, n]), ready = name.trim() && (!going || cer.length), lines = ["RSVP for the wedding of Vinamra & Shreya", "Name: " + name.trim()];
+  going ? lines.push("Attending: Yes", "Guests: " + count, "Ceremonies: " + FUNCS.filter((f) => cer.includes(f.name)).map((f) => f.name).join(", ")) : lines.push("Attending: Regretfully declining"), note.trim() && lines.push("Note: " + note.trim());
+  const href = "https://wa.me/" + RSVP_NUM + "?text=" + encodeURIComponent(lines.join(`
+`));
+  return /* @__PURE__ */ React.createElement("section", { className: "panel" }, /* @__PURE__ */ React.createElement("img", { className: "corner tr", src: "img/c7-tr.jpg", alt: "" }), /* @__PURE__ */ React.createElement("p", { className: "italic" }, "Your gracious presence will make our celebration truly special"), /* @__PURE__ */ React.createElement("h2", { className: "name rsvp" }, "RSVP"), /* @__PURE__ */ React.createElement("form", { className: "rs-form", onSubmit: (e) => e.preventDefault() }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "rs-q", htmlFor: "rsName" }, "Your name"), /* @__PURE__ */ React.createElement("input", { id: "rsName", value: name, onChange: (e) => setName(e.target.value), placeholder: "Full name", maxLength: 80, autoComplete: "name" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "rs-q" }, "Will you be there?"), /* @__PURE__ */ React.createElement("div", { className: "rs-seg" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "rs-opt", "aria-pressed": going, onClick: () => setGoing(!0) }, "Joyfully attending"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "rs-opt", "aria-pressed": !going, onClick: () => setGoing(!1) }, "Regretfully declining"))), going && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "rs-q" }, "Guests, including you"), /* @__PURE__ */ React.createElement("div", { className: "rs-stepper" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "rs-step", "aria-label": "One fewer guest", disabled: count <= 1, onClick: () => setCount(count - 1) }, "\u2212"), /* @__PURE__ */ React.createElement("span", { className: "rs-count", "aria-live": "polite" }, count === 1 ? "Just you" : count + " guests"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "rs-step", "aria-label": "One more guest", disabled: count >= 10, onClick: () => setCount(count + 1) }, "+"))), going && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "rs-head" }, /* @__PURE__ */ React.createElement("span", { className: "rs-q" }, "Which ceremonies?"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "rs-all", onClick: () => setCer(FUNCS.map((f) => f.name)) }, "All ", NUM_WORDS[FUNCS.length])), /* @__PURE__ */ React.createElement("div", { className: "rs-tiles" }, FUNCS.map((f) => /* @__PURE__ */ React.createElement("button", { key: f.name, type: "button", className: "rs-opt rs-tile", role: "checkbox", "aria-checked": cer.includes(f.name), onClick: () => toggle(f.name) }, /* @__PURE__ */ React.createElement("b", null, f.name), /* @__PURE__ */ React.createElement("span", null, f.short.slice(0, 3), " ", f.t))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "rs-q", htmlFor: "rsNote" }, "A note for us (optional)"), /* @__PURE__ */ React.createElement("textarea", { id: "rsNote", value: note, onChange: (e) => setNote(e.target.value), placeholder: "Food preferences, travel plans, anything at all", maxLength: 600 })), /* @__PURE__ */ React.createElement("a", { className: "rs-send", href: ready ? href : void 0, "aria-disabled": !ready, target: "_blank", rel: "noopener" }, "Reply on WhatsApp"), /* @__PURE__ */ React.createElement("p", { className: "rs-hint" }, ready ? "This opens WhatsApp with your reply already written. Just press send." : going ? "Add your name and pick a ceremony to reply." : "Add your name to reply.")), /* @__PURE__ */ React.createElement("div", { className: "contacts" }, /* @__PURE__ */ React.createElement("p", { className: "eyebrow" }, "Or call us"), /* @__PURE__ */ React.createElement("p", { className: "row" }, "Nilesh Rathi"), /* @__PURE__ */ React.createElement("p", { className: "row" }, "Nitin Rathi"), /* @__PURE__ */ React.createElement("p", { className: "row" }, /* @__PURE__ */ React.createElement("b", null, "Vinamra Rathi"), " ", /* @__PURE__ */ React.createElement("a", { className: "tel", href: "tel:+917354513427" }, "+91 73545 13427"))));
+}
+function Finale({ onReplay, finaleRef }) {
+  const cd = useCountdown(VARMAALA_AT), pad = (v) => String(v).padStart(2, "0");
+  return /* @__PURE__ */ React.createElement("div", { className: "finale", ref: finaleRef, role: "dialog", "aria-label": "Venue, wishes and RSVP" }, /* @__PURE__ */ React.createElement("div", { className: "finaleInner" }, /* @__PURE__ */ React.createElement("section", { className: "panel venue-panel" }, /* @__PURE__ */ React.createElement("img", { className: "corner tr", src: "img/c8-tr.jpg", alt: "" }), /* @__PURE__ */ React.createElement("p", { className: "eyebrow" }, "You have arrived"), /* @__PURE__ */ React.createElement("h2", { className: "name vname" }, VENUE), /* @__PURE__ */ React.createElement("p", { className: "addr" }, "Mhow-Manpur Road,", /* @__PURE__ */ React.createElement("br", null), "Indore"), /* @__PURE__ */ React.createElement("a", { className: "mapbtn", href: MAPS_URL, target: "_blank", rel: "noopener" }, "Open in Google Maps"), cd.done ? /* @__PURE__ */ React.createElement("p", { className: "name cd-done" }, "The wedding day is here") : /* @__PURE__ */ React.createElement("div", { className: "cd", role: "timer", "aria-label": "Time left until the Varmaala" }, [["d", "D"], ["h", "H"], ["m", "M"], ["s", "S"]].map(([k, l]) => /* @__PURE__ */ React.createElement("div", { className: "unit", key: k }, /* @__PURE__ */ React.createElement("span", { className: "num" }, k === "d" ? cd[k] : pad(cd[k])), /* @__PURE__ */ React.createElement("span", { className: "lbl" }, l)))), /* @__PURE__ */ React.createElement("ol", { className: "list" }, FUNCS.map((f) => /* @__PURE__ */ React.createElement("li", { key: f.name }, /* @__PURE__ */ React.createElement("span", { className: "dot" }), /* @__PURE__ */ React.createElement("span", { className: "ln" }, /* @__PURE__ */ React.createElement("b", null, f.name), /* @__PURE__ */ React.createElement("small", null, f.venue || "Venue to be shared soon")), /* @__PURE__ */ React.createElement("span", { className: "when" }, f.short, /* @__PURE__ */ React.createElement("small", null, f.t)))))), /* @__PURE__ */ React.createElement(Wishes, null), /* @__PURE__ */ React.createElement(Rsvp, null), /* @__PURE__ */ React.createElement("div", { className: "endActions" }, /* @__PURE__ */ React.createElement("button", { id: "replay", className: "primary", onClick: onReplay }, "Replay the journey"), /* @__PURE__ */ React.createElement("p", { className: "proto" }, "Prototype \xB7 the couple and car are placeholders"))));
+}
+function App() {
+  const [phase, setPhase] = useState("cover"), [stop, setStop] = useState(-1), [look, setLook] = useState(0), [visited, setVisited] = useState([]), [geo, setGeo] = useState(null), sceneRef = useRef(null), worldRef = useRef(null), pathRef = useRef(null), carRef = useRef(null), flipRef = useRef(null), sheetRef = useRef(null), stopRef = useRef(null), coverRef = useRef(null), finaleRef = useRef(null), burstRef = useRef(null), tintRefs = useRef({}), pinRefs = useRef([]), refs = { squash: useRef(null), bob: useRef(null), couple: useRef(null), arm: useRef(null), w1: useRef(null), w2: useRef(null) }, lenRef = useRef(0), facingRef = useRef(1), busy = useRef(!1), bobTween = useRef(null), cam = useRef({ r: 0.3 }), scale = () => Math.min(sceneRef.current ? sceneRef.current.clientWidth : 400, 480) / W, placeCar = useCallback((len) => {
+    const p = pathRef.current;
+    if (!p) return;
+    const total = p.getTotalLength(), pt = p.getPointAtLength(len), a = p.getPointAtLength(Math.max(0, len - 2)), dx = p.getPointAtLength(Math.min(total, len + 2)).x - a.x;
+    Math.abs(dx) > 0.6 && (facingRef.current = dx > 0 ? 1 : -1), carRef.current.setAttribute("transform", `translate(${pt.x.toFixed(2)},${(pt.y + 8).toFixed(2)})`), flipRef.current.setAttribute("transform", facingRef.current < 0 ? "scale(-1,1)" : "");
+    const rot = len * 5 % 360;
+    refs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`), refs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
+    const s = scale(), vh = sceneRef.current.clientHeight, ty = Math.min(0, vh * cam.current.r - (pt.y - 40) * s);
+    worldRef.current.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`, lenRef.current = len;
+  }, []), setCam = (r, instant) => {
+    if (gsap.killTweensOf(cam.current), instant) {
+      cam.current.r = r, placeCar(lenRef.current);
+      return;
+    }
+    gsap.to(cam.current, { r, duration: 0.7, ease: "power2.inOut", onUpdate: () => placeCar(lenRef.current) });
+  };
+  useLayoutEffect(() => {
+    const p = pathRef.current, total = p.getTotalLength(), samples = [];
+    for (let i = 0; i <= 500; i++) {
+      const l = total * i / 500, pt = p.getPointAtLength(l);
+      samples.push({ x: pt.x, y: pt.y, l });
+    }
+    const stopLens = FUNCS.map((f2) => {
+      let best = 0, bd = 1 / 0;
+      for (const s of samples) {
+        const d = (s.x - f2.anchor.x) ** 2 + (s.y - f2.anchor.y) ** 2;
+        d < bd && (bd = d, best = s.l);
+      }
+      return best;
+    });
+    setGeo({ total, stopLens });
+  }, []), useLayoutEffect(() => {
+    if (!geo) return;
+    placeCar(0), setTint("morning", !0), gsap.to(refs.arm.current, { rotation: -28, transformOrigin: "50% 100%", duration: 0.45, repeat: -1, yoyo: !0, ease: "sine.inOut" });
+    const onResize = () => placeCar(lenRef.current);
+    return window.addEventListener("resize", onResize), () => window.removeEventListener("resize", onResize);
+  }, [geo]), useLayoutEffect(() => {
+    if (phase === "intro" && sheetRef.current) {
+      const el = sheetRef.current;
+      gsap.fromTo(el, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "power3.out" }), gsap.fromTo(el.querySelectorAll("[data-reveal]"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, delay: 0.25, ease: "power2.out" });
+    }
+    if (phase === "arrived" && stopRef.current) {
+      const el = stopRef.current, card = el.querySelector(".fn"), pin = pinRefs.current[stop];
+      let dx = 0, dy = 0;
+      if (pin && card) {
+        const a = pin.getBoundingClientRect(), b = card.getBoundingClientRect();
+        dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
+      }
+      const tl = gsap.timeline();
+      tl.fromTo(card, { x: dx, y: dy, scale: 0.06, rotation: -10, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.85, ease: "back.out(1.3)" }), tl.fromTo(card.querySelectorAll("[data-in]"), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.09, ease: "power2.out" }, "-=0.25"), tl.fromTo(el.querySelectorAll("[data-after]"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08 }, "-=0.3"), petals(26);
+    }
+    phase === "finale" && finaleRef.current && (gsap.fromTo(finaleRef.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }), petals(36));
+  }, [phase, stop]);
+  function setTint(t, instant) {
+    TINTS.forEach((k) => {
+      const el = tintRefs.current[k];
+      el && gsap.to(el, { opacity: k === t ? 1 : 0, duration: instant ? 0 : 1.4 });
+    });
+  }
+  function hidePanels(cb) {
+    const els = [sheetRef.current, stopRef.current, finaleRef.current].filter(Boolean);
+    if (!els.length) return cb();
+    gsap.to(els, { opacity: 0, y: 30, duration: 0.35, ease: "power2.in", onComplete: cb });
+  }
+  function burstAt(x, y, color) {
+    const g = burstRef.current;
+    g.setAttribute("transform", `translate(${x},${y})`);
+    const dots = g.querySelectorAll("circle");
+    gsap.killTweensOf(dots), gsap.fromTo(
+      dots,
+      { x: 0, y: 0, opacity: 1, scale: 1, fill: color },
+      { x: (k) => Math.cos(k / dots.length * Math.PI * 2) * 34, y: (k) => Math.sin(k / dots.length * Math.PI * 2) * 34, opacity: 0, scale: 0.4, duration: 0.8, ease: "power2.out" }
+    );
+  }
+  function changeOutfit(i, cb) {
+    if (i === look) return cb();
+    const tl = gsap.timeline({ onComplete: cb });
+    tl.to(refs.couple.current, { y: 56, duration: 0.3, ease: "power2.in" }), tl.call(() => {
+      ReactDOM.flushSync(() => setLook(i));
+      const pt = pathRef.current.getPointAtLength(lenRef.current);
+      burstAt(pt.x, pt.y - 40, "#c8a04a");
+    }), tl.to(refs.couple.current, { y: 0, duration: 0.5, ease: "back.out(2.4)" });
+  }
+  function drive(to, cb) {
+    const from = lenRef.current, dur = Math.min(3.6, Math.max(1.3, Math.abs(to - from) / 170));
+    bobTween.current = gsap.to(refs.bob.current, { y: -2.2, duration: 0.16, repeat: -1, yoyo: !0, ease: "sine.inOut" });
+    const o = { len: from };
+    gsap.to(o, {
+      len: to,
+      duration: dur,
+      ease: "power1.inOut",
+      onUpdate: () => placeCar(o.len),
+      onComplete: () => {
+        bobTween.current && bobTween.current.kill(), gsap.set(refs.bob.current, { y: 0 }), cb();
+      }
+    });
+  }
+  function arrive(i) {
+    const f2 = FUNCS[i];
+    gsap.fromTo(refs.squash.current, { scaleY: 0.86, scaleX: 1.06, transformOrigin: "50% 100%" }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "elastic.out(1,0.4)" });
+    const pin = pinRefs.current[i];
+    pin && gsap.fromTo(pin, { scale: 0.6, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.7, ease: "elastic.out(1,0.45)" }), burstAt(f2.pin.x, f2.pin.y - 28, f2.dot), setCam(0.11), setTimeout(() => {
+      setVisited((v) => v.includes(i) ? v : [...v, i]), setStop(i), setPhase("arrived"), busy.current = !1;
+    }, reduceMotion ? 0 : 450);
+  }
+  function goTo(i) {
+    busy.current || !geo || phase === "cover" || phase === "arrived" && i === stop || (busy.current = !0, hidePanels(() => {
+      setPhase("driving"), setCam(0.32), changeOutfit(i, () => {
+        setTint(FUNCS[i].tint), drive(geo.stopLens[i], () => arrive(i));
+      });
+    }));
+  }
+  function openCover() {
+    phase === "cover" && (petals(30), gsap.to(coverRef.current, { opacity: 0, scale: 1.04, duration: 0.8, ease: "power2.inOut", onComplete: () => setPhase("intro") }));
+  }
+  function start() {
+    busy.current || (busy.current = !0, hidePanels(() => {
+      setPhase("driving");
+      const tl = gsap.timeline({ onComplete: () => drive(geo.stopLens[0], () => arrive(0)) });
+      tl.to(refs.couple.current, { y: 56, duration: 0.25, ease: "power2.in" }), tl.to(refs.couple.current, { y: 0, duration: 0.55, ease: "back.out(2.6)" });
+    }));
+  }
+  function finish() {
+    busy.current || (busy.current = !0, hidePanels(() => {
+      setPhase("driving"), setCam(0.3), drive(geo.total, () => {
+        burstAt(200, 2220, "#c8a04a"), setStop(-2), setPhase("finale"), busy.current = !1;
+      });
+    }));
+  }
+  function replay() {
+    setVisited([]), goTo(0);
+  }
+  const onPinKey = (i) => (e) => {
+    (e.key === "Enter" || e.key === " ") && (e.preventDefault(), goTo(i));
+  }, f = stop >= 0 ? FUNCS[stop] : null;
+  return /* @__PURE__ */ React.createElement("div", { className: "scene", ref: sceneRef }, /* @__PURE__ */ React.createElement("div", { className: "world", ref: worldRef }, /* @__PURE__ */ React.createElement("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": `Map of the journey to the ${NUM_WORDS[FUNCS.length]} celebrations` }, /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("clipPath", { id: "seatClip" }, /* @__PURE__ */ React.createElement("rect", { x: -70, y: -150, width: 140, height: 113 }))), MAP_ART.map((a) => /* @__PURE__ */ React.createElement("image", { key: a.src, href: a.src, x: a.x, y: a.y, width: a.w, height: a.h, preserveAspectRatio: "xMidYMid slice" })), /* @__PURE__ */ React.createElement("path", { d: ROAD_D, fill: "none", stroke: "#d9c49a", strokeWidth: 44, strokeLinecap: "round" }), /* @__PURE__ */ React.createElement("path", { ref: pathRef, d: ROAD_D, fill: "none", stroke: "#f3e7cb", strokeWidth: 38, strokeLinecap: "round" }), /* @__PURE__ */ React.createElement("path", { d: ROAD_D, fill: "none", stroke: "#a6824f", strokeWidth: 2.6, strokeDasharray: "0.1 11", strokeLinecap: "round" }), /* @__PURE__ */ React.createElement("g", { transform: "translate(200,2222)" }, /* @__PURE__ */ React.createElement("rect", { x: -96, y: -16, width: 192, height: 32, rx: 16, fill: "#fefaee", stroke: "#a6824f", strokeWidth: 1 }), /* @__PURE__ */ React.createElement("text", { x: 0, y: 5.5, textAnchor: "middle", className: "svgVenue" }, VENUE)), FUNCS.map((fn, i) => {
+    const b = labelBox(fn), done = visited.includes(i), active = stop === i && phase === "arrived";
+    return /* @__PURE__ */ React.createElement("g", { key: fn.name, className: "pin", role: "button", tabIndex: phase === "cover" ? -1 : 0, "aria-label": `Go to ${fn.name}, ${fn.short}, ${fn.t}`, onClick: () => goTo(i), onKeyDown: onPinKey(i) }, /* @__PURE__ */ React.createElement("rect", { x: Math.min(b.x, fn.pin.x - 18), y: b.y - 6, width: b.w + 40, height: b.h + 52, fill: "transparent" }), /* @__PURE__ */ React.createElement("rect", { className: "plabel", x: b.x, y: b.y, width: b.w, height: b.h, rx: 8, fill: "#fefaee", stroke: active ? "#3b3920" : "#a6824f", strokeWidth: active ? 1.6 : 1 }), /* @__PURE__ */ React.createElement("text", { x: b.x + 12, y: b.y + 19, className: "svgLabel" }, fn.name), /* @__PURE__ */ React.createElement("text", { x: b.x + 12, y: b.y + 37, className: "svgSub" }, fn.short, " \xB7 ", fn.t), /* @__PURE__ */ React.createElement("g", { ref: (el) => pinRefs.current[i] = el, transform: `translate(${fn.pin.x},${fn.pin.y})` }, active && /* @__PURE__ */ React.createElement("circle", { cx: 0, cy: -29, r: 18, className: "pulse", fill: "none", stroke: "#a6824f", strokeWidth: 1.6 }), /* @__PURE__ */ React.createElement("path", { d: "M0,0 C-9,-13 -15,-19 -15,-29 A15,15 0 1 1 15,-29 C15,-19 9,-13 0,0 Z", fill: done ? fn.dot : "#a6824f", stroke: "#fefaee", strokeWidth: 2 }), /* @__PURE__ */ React.createElement("circle", { cx: 0, cy: -29, r: 9, fill: "#fefaee" }), /* @__PURE__ */ React.createElement("text", { x: 0, y: -24.5, textAnchor: "middle", className: "pinNum" }, i + 1)));
+  }), /* @__PURE__ */ React.createElement("g", { ref: burstRef, pointerEvents: "none" }, Array.from({ length: 12 }).map((_, k) => /* @__PURE__ */ React.createElement("circle", { key: k, r: 3.2, fill: "#c8a04a", opacity: 0 }))), /* @__PURE__ */ React.createElement("g", { ref: carRef }, /* @__PURE__ */ React.createElement("g", { ref: flipRef }, /* @__PURE__ */ React.createElement(Car, { look, refs }))))), TINTS.map((t) => /* @__PURE__ */ React.createElement("div", { key: t, className: `tint-layer tint-${t}`, ref: (el) => tintRefs.current[t] = el, style: { opacity: t === "morning" ? 1 : 0 } })), phase !== "cover" && phase !== "finale" && /* @__PURE__ */ React.createElement("header", { className: "hud" }, /* @__PURE__ */ React.createElement("span", { className: "mono" }, /* @__PURE__ */ React.createElement("b", null, "Vinamra"), " ", /* @__PURE__ */ React.createElement("i", null, "&"), " ", /* @__PURE__ */ React.createElement("b", null, "Shreya")), /* @__PURE__ */ React.createElement("span", { className: "dots", "aria-label": `${visited.length} of ${FUNCS.length} celebrations visited` }, FUNCS.map((fn, i) => /* @__PURE__ */ React.createElement("span", { key: i, className: `d ${visited.includes(i) ? "on" : ""} ${stop === i ? "cur" : ""}` })))), phase === "intro" && /* @__PURE__ */ React.createElement("div", { className: "sheetWrap" }, /* @__PURE__ */ React.createElement("div", { ref: sheetRef, className: "sheetInner" }, /* @__PURE__ */ React.createElement(IntroSheet, { onStart: start }))), phase === "arrived" && f && /* @__PURE__ */ React.createElement("div", { className: "stopLayer", ref: stopRef, key: stop, role: "dialog", "aria-live": "polite", "aria-label": f.name }, /* @__PURE__ */ React.createElement("div", { className: "stopInner" }, /* @__PURE__ */ React.createElement("p", { className: "eyebrow stopTag", "data-after": !0 }, "Celebration ", stop + 1, " of ", FUNCS.length), /* @__PURE__ */ React.createElement("div", { className: "fnWrap" }, /* @__PURE__ */ React.createElement(FnCard, { f })), /* @__PURE__ */ React.createElement("div", { className: "actions", "data-after": !0 }, stop > 0 && /* @__PURE__ */ React.createElement("button", { id: "back", className: "ghost", onClick: () => goTo(stop - 1) }, "Back"), stop === FUNCS.length - 1 ? /* @__PURE__ */ React.createElement("button", { id: "finish", className: "primary", onClick: finish }, "Drive to the venue") : /* @__PURE__ */ React.createElement("button", { id: "next", className: "primary", onClick: () => goTo(stop + 1) }, "Next: ", FUNCS[stop + 1].name)))), phase === "finale" && /* @__PURE__ */ React.createElement(Finale, { onReplay: replay, finaleRef }), phase === "cover" && /* @__PURE__ */ React.createElement(Cover, { onOpen: openCover, coverRef }));
+}
+reduceMotion && gsap.globalTimeline.timeScale(6), ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+
+</script>
+
+</html>
