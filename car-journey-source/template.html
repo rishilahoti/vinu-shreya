@@ -19,6 +19,7 @@
   --f-display:"Cinzel Decorative","Cinzel","Trajan Pro",Georgia,serif;
   --f-text:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
   --f-deva:"Noto Serif Devanagari","Tiro Devanagari Hindi","Mangal",serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -56,7 +57,7 @@ button{font-family:var(--f-text)}
 .mono{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
 .mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:18px}
 .dots{display:flex;gap:6px}
-.dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background .3s,transform .3s}
+.dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background-color .25s ease,transform .35s var(--ease-out)}
 .dots .d.on{background:var(--gold)}
 .dots .d.cur{transform:scale(1.35)}
 
@@ -70,7 +71,12 @@ button{font-family:var(--f-text)}
 .hint{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16.5px}
 button.primary{flex:1;font-weight:700;font-size:18px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.ghost{font-weight:600;font-size:17px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
-button.primary:active,button.ghost:active{transform:scale(.98)}
+button.primary,button.ghost,.rs-opt,.rs-step,.rs-all,.wa-btn,.rs-send,.mapbtn{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+button.primary:active,button.ghost:active,.rs-opt:active,.rs-step:active,.rs-all:active,.wa-btn:active,.rs-send:active,.mapbtn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  button.primary:hover,.rs-send:hover{background:#2c2a17}
+  .pin:hover .plabel{stroke:var(--gold)}
+}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* cover: Shri Ganesh, as card 1 of the invite */
@@ -99,7 +105,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   box-shadow:0 -10px 30px -8px var(--shadow);display:flex;flex-direction:column;max-height:62vh;max-height:62dvh}
 .sheetScroll{overflow-y:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;
   padding:18px max(22px,env(safe-area-inset-right,0px)) 10px max(22px,env(safe-area-inset-left,0px))}
-.sheet .logo{width:88px;height:auto;margin-bottom:4px}
+.sheet .logo{width:88px;height:auto;margin-bottom:4px;mix-blend-mode:multiply}
 .sheet .italic{font-size:18px;margin:4px 0}
 .datepill{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink);font-size:18px;border:1px solid var(--gold-light);border-radius:999px;padding:4px 14px;background:#fffaf0}
 .venue{font-weight:600;color:var(--ink);font-size:18px;line-height:1.35;margin-top:6px}
@@ -116,7 +122,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
 .fnWrap{width:min(100%,calc((100dvh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px);flex:none}
 .actions{display:flex;gap:10px;width:100%;max-width:min(100%,470px)}
-.stopTag{margin:0;background:rgba(254,250,238,.94);border:1px solid var(--gold-light);border-radius:999px;padding:3px 12px 3px calc(12px + .22em);font-size:12.5px}
+.stopTag{margin:0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:17px;font-variant-numeric:tabular-nums}
 
 /* function card, from the invite */
 .fn{position:relative;width:100%;aspect-ratio:9/16;border-radius:3.2cqw;overflow:hidden;background:var(--page);
@@ -159,8 +165,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .panel .corner.tr{top:0;right:0;width:min(26%,110px)}
 .panel .corner.tl{top:0;left:0;width:min(36%,124px)}
 .venue-panel{padding-top:40px}
-.venue-panel>.eyebrow,.venue-panel>.vname,.venue-panel>.addr{padding-right:22%;padding-left:22%}
-.vname{font-weight:700;font-size:27px;margin-top:4px}
+.venue-panel>.eyebrow,.venue-panel>.vname,.venue-panel>.addr{padding-right:17%;padding-left:17%}
+.vname{font-weight:700;font-size:24px;margin-top:4px}
 .addr{font-weight:600;color:var(--ink-soft);font-size:19px;line-height:1.4}
 .mapbtn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--ink);border:1px solid var(--gold);border-radius:999px;
   padding:8px 20px;background:#fff9ec;text-decoration:none;margin-top:6px}

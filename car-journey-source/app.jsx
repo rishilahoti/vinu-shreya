@@ -10,6 +10,7 @@ const H = 2510;
 const ROAD_D =
   "M200,170 C200,300 110,350 110,470 S290,630 290,750 S110,910 110,1030 S290,1190 290,1310 S110,1470 110,1590 S290,1750 290,1870 S110,2030 140,2150 S200,2200 200,2250";
 
+const ROAD_IN = "M200,-80 L200,170" + ROAD_D.slice(ROAD_D.indexOf(" C")); // drawn only: the road enters from above the screen
 const VENUE = "Heaven Space Resort";
 const ADDRESS = "Mhow-Manpur Road, Indore";
 const MAPS_URL = "https://www.google.com/maps/place/Heaven+sppace+resort/data=!4m2!3m1!1s0x0:0x61ed38f0ca569a2c?sa=X&ved=1t:2428&ictx=111";
@@ -103,28 +104,64 @@ function petals(count) {
 function Couple({ look, armRef }) {
   const L = LOOKS[look];
   if (L.img) return <image href={L.img} x={-46} y={-108} width={76} height={76} />;
-  const skin = "#b97a56";
-  const hair = "#2b1a1a";
+  const skin = "#c08a64";
+  const shade = "rgba(43,26,26,.14)";
+  const hair = "#24160f";
+  const gold = "#c8a04a";
+  const ink = "#3b2a20";
+  const mala = [];
+  for (let k = 0; k <= 10; k++) {
+    const t = k / 10, x = -6.5 + 13 * t, y = -60 + Math.sin(Math.PI * t) * 12;
+    mala.push(<circle key={k} cx={x} cy={y} r={1.25} fill={k % 2 ? "#d9536d" : "#fff3ea"} />);
+  }
   return (
     <g>
-      <g transform="translate(-24,0)">
-        <circle cx={-2} cy={-69} r={9} fill={hair} />
-        <circle cx={-10} cy={-66} r={4.2} fill={hair} />
-        <rect x={-8} y={-58} width={16} height={30} rx={6} fill={L.bride.dress} />
-        <circle cx={1} cy={-67} r={7.6} fill={skin} />
-        <path d="M-11,-64 Q-1,-84 11,-66 L12,-40 Q7,-48 8,-60 Q0,-72 -7,-61 L-12,-38 Z" fill={L.bride.dupatta} opacity={0.93} />
-        <circle cx={1.5} cy={-74.5} r={1.6} fill="#c8a04a" />
+      <g transform="translate(-23,1)">
+        {/* bride: bun, blouse, dupatta over the head, tikka, earrings, necklace */}
+        <ellipse cx={-6.5} cy={-64} rx={4.6} ry={4.2} fill={hair} />
+        <path d="M-9.5,-37 L-9.5,-49 Q-9.5,-58 0,-58.5 Q9.5,-58 9.5,-49 L9.5,-37 Z" fill={L.bride.dress} />
+        <path d="M0,-58.5 Q9.5,-58 9.5,-49 L9.5,-37 L3,-37 Z" fill={shade} />
+        <rect x={-2} y={-62} width={4} height={5} fill={skin} />
+        <ellipse cx={0} cy={-67} rx={6.4} ry={7.2} fill={skin} />
+        <path d="M-6.6,-66 Q-7.2,-74.6 0,-75 Q7.2,-74.6 6.6,-66 Q5.4,-71.4 0,-71.8 Q-5.4,-71.4 -6.6,-66 Z" fill={hair} />
+        <circle cx={-2.4} cy={-66.4} r={0.75} fill={ink} />
+        <circle cx={2.4} cy={-66.4} r={0.75} fill={ink} />
+        <path d="M-1.6,-62.9 Q0,-61.9 1.6,-62.9" fill="none" stroke="#9b3b3b" strokeWidth={0.8} strokeLinecap="round" />
+        <circle cx={0} cy={-69.2} r={0.65} fill="#b3202e" />
+        <path d="M0,-75 L0,-71.4" stroke={gold} strokeWidth={0.7} />
+        <circle cx={0} cy={-71} r={1.1} fill={gold} />
+        <circle cx={-6.3} cy={-63.4} r={1.15} fill={gold} />
+        <circle cx={6.3} cy={-63.4} r={1.15} fill={gold} />
+        <path d="M-4.2,-57.6 Q0,-52.4 4.2,-57.6" fill="none" stroke={gold} strokeWidth={1.3} strokeLinecap="round" />
+        <path d="M-8.4,-66 Q-9.6,-79 0,-79.4 Q9.6,-79 8.4,-66 Q10.2,-55 11.4,-44 Q11.8,-40 10.6,-37 L7.6,-37 Q8.2,-49 6.6,-61 Q5.4,-74.4 0,-74.6 Q-5.4,-74.4 -6.6,-61 Q-8.2,-49 -7.6,-37 L-10.6,-37 Q-11.8,-40 -11.4,-44 Q-10.2,-55 -8.4,-66 Z"
+          fill={L.bride.dupatta} opacity={0.94} stroke={gold} strokeWidth={0.6} />
       </g>
       <g transform="translate(4,0)">
-        <rect x={-9} y={-62} width={18} height={34} rx={6} fill={L.groom.coat} stroke="rgba(59,57,32,.25)" strokeWidth={0.8} />
-        <circle cx={0} cy={-55} r={1.3} fill={L.groom.trim} />
-        <circle cx={0} cy={-49} r={1.3} fill={L.groom.trim} />
-        <circle cx={0} cy={-71} r={8.4} fill={skin} />
-        <path d="M-10,-76 Q0,-90 10,-76 Q11,-73 9,-72 L-9,-72 Q-11,-73 -10,-76 Z" fill={L.groom.safa} />
-        <circle cx={7} cy={-84} r={2.4} fill={L.groom.trim} />
+        {/* groom: sherwani, safa with kalgi, moustache, mala, waving arm */}
+        <path d="M-8,-73 Q-12,-66 -11,-58 L-8,-60 Z" fill={L.groom.safa} />
+        <path d="M-10.5,-37 L-10.5,-51 Q-10.5,-61.5 0,-61.5 Q10.5,-61.5 10.5,-51 L10.5,-37 Z" fill={L.groom.coat} />
+        <path d="M0,-61.5 Q10.5,-61.5 10.5,-51 L10.5,-37 L3,-37 Z" fill={shade} />
+        <path d="M0,-57 L0,-37" stroke={L.groom.trim} strokeWidth={0.9} />
+        {[-53, -48, -43].map((y) => <circle key={y} cx={1.6} cy={y} r={0.85} fill={gold} />)}
+        <rect x={-2.2} y={-64.5} width={4.4} height={5} fill={skin} />
+        <path d="M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z" fill={L.groom.trim} />
+        <ellipse cx={-7} cy={-69.5} rx={1.4} ry={2} fill={skin} />
+        <ellipse cx={7} cy={-69.5} rx={1.4} ry={2} fill={skin} />
+        <ellipse cx={0} cy={-70} rx={6.8} ry={7.6} fill={skin} />
+        <path d="M-6.8,-72 L-6.4,-67 L-5.6,-72 Z M6.8,-72 L6.4,-67 L5.6,-72 Z" fill={hair} />
+        <circle cx={-2.5} cy={-70} r={0.8} fill={ink} />
+        <circle cx={2.5} cy={-70} r={0.8} fill={ink} />
+        <path d="M-3,-66.2 Q-1.4,-67.4 0,-66.4 Q1.4,-67.4 3,-66.2 Q1.4,-65.4 0,-65.9 Q-1.4,-65.4 -3,-66.2 Z" fill={hair} />
+        <path d="M-8.4,-71 Q-10.4,-82.4 -1.6,-85 Q7,-86.6 9.6,-79 Q10.6,-75 8.4,-71 Q0,-74.6 -8.4,-71 Z" fill={L.groom.safa} />
+        <path d="M-8.6,-75.6 Q0,-80.4 9.4,-76.4 M-7.4,-79.6 Q1,-84 8.4,-80.6" fill="none" stroke="rgba(0,0,0,.2)" strokeWidth={0.9} />
+        <path d="M1.4,-80 Q2,-87 5.6,-91" fill="none" stroke="#fff3ea" strokeWidth={1.5} strokeLinecap="round" />
+        <circle cx={1.4} cy={-79.4} r={1.8} fill={gold} />
+        <circle cx={1.4} cy={-79.4} r={0.8} fill="#b3202e" />
+        {mala}
         <g ref={armRef}>
-          <rect x={6} y={-77} width={5} height={20} rx={2.5} fill={L.groom.coat} stroke="rgba(59,57,32,.25)" strokeWidth={0.8} />
-          <circle cx={8.5} cy={-78} r={3} fill={skin} />
+          <rect x={7.6} y={-75} width={5.2} height={18} rx={2.6} fill={L.groom.coat} />
+          <rect x={7.6} y={-73.2} width={5.2} height={1.6} fill={gold} />
+          <ellipse cx={10.2} cy={-76.6} rx={2.4} ry={2.8} fill={skin} />
         </g>
       </g>
     </g>
@@ -133,34 +170,64 @@ function Couple({ look, armRef }) {
 
 /* ---------- Car (placeholder, faces right) ---------- */
 function Car({ look, refs }) {
+  // Vintage open tourer in maroon and gold, dressed for a baraat: marigold swags, rose posy, satin ribbon.
   const garland = [];
-  for (let x = -52, i = 0; x <= 16; x += 6.8, i++)
-    garland.push(<circle key={x} cx={x} cy={-38} r={3.2} fill={i % 2 ? "#e3a531" : "#d9536d"} />);
+  const swags = [[-54, -28], [-28, -2], [-2, 22]];
+  swags.forEach(([a, b], s) => {
+    for (let k = 0; k <= 7; k++) {
+      const t = k / 7, x = a + (b - a) * t, y = -33.5 + Math.sin(Math.PI * t) * 5.5;
+      garland.push(<circle key={`${s}-${k}`} cx={x} cy={y} r={k % 7 === 0 ? 2.6 : 1.9} fill={k % 7 === 0 ? "#d9536d" : k % 2 ? "#f2b705" : "#e8862a"} />);
+    }
+  });
   const wheel = (cx, ref) => (
     <g key={cx} ref={ref} transform={`translate(${cx},-10)`}>
-      <circle r={11} fill="#3b3920" />
-      <circle r={5.5} fill="#d9c49a" />
-      <rect x={-1} y={-10} width={2} height={20} fill="#d9c49a" opacity={0.8} />
-      <rect x={-10} y={-1} width={20} height={2} fill="#d9c49a" opacity={0.8} />
+      <circle r={11.5} fill="#2b2418" />
+      <circle r={8.6} fill="none" stroke="#f4ecd8" strokeWidth={2.4} />
+      <circle r={7.2} fill="#5e1a24" />
+      {[0, 45, 90, 135].map((a) => <rect key={a} x={-0.5} y={-7} width={1} height={14} fill="#e6cf95" transform={`rotate(${a})`} />)}
+      <circle r={2.8} fill="#e6cf95" stroke="#8a6a35" strokeWidth={0.6} />
     </g>
   );
   return (
     <g ref={refs.squash}>
+      <defs>
+        <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#a33a46" />
+          <stop offset="0.55" stopColor="#7d2230" />
+          <stop offset="1" stopColor="#561520" />
+        </linearGradient>
+        <linearGradient id="carChrome" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fbf3dc" />
+          <stop offset="1" stopColor="#b59a64" />
+        </linearGradient>
+      </defs>
       <g ref={refs.bob}>
-        <ellipse cx={0} cy={2} rx={56} ry={5} fill="#3b3920" opacity={0.14} />
+        <ellipse cx={0} cy={1.5} rx={60} ry={4.2} fill="#3b3920" opacity={0.16} />
+        <path d="M-50,-36 Q-50,-47 -40,-47 L-4,-47 Q4,-47 4,-38 L4,-36 Z" fill="#c9a46a" />
+        <path d="M-46,-44 L-2,-44" stroke="#a9834c" strokeWidth={0.8} />
         <g clipPath="url(#seatClip)">
           <g ref={refs.couple}>
             <Couple look={look} armRef={refs.arm} />
           </g>
         </g>
-        <polygon points="18,-38 28,-38 21,-62 15,-62" fill="rgba(217,196,154,0.35)" stroke="#a6824f" strokeWidth={1.4} />
-        <path d="M-58,-12 L-58,-28 Q-58,-38 -46,-38 L22,-38 Q44,-38 54,-30 Q60,-26 60,-18 L60,-12 Q60,-8 56,-8 L-54,-8 Q-58,-8 -58,-12 Z" fill="#4a4526" />
-        <line x1={-56} y1={-26} x2={58} y2={-26} stroke="#c8a04a" strokeWidth={2} />
-        <line x1={-12} y1={-36} x2={-12} y2={-12} stroke="#2e2c17" strokeWidth={1.4} />
-        <circle cx={57} cy={-21} r={3.6} fill="#f4e2a6" />
-        <rect x={-60.5} y={-24} width={3} height={7} rx={1} fill="#b3202e" />
+        <path d="M15,-37 L21,-37 L16.5,-59 L12,-59 Z" fill="rgba(210,228,232,.4)" stroke="url(#carChrome)" strokeWidth={1.6} strokeLinejoin="round" />
+        <path d="M-62,-16 C-63,-27 -60,-35 -49,-37 L16,-37.5 C32,-37.5 46,-35.5 54,-31 C60,-28 63,-22.5 63,-17 L63,-14 L46.5,-14 A13.5,13.5 0 0 0 19.5,-14 L-19.5,-14 A13.5,13.5 0 0 0 -46.5,-14 L-62,-14 Z" fill="url(#carBody)" />
+        <path d="M-58,-35.2 L16,-35.8 C30,-35.8 44,-34 52,-30" fill="none" stroke="rgba(255,240,220,.45)" strokeWidth={1} strokeLinecap="round" />
+        <path d="M-61,-25 L61.5,-23.5" stroke="#d6b46a" strokeWidth={1.1} />
+        <path d="M-12,-35 L-12,-15" stroke="rgba(0,0,0,.28)" strokeWidth={0.8} />
+        <rect x={-9.5} y={-31} width={5} height={1.4} rx={0.7} fill="url(#carChrome)" />
+        <rect x={-19.5} y={-15.5} width={39} height={2.6} rx={1.2} fill="#3b2a20" />
+        <path d="M30,-37 L60,-23" stroke="#f3b6c3" strokeWidth={1.4} opacity={0.95} />
+        <circle cx={38} cy={-39} r={3.4} fill="#d9536d" />
+        <circle cx={34.6} cy={-38} r={2.4} fill="#f2b705" />
+        <circle cx={41.4} cy={-38} r={2.4} fill="#e8862a" />
+        <circle cx={38} cy={-39} r={1.2} fill="#a8304b" />
+        <circle cx={53} cy={-33} r={4.2} fill="url(#carChrome)" />
+        <circle cx={53.6} cy={-33} r={2.7} fill="#fff6d5" />
+        <rect x={61} y={-19} width={4.2} height={5.6} rx={1.6} fill="url(#carChrome)" />
+        <rect x={-65} y={-19} width={4.2} height={5.6} rx={1.6} fill="url(#carChrome)" />
+        <rect x={-63} y={-31} width={2.6} height={5} rx={1} fill="#e04a3a" />
         {garland}
-        <circle cx={-33} cy={-10} r={14} fill="#fbf5e5" opacity={0.0} />
         {wheel(-33, refs.w1)}
         {wheel(33, refs.w2)}
       </g>
@@ -438,7 +505,7 @@ function App() {
     refs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
     const s = scale();
     const vh = sceneRef.current.clientHeight;
-    const ty = Math.min(0, vh * cam.current.r - (pt.y - 40) * s);
+    const ty = Math.min(0, Math.max(vh - H * s, vh * cam.current.r - (pt.y - 40) * s)); // never scroll past the map's bottom edge
     worldRef.current.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`;
     lenRef.current = len;
   }, []);
@@ -446,7 +513,7 @@ function App() {
   const setCam = (r, instant) => {
     gsap.killTweensOf(cam.current);
     if (instant) { cam.current.r = r; placeCar(lenRef.current); return; }
-    gsap.to(cam.current, { r, duration: 0.7, ease: "power2.inOut", onUpdate: () => placeCar(lenRef.current) });
+    gsap.to(cam.current, { r, duration: 0.7, ease: "power3.inOut", onUpdate: () => placeCar(lenRef.current) });
   };
 
   useLayoutEffect(() => {
@@ -476,8 +543,8 @@ function App() {
   useLayoutEffect(() => {
     if (phase === "intro" && sheetRef.current) {
       const el = sheetRef.current;
-      gsap.fromTo(el, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "power3.out" });
-      gsap.fromTo(el.querySelectorAll("[data-reveal]"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, delay: 0.25, ease: "power2.out" });
+      gsap.fromTo(el, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: "expo.out" });
+      gsap.fromTo(el.querySelectorAll("[data-reveal]"), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, delay: 0.15, ease: "expo.out" });
     }
     if (phase === "arrived" && stopRef.current) {
       const el = stopRef.current;
@@ -490,14 +557,15 @@ function App() {
         dy = a.top + a.height / 2 - (b.top + b.height / 2);
       }
       const tl = gsap.timeline();
-      tl.fromTo(card, { x: dx, y: dy, scale: 0.06, rotation: -10, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.85, ease: "back.out(1.3)" });
-      tl.fromTo(card.querySelectorAll("[data-in]"), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.09, ease: "power2.out" }, "-=0.25");
-      tl.fromTo(el.querySelectorAll("[data-after]"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08 }, "-=0.3");
-      petals(26);
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" });
+      tl.fromTo(card, { x: dx, y: dy, scale: 0.4, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0);
+      tl.fromTo(card.querySelectorAll("[data-in]"), { y: 8, opacity: 0, filter: "blur(2px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, stagger: 0.06, ease: "expo.out", clearProps: "filter" }, 0.25);
+      tl.fromTo(el.querySelectorAll("[data-after]"), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "expo.out" }, 0.3);
+      petals(14);
     }
     if (phase === "finale" && finaleRef.current) {
-      gsap.fromTo(finaleRef.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" });
-      petals(36);
+      gsap.fromTo(finaleRef.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" });
+      petals(24);
     }
   }, [phase, stop]);
 
@@ -508,7 +576,7 @@ function App() {
   function hidePanels(cb) {
     const els = [sheetRef.current, stopRef.current, finaleRef.current].filter(Boolean);
     if (!els.length) return cb();
-    gsap.to(els, { opacity: 0, y: 30, duration: 0.35, ease: "power2.in", onComplete: cb });
+    gsap.to(els, { opacity: 0, y: 16, duration: 0.2, ease: "power2.out", onComplete: cb });
   }
 
   function burstAt(x, y, color) {
@@ -529,16 +597,16 @@ function App() {
       const pt = pathRef.current.getPointAtLength(lenRef.current);
       burstAt(pt.x, pt.y - 40, "#c8a04a");
     });
-    tl.to(refs.couple.current, { y: 0, duration: 0.5, ease: "back.out(2.4)" });
+    tl.to(refs.couple.current, { y: 0, duration: 0.5, ease: "back.out(1.6)" });
   }
 
   function drive(to, cb) {
     const from = lenRef.current;
     const dur = Math.min(3.6, Math.max(1.3, Math.abs(to - from) / 170));
-    bobTween.current = gsap.to(refs.bob.current, { y: -2.2, duration: 0.16, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    bobTween.current = gsap.to(refs.bob.current, { y: -1.4, duration: 0.22, repeat: -1, yoyo: true, ease: "sine.inOut" });
     const o = { len: from };
     gsap.to(o, {
-      len: to, duration: dur, ease: "power1.inOut",
+      len: to, duration: dur, ease: "power2.inOut",
       onUpdate: () => placeCar(o.len),
       onComplete: () => { bobTween.current && bobTween.current.kill(); gsap.set(refs.bob.current, { y: 0 }); cb(); },
     });
@@ -546,7 +614,7 @@ function App() {
 
   function arrive(i) {
     const f = FUNCS[i];
-    gsap.fromTo(refs.squash.current, { scaleY: 0.86, scaleX: 1.06, transformOrigin: "50% 100%" }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "elastic.out(1,0.4)" });
+    gsap.fromTo(refs.squash.current, { scaleY: 0.92, scaleX: 1.03, transformOrigin: "50% 100%" }, { scaleY: 1, scaleX: 1, duration: 0.6, ease: "elastic.out(1,0.5)" });
     const pin = pinRefs.current[i];
     if (pin) gsap.fromTo(pin, { scale: 0.6, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.7, ease: "elastic.out(1,0.45)" });
     burstAt(f.pin.x, f.pin.y - 28, f.dot);
@@ -583,7 +651,7 @@ function App() {
       setPhase("driving");
       const tl = gsap.timeline({ onComplete: () => drive(geo.stopLens[0], () => arrive(0)) });
       tl.to(refs.couple.current, { y: 56, duration: 0.25, ease: "power2.in" });
-      tl.to(refs.couple.current, { y: 0, duration: 0.55, ease: "back.out(2.6)" });
+      tl.to(refs.couple.current, { y: 0, duration: 0.5, ease: "back.out(1.6)" });
     });
   }
 
@@ -611,9 +679,11 @@ function App() {
           </defs>
           {MAP_ART.map((a) => <image key={a.src} href={a.src} x={a.x} y={a.y} width={a.w} height={a.h} preserveAspectRatio="xMidYMid slice" />)}
 
-          <path d={ROAD_D} fill="none" stroke="#d9c49a" strokeWidth={44} strokeLinecap="round" />
-          <path ref={pathRef} d={ROAD_D} fill="none" stroke="#f3e7cb" strokeWidth={38} strokeLinecap="round" />
-          <path d={ROAD_D} fill="none" stroke="#a6824f" strokeWidth={2.6} strokeDasharray="0.1 11" strokeLinecap="round" />
+          <path d={ROAD_IN} fill="none" stroke="#e4d3ab" strokeWidth={46} strokeLinecap="round" />
+          <path d={ROAD_IN} fill="none" stroke="#f6eed8" strokeWidth={39} strokeLinecap="round" />
+          <path d={ROAD_IN} fill="none" stroke="#fffaf0" strokeWidth={30} strokeLinecap="round" opacity={0.55} />
+          <path ref={pathRef} d={ROAD_D} fill="none" stroke="none" />
+          <path d={ROAD_IN} fill="none" stroke="#c4a46c" strokeWidth={1.6} strokeDasharray="7 9" strokeLinecap="round" />
 
           <g transform="translate(200,2222)">
             <rect x={-96} y={-16} width={192} height={32} rx={16} fill="#fefaee" stroke="#a6824f" strokeWidth={1} />
@@ -627,10 +697,11 @@ function App() {
             return (
               <g key={fn.name} className="pin" role="button" tabIndex={phase === "cover" ? -1 : 0} aria-label={`Go to ${fn.name}, ${fn.short}, ${fn.t}`} onClick={() => goTo(i)} onKeyDown={onPinKey(i)}>
                 <rect x={Math.min(b.x, fn.pin.x - 18)} y={b.y - 6} width={b.w + 40} height={b.h + 52} fill="transparent" />
-                <rect className="plabel" x={b.x} y={b.y} width={b.w} height={b.h} rx={8} fill="#fefaee" stroke={active ? "#3b3920" : "#a6824f"} strokeWidth={active ? 1.6 : 1} />
+                <rect className="plabel" x={b.x} y={b.y} width={b.w} height={b.h} rx={10} fill="#fffaf0" stroke={active ? "#3b3920" : "#d9c49a"} strokeWidth={active ? 1.6 : 1.2} />
                 <text x={b.x + 12} y={b.y + 19} className="svgLabel">{fn.name}</text>
                 <text x={b.x + 12} y={b.y + 37} className="svgSub">{fn.short} · {fn.t}</text>
                 <g ref={(el) => (pinRefs.current[i] = el)} transform={`translate(${fn.pin.x},${fn.pin.y})`}>
+                  <ellipse cx={0} cy={0} rx={7} ry={2.2} fill="#3b3920" opacity={0.18} />
                   {active && <circle cx={0} cy={-29} r={18} className="pulse" fill="none" stroke="#a6824f" strokeWidth={1.6} />}
                   <path d="M0,0 C-9,-13 -15,-19 -15,-29 A15,15 0 1 1 15,-29 C15,-19 9,-13 0,0 Z" fill={done ? fn.dot : "#a6824f"} stroke="#fefaee" strokeWidth={2} />
                   <circle cx={0} cy={-29} r={9} fill="#fefaee" />
@@ -670,7 +741,7 @@ function App() {
       {phase === "arrived" && f && (
         <div className="stopLayer" ref={stopRef} key={stop} role="dialog" aria-live="polite" aria-label={f.name}>
           <div className="stopInner">
-            <p className="eyebrow stopTag" data-after>Celebration {stop + 1} of {FUNCS.length}</p>
+            <p className="stopTag" data-after>Celebration {stop + 1} of {FUNCS.length}</p>
             <div className="fnWrap"><FnCard f={f} /></div>
             <div className="actions" data-after>
               {stop > 0 && <button id="back" className="ghost" onClick={() => goTo(stop - 1)}>Back</button>}
