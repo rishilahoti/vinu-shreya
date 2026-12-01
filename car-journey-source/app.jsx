@@ -6,9 +6,9 @@
 const { useState, useRef, useEffect, useLayoutEffect, useCallback } = React;
 
 const W = 400;
-const H = 1950;
+const H = 2510;
 const ROAD_D =
-  "M200,170 C200,300 110,350 110,470 S290,630 290,750 S110,910 110,1030 S290,1190 290,1310 S110,1470 140,1590 S200,1640 200,1690";
+  "M200,170 C200,300 110,350 110,470 S290,630 290,750 S110,910 110,1030 S290,1190 290,1310 S110,1470 110,1590 S290,1750 290,1870 S110,2030 140,2150 S200,2200 200,2250";
 
 const VENUE = "Heaven Space Resort";
 const ADDRESS = "Mhow-Manpur Road, Indore";
@@ -16,24 +16,32 @@ const MAPS_URL = "https://www.google.com/maps/place/Heaven+sppace+resort/data=!4
 const RSVP_NUM = "917354513427";
 const VARMAALA_AT = "2027-02-02T13:00:00+05:30"; // time still to confirm (12 PM on the other invite)
 
-/* Outfit colours follow each function's colour theme on the invite. */
+/* Outfit colours per stop (placeholders until real couple art). */
 const LOOKS = [
+  { img: null, groom: { coat: "#f2c14e", safa: "#c0392b", trim: "#7a1f1f" }, bride: { dress: "#e86a1c", dupatta: "#f2c14e" } },
   { img: null, groom: { coat: "#e3a531", safa: "#b3202e", trim: "#1f6b4f" }, bride: { dress: "#b3202e", dupatta: "#e3a531" } },
   { img: null, groom: { coat: "#1a9aa0", safa: "#f2b705", trim: "#c2185b" }, bride: { dress: "#c2185b", dupatta: "#f2b705" } },
   { img: null, groom: { coat: "#1f2a52", safa: "#6e1f2a", trim: "#c9a24a" }, bride: { dress: "#6e1f2a", dupatta: "#c9a24a" } },
+  { img: null, groom: { coat: "#c9a24a", safa: "#d4502a", trim: "#7a1f1f" }, bride: { dress: "#8e1b3a", dupatta: "#c9a24a" } },
   { img: null, groom: { coat: "#f4ecd8", safa: "#a5122a", trim: "#c8a04a" }, bride: { dress: "#a5122a", dupatta: "#c8a04a" } },
 ];
 
+/* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra); venue not given yet. Baraat: assumed at the wedding venue. */
 const FUNCS = [
+  { name: "Ganesh Pujan", layers: [["img/c3-bells.jpg", "bells l"], ["img/c3-bells.jpg", "bells r"], ["img/c3-lotus.jpg", "lotus"]], cls: "f5", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 AM onwards", t: "8:00 AM", venue: null,
+    dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 470 }, pin: { x: 226, y: 460 }, side: 1 },
   { name: "Maayra", art: "img/fn3.jpg", cls: "f1", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "10:00 AM onwards", t: "10:00 AM", venue: "The Golden Royal Hall",
-    theme: "Regal Rajasthani Poshaks & Bandhani", dots: ["#b3202e", "#e3a531", "#1f6b4f"], tint: "morning", anchor: { x: 110, y: 470 }, pin: { x: 250, y: 460 }, side: 1 },
-  { name: "Prem Ki Leela", feathers: true, cls: "f2", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "2:00 PM onwards", t: "2:00 PM", venue: "Outside Courtyard",
-    theme: "Colourful & Vibrant Silks", dots: ["#c2185b", "#1a9aa0", "#f2b705"], tint: "afternoon", anchor: { x: 290, y: 750 }, pin: { x: 170, y: 740 }, side: -1 },
+    dot: "#b3202e", tint: "morning", anchor: { x: 290, y: 750 }, pin: { x: 200, y: 740 }, side: -1 },
+  { name: "Raas Leela", feathers: true, cls: "f2", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "2:00 PM onwards", t: "2:00 PM", venue: "Outside Courtyard",
+    dot: "#c2185b", tint: "afternoon", anchor: { x: 110, y: 1030 }, pin: { x: 226, y: 1020 }, side: 1 },
   { name: "Reception", art: "img/fn2.jpg", cls: "f3", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 PM onwards", t: "8:00 PM", venue: "The Grand Lawn",
-    theme: "Imperial Bandhgalas & Safas", dots: ["#1f2a52", "#6e1f2a", "#c9a24a"], tint: "night", anchor: { x: 110, y: 1030 }, pin: { x: 250, y: 1020 }, side: 1 },
+    dot: "#1f2a52", tint: "night", anchor: { x: 290, y: 1310 }, pin: { x: 200, y: 1300 }, side: -1 },
+  { name: "Baraat", art: "img/fn1.jpg", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", venue: "Heaven Space Resort",
+    dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 1590 }, pin: { x: 226, y: 1580 }, side: 1 },
   { name: "Varmaala & Phere", art: "img/fn4.jpg", cls: "f4", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venue: "The Lotus",
-    theme: "Auspicious Crimson, Ivory & Zari Silks", dots: ["#a5122a", "#f4ecd8", "#c8a04a"], tint: "midday", anchor: { x: 290, y: 1310 }, pin: { x: 170, y: 1300 }, side: -1 },
+    dot: "#a5122a", tint: "midday", anchor: { x: 290, y: 1870 }, pin: { x: 212, y: 1860 }, side: -1 },
 ];
+const NUM_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 
 /* Invite art placed on the map (checked clear of the road and pin labels). */
 const MAP_ART = [
@@ -43,16 +51,20 @@ const MAP_ART = [
   { src: "img/c4-tl.jpg", x: 0, y: 750, w: 80, h: 158 },
   { src: "img/c2-br.jpg", x: 260, y: 1020, w: 140, h: 150 },
   { src: "img/c7-bl.jpg", x: 0, y: 1320, w: 120, h: 162 },
-  { src: "img/c8-bot.jpg", x: 0, y: 1690, w: 400, h: 256 },
+  { src: "img/c4-br.jpg", x: 300, y: 1590, w: 100, h: 119 },
+  { src: "img/c9-tl.jpg", x: 0, y: 1880, w: 150, h: 81 },
+  { src: "img/c8-bot.jpg", x: 0, y: 2250, w: 400, h: 256 },
 ];
 
 const TINTS = ["morning", "afternoon", "night", "midday"];
 const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 function labelBox(f) {
-  const w = Math.max(f.name.length * 7.6, 96) + 24;
-  const x = f.side > 0 ? f.pin.x + 18 : f.pin.x - 18 - w;
-  return { x, y: f.pin.y - 46, w, h: 40 };
+  // Sized for 14px bold labels; widths are checked against the real text in testing.
+  const sub = `${f.short} · ${f.t}`;
+  const w = Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
+  const x = f.side > 0 ? f.pin.x + 18 : Math.max(6, f.pin.x - 18 - w);
+  return { x, y: f.pin.y - 52, w, h: 46 };
 }
 
 /* Rose and lotus petals, as on the invite's scroll. */
@@ -159,8 +171,10 @@ function Car({ look, refs }) {
 /* ---------- Function card (same layout as the invite) ---------- */
 function FnCard({ f }) {
   return (
-    <div className={`fn ${f.cls}`} style={{ "--t1": f.dots[0], "--t2": f.dots[1], "--t3": f.dots[2] }}>
-      {f.feathers ? (
+    <div className={`fn ${f.cls}`}>
+      {f.layers ? (
+        f.layers.map(([src, c], k) => <img key={k} className={`layer ${c}`} src={src} alt="" />)
+      ) : f.feathers ? (
         <>
           <img className="feather tl" src="img/feather-tl.webp" alt="" width="245" height="340" />
           <img className="feather br" src="img/feather-br.webp" alt="" width="211" height="316" />
@@ -168,26 +182,17 @@ function FnCard({ f }) {
       ) : (
         <img src={f.art} alt="" width="780" height="1388" />
       )}
-      <span className="tint" />
-      <span className="col">
-        <span className="fdate" data-in>{f.d}<sup>{f.sfx}</sup></span>
-        <span className="fday" data-in>{f.day}</span>
-        <span className="fname" data-in>{f.name}</span>
-        <span className="ftime" data-in>{f.time}</span>
-        <span className="fvenue" data-in>at {f.venue}</span>
-      </span>
+        <span className="col">
+          <span className="fdate" data-in>{f.d}<sup>{f.sfx}</sup></span>
+          <span className="fday" data-in>{f.day}</span>
+          <span className="fname" data-in>{f.name}</span>
+          <span className="ftime" data-in>{f.time}</span>
+          <span className="fvenue" data-in>{f.venue ? `at ${f.venue}` : "Venue to be shared soon"}</span>
+        </span>
     </div>
   );
 }
 
-function ThemePill({ f }) {
-  return (
-    <span className="theme">
-      <span className="tl">Colour theme <span className="dots">{f.dots.map((c) => <i key={c} style={{ background: c }} />)}</span></span>
-      <em>{f.theme}</em>
-    </span>
-  );
-}
 
 /* ---------- Cover: Shri Ganesh ---------- */
 function Cover({ onOpen, coverRef }) {
@@ -318,7 +323,7 @@ function Rsvp() {
           <div>
             <div className="rs-head">
               <span className="rs-q">Which ceremonies?</span>
-              <button type="button" className="rs-all" onClick={() => setCer(FUNCS.map((f) => f.name))}>All four</button>
+              <button type="button" className="rs-all" onClick={() => setCer(FUNCS.map((f) => f.name))}>All {NUM_WORDS[FUNCS.length]}</button>
             </div>
             <div className="rs-tiles">
               {FUNCS.map((f) => (
@@ -370,8 +375,8 @@ function Finale({ onReplay, finaleRef }) {
           <ol className="list">
             {FUNCS.map((f) => (
               <li key={f.name}>
-                <span className="dot" style={{ background: f.dots[0] }} />
-                <span className="ln"><b>{f.name}</b><small>{f.venue}</small></span>
+                <span className="dot" />
+                <span className="ln"><b>{f.name}</b><small>{f.venue || "Venue to be shared soon"}</small></span>
                 <span className="when">{f.short}<small>{f.t}</small></span>
               </li>
             ))}
@@ -544,7 +549,7 @@ function App() {
     gsap.fromTo(refs.squash.current, { scaleY: 0.86, scaleX: 1.06, transformOrigin: "50% 100%" }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "elastic.out(1,0.4)" });
     const pin = pinRefs.current[i];
     if (pin) gsap.fromTo(pin, { scale: 0.6, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.7, ease: "elastic.out(1,0.45)" });
-    burstAt(f.pin.x, f.pin.y - 28, f.dots[0]);
+    burstAt(f.pin.x, f.pin.y - 28, f.dot);
     setCam(0.11);
     setTimeout(() => {
       setVisited((v) => (v.includes(i) ? v : [...v, i]));
@@ -588,7 +593,7 @@ function App() {
     hidePanels(() => {
       setPhase("driving");
       setCam(0.3);
-      drive(geo.total, () => { burstAt(200, 1660, "#c8a04a"); setStop(-2); setPhase("finale"); busy.current = false; });
+      drive(geo.total, () => { burstAt(200, 2220, "#c8a04a"); setStop(-2); setPhase("finale"); busy.current = false; });
     });
   }
 
@@ -600,7 +605,7 @@ function App() {
   return (
     <div className="scene" ref={sceneRef}>
       <div className="world" ref={worldRef}>
-        <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Map of the journey to the four celebrations">
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Map of the journey to the ${NUM_WORDS[FUNCS.length]} celebrations`}>
           <defs>
             <clipPath id="seatClip"><rect x={-70} y={-150} width={140} height={113} /></clipPath>
           </defs>
@@ -610,9 +615,9 @@ function App() {
           <path ref={pathRef} d={ROAD_D} fill="none" stroke="#f3e7cb" strokeWidth={38} strokeLinecap="round" />
           <path d={ROAD_D} fill="none" stroke="#a6824f" strokeWidth={2.6} strokeDasharray="0.1 11" strokeLinecap="round" />
 
-          <g transform="translate(200,1662)">
-            <rect x={-82} y={-14} width={164} height={28} rx={14} fill="#fefaee" stroke="#a6824f" strokeWidth={1} />
-            <text x={0} y={5} textAnchor="middle" className="svgVenue">{VENUE}</text>
+          <g transform="translate(200,2222)">
+            <rect x={-96} y={-16} width={192} height={32} rx={16} fill="#fefaee" stroke="#a6824f" strokeWidth={1} />
+            <text x={0} y={5.5} textAnchor="middle" className="svgVenue">{VENUE}</text>
           </g>
 
           {FUNCS.map((fn, i) => {
@@ -623,11 +628,11 @@ function App() {
               <g key={fn.name} className="pin" role="button" tabIndex={phase === "cover" ? -1 : 0} aria-label={`Go to ${fn.name}, ${fn.short}, ${fn.t}`} onClick={() => goTo(i)} onKeyDown={onPinKey(i)}>
                 <rect x={Math.min(b.x, fn.pin.x - 18)} y={b.y - 6} width={b.w + 40} height={b.h + 52} fill="transparent" />
                 <rect className="plabel" x={b.x} y={b.y} width={b.w} height={b.h} rx={8} fill="#fefaee" stroke={active ? "#3b3920" : "#a6824f"} strokeWidth={active ? 1.6 : 1} />
-                <text x={b.x + 12} y={b.y + 17} className="svgLabel">{fn.name}</text>
-                <text x={b.x + 12} y={b.y + 32} className="svgSub">{fn.short} · {fn.t}</text>
+                <text x={b.x + 12} y={b.y + 19} className="svgLabel">{fn.name}</text>
+                <text x={b.x + 12} y={b.y + 37} className="svgSub">{fn.short} · {fn.t}</text>
                 <g ref={(el) => (pinRefs.current[i] = el)} transform={`translate(${fn.pin.x},${fn.pin.y})`}>
                   {active && <circle cx={0} cy={-29} r={18} className="pulse" fill="none" stroke="#a6824f" strokeWidth={1.6} />}
-                  <path d="M0,0 C-9,-13 -15,-19 -15,-29 A15,15 0 1 1 15,-29 C15,-19 9,-13 0,0 Z" fill={done ? fn.dots[0] : "#a6824f"} stroke="#fefaee" strokeWidth={2} />
+                  <path d="M0,0 C-9,-13 -15,-19 -15,-29 A15,15 0 1 1 15,-29 C15,-19 9,-13 0,0 Z" fill={done ? fn.dot : "#a6824f"} stroke="#fefaee" strokeWidth={2} />
                   <circle cx={0} cy={-29} r={9} fill="#fefaee" />
                   <text x={0} y={-24.5} textAnchor="middle" className="pinNum">{i + 1}</text>
                 </g>
@@ -665,9 +670,8 @@ function App() {
       {phase === "arrived" && f && (
         <div className="stopLayer" ref={stopRef} key={stop} role="dialog" aria-live="polite" aria-label={f.name}>
           <div className="stopInner">
-            <p className="eyebrow" data-after>Celebration {stop + 1} of {FUNCS.length}</p>
+            <p className="eyebrow stopTag" data-after>Celebration {stop + 1} of {FUNCS.length}</p>
             <div className="fnWrap"><FnCard f={f} /></div>
-            <div data-after><ThemePill f={f} /></div>
             <div className="actions" data-after>
               {stop > 0 && <button id="back" className="ghost" onClick={() => goTo(stop - 1)}>Back</button>}
               {stop === FUNCS.length - 1 ? (
