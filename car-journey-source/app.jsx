@@ -44,12 +44,12 @@ const NUM_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "e
 const MAP_ART = [
   { src: "img/c2-tl.jpg", x: 0, y: 0, w: 200, h: 108 },
   { src: "img/c3-bells.jpg", x: 330, y: 0, w: 50, h: 154 },
-  { src: "img/c8-tr.jpg", x: 310, y: 530, w: 90, h: 196 },
-  { src: "img/c4-tl.jpg", x: 0, y: 810, w: 80, h: 158 },
-  { src: "img/c2-br.jpg", x: 260, y: 1090, w: 140, h: 150 },
-  { src: "img/c7-bl.jpg", x: 0, y: 1370, w: 120, h: 162 },
-  { src: "img/c4-br.jpg", x: 300, y: 1650, w: 100, h: 119 },
-  { src: "img/c9-tl.jpg", x: 0, y: 1930, w: 150, h: 81 },
+  { src: "img/c8-tr.jpg", m: "T", x: 310, y: 530, w: 90, h: 196 },
+  { src: "img/c4-tl.jpg", m: "T", x: 0, y: 810, w: 80, h: 158 },
+  { src: "img/c2-br.jpg", m: "B", x: 260, y: 1090, w: 140, h: 150 },
+  { src: "img/c7-bl.jpg", m: "B", x: 0, y: 1370, w: 120, h: 162 },
+  { src: "img/c4-br.jpg", m: "B", x: 300, y: 1650, w: 100, h: 119 },
+  { src: "img/c9-tl.jpg", m: "T", x: 0, y: 1930, w: 150, h: 81 },
   { src: "img/c8-bot.jpg", x: 0, y: 2250, w: 400, h: 256 },
 ];
 
@@ -223,71 +223,220 @@ const rose = (x, y, r) => `<circle cx='${x}' cy='${y}' r='${r}' fill='#d9536d'/>
 const leaf = (x, y, a, l = 7, c = "#4f8f32") => `<g transform='translate(${x},${y}) rotate(${a})'><path d='M0,0 Q${l * 0.34},${l * 0.5} 0,${l} Q${-l * 0.34},${l * 0.5} 0,0 Z' fill='${c}'/><path d='M0,.6 V${l - 0.8}' stroke='#2f5d1c' stroke-width='.25'/></g>`;
 const diya = (x, y, s = 1) => `<g transform='translate(${x},${y}) scale(${s})'><path d='M-5.4,-1 Q0,4.6 5.4,-1 Z' fill='#c4622d' stroke='#8a3d1a' stroke-width='.4'/><path d='M-5.4,-1 Q0,.6 5.4,-1' fill='none' stroke='#f2c14e' stroke-width='.5'/></g>${flame(x, y - s, s * 0.62)}`;
 const sparkle = (x, y, s, c = GOLD) => `<path d='M${x},${y - 2.6 * s} Q${x},${y} ${x + 2.6 * s},${y} Q${x},${y} ${x},${y + 2.6 * s} Q${x},${y} ${x - 2.6 * s},${y} Q${x},${y} ${x},${y - 2.6 * s} Z' fill='${c}'/>`;
+/* v11 figure helpers: simple drawn people, kept flat and stylised on purpose. Feet sit at (x,y); f=1 faces right, -1 faces left. */
+const SKIN = "#cf9468";
+const gopi = (x, y, s, c, f = 1, skin = c, arms = "up") => `<g transform='translate(${x},${y}) scale(${(s * f).toFixed(2)},${s})'>
+<path d='M-1.5,-11 Q-7.5,-4 -8.5,0 Q-4,1.6 0,.6 Q4,1.6 8.5,0 Q7.5,-4 1.5,-11 Z' fill='${c}'/><path d='M-8.5,0 Q-4,1.6 0,.6 Q4,1.6 8.5,0' fill='none' stroke='${GOLD}' stroke-width='.5'/>
+<path d='M-1.6,-11 L-1.3,-16 Q0,-17 1.3,-16 L1.6,-11 Z' fill='${c}'/><circle cx='0' cy='-18.5' r='2' fill='${skin}'/>
+<path d='M.8,-20.3 Q-1.6,-21.2 -2.4,-19 Q-4.4,-15 -4.6,-11 Q-3,-12.6 -1.6,-15.6 Z' fill='${c}' opacity='.85'/>
+${arms === "up" ? `<path d='M1.1,-15.6 Q3.4,-18 4.4,-21.4 M-1.1,-15.6 Q-3.6,-14.6 -5,-12.6' fill='none' stroke='${skin}' stroke-width='.85' stroke-linecap='round'/><path d='M3.4,-22.6 l2,2.2 M-6.2,-13.6 l2.2,2' stroke='${GOLD}' stroke-width='.55' stroke-linecap='round'/>` : `<path d='M1.1,-15.6 Q3.4,-13 4.6,-13.4 M-1.1,-15.6 Q-3,-17.6 -3.6,-20.4' fill='none' stroke='${skin}' stroke-width='.85' stroke-linecap='round'/>`}</g>`;
+const krishna = (x, y, s, f = 1) => `<g transform='translate(${x},${y}) scale(${(s * f).toFixed(2)},${s})'>
+<path d='M-2,-11 L-3.8,0 L-.7,0 L0,-6 L.7,0 L3.8,0 L2,-11 Z' fill='#e0a92a'/><path d='M-2,-11 L-1.8,-16.2 Q0,-17.2 1.8,-16.2 L2,-11 Z' fill='#2c5aa0'/>
+<path d='M-1.8,-15.8 Q0,-11.6 1.8,-15.8' fill='none' stroke='#e86a8a' stroke-width='.55' stroke-dasharray='.5 .4'/>
+<circle cx='0' cy='-18.7' r='2' fill='#2c5aa0'/><path d='M-1.7,-20.2 L-1.2,-22.6 L0,-21.4 L1.2,-22.6 L1.7,-20.2 Z' fill='#e3b94b'/>
+<g transform='rotate(24 1.4 -23)'><ellipse cx='1.4' cy='-24.6' rx='.95' ry='2.4' fill='#2e8b57'/><circle cx='1.4' cy='-25.4' r='.55' fill='#1a5e8a'/></g>
+<path d='M1.4,-18.2 L9,-16.6' stroke='#8a5a2b' stroke-width='.6' stroke-linecap='round'/>
+<path d='M1.6,-15.8 Q3,-17.6 4.2,-17.5 M-1.5,-15.8 Q1.8,-15 6.6,-17' fill='none' stroke='#2c5aa0' stroke-width='.85' stroke-linecap='round'/></g>`;
+const dancer = (x, y, s, kurta, safa, f = 1) => `<g transform='translate(${x},${y}) scale(${(s * f).toFixed(2)},${s})'>
+<path d='M-1.3,-8 L-2.6,-.2 M1.3,-8 L2.6,-.2' stroke='#f3e3c0' stroke-width='1.3' stroke-linecap='round'/>
+<path d='M-2.1,-16 L2.1,-16 L3,-7 L-3,-7 Z' fill='${kurta}'/><circle cx='0' cy='-18.3' r='1.9' fill='${SKIN}'/>
+<ellipse cx='0' cy='-20' rx='2.3' ry='1.4' fill='${safa}'/><path d='M-2,-20 q-2,1.2 -2,3.4' fill='none' stroke='${safa}' stroke-width='.7'/>
+<path d='M1.8,-15.4 L3.8,-19.4 L4.4,-22.8 M-1.8,-15.4 L-3.9,-19.6 L-3.8,-23' fill='none' stroke='${kurta}' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'/>
+<circle cx='4.4' cy='-23.1' r='.5' fill='${SKIN}'/><circle cx='-3.8' cy='-23.3' r='.5' fill='${SKIN}'/></g>`;
+const dholi = (x, y, s, f = 1) => `<g transform='translate(${x},${y}) scale(${(s * f).toFixed(2)},${s})'>
+<path d='M-1.3,-8 L-2.6,-.2 M1.3,-8 L2.6,-.2' stroke='#f3e3c0' stroke-width='1.3' stroke-linecap='round'/>
+<path d='M-2.1,-16 L2.1,-16 L3,-7 L-3,-7 Z' fill='#fffaf0' stroke='#d9c49a' stroke-width='.2'/><circle cx='0' cy='-18.3' r='1.9' fill='${SKIN}'/>
+<ellipse cx='0' cy='-20' rx='2.4' ry='1.5' fill='#e8771c'/><path d='M-2,-20 q-2.2,1.2 -2.2,3.6' fill='none' stroke='#e8771c' stroke-width='.7'/>
+<path d='M-1.8,-15.6 L3.6,-10.8' stroke='#8e1b3a' stroke-width='.5'/>
+<path d='M-4.2,-12 Q0,-12.8 4.2,-12 V-7.6 Q0,-6.8 -4.2,-7.6 Z' fill='#c0392b' stroke='#7a1f16' stroke-width='.3'/>
+<path d='M-3.4,-8.2 L-2.2,-11.4 L-1,-8.2 L.2,-11.4 L1.4,-8.2 L2.6,-11.4 L3.4,-8.6' fill='none' stroke='#f2c14e' stroke-width='.4'/>
+<ellipse cx='-4.2' cy='-9.8' rx='.9' ry='2.3' fill='#f3e3c0' stroke='${GOLD}' stroke-width='.35'/><ellipse cx='4.2' cy='-9.8' rx='.9' ry='2.3' fill='#f3e3c0' stroke='${GOLD}' stroke-width='.35'/>
+<path d='M1.8,-15.2 L4,-13.6 L6.6,-12.4 M-1.8,-15.2 L-3.6,-14.2 L-5.6,-13.2' fill='none' stroke='#fffaf0' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M6.4,-12.6 L4.8,-10.4 M-5.4,-13.4 L-6,-10.6' stroke='#5b3b1e' stroke-width='.4' stroke-linecap='round'/></g>`;
+const groom = (x, y, s, f = 1) => `<g transform='translate(${x},${y}) scale(${(s * f).toFixed(2)},${s})'>
+<ellipse cx='-1.1' cy='-.35' rx='1.1' ry='.45' fill='#8a5a2b'/><ellipse cx='1.3' cy='-.35' rx='1.1' ry='.45' fill='#8a5a2b'/>
+<path d='M-1.9,-7 L-1.7,-.6 L-.4,-.6 L-.2,-7 Z M.2,-7 L.5,-.6 L1.9,-.6 L1.9,-7 Z' fill='#fffaf0' stroke='#d9c49a' stroke-width='.2'/>
+<path d='M-2.4,-15.6 Q0,-16.6 2.4,-15.6 L3.2,-6.4 Q0,-5.6 -3.2,-6.4 Z' fill='#f3e3c0' stroke='${GOLD}' stroke-width='.25'/>
+${[-14.6, -13.2, -11.8, -10.4].map(v => `<circle cx='.4' cy='${v}' r='.22' fill='${GOLD}'/>`).join("")}
+<path d='M2.2,-15.5 L-2.9,-8.1 L-2.1,-7.5 L2.8,-14.7 Z' fill='#b3202e'/><path d='M-3.2,-6.4 Q0,-5.6 3.2,-6.4' fill='none' stroke='${GOLD}' stroke-width='.4'/>
+<circle cx='0' cy='-17.8' r='1.75' fill='${SKIN}'/>
+<path d='M-1.95,-18.3 Q-2.1,-21.5 0,-21.4 Q2.2,-21.3 1.95,-18.3 Q0,-19.1 -1.95,-18.3 Z' fill='#b3202e'/><path d='M-1.9,-18.9 Q0,-19.7 1.9,-18.9' fill='none' stroke='#f2c14e' stroke-width='.3'/>
+<path d='M.7,-21.2 Q1.6,-23 .5,-24.1' fill='none' stroke='#fff3dc' stroke-width='.55' stroke-linecap='round'/><circle cx='.8' cy='-20.6' r='.38' fill='#f2c14e'/>
+<path d='M-1.8,-19.2 q-1.5,1.2 -1.3,3.6' fill='none' stroke='#b3202e' stroke-width='.6'/>
+<path d='M-1.6,-16.1 Q0,-12.6 1.6,-16.1' fill='none' stroke='#e8771c' stroke-width='.6' stroke-dasharray='.5 .35'/>
+<path d='M1.9,-15 Q3.6,-12.6 4.6,-12.8' fill='none' stroke='#f3e3c0' stroke-width='1.05' stroke-linecap='round'/><circle cx='4.8' cy='-12.9' r='.45' fill='${SKIN}'/></g>`;
+const bride = (x, y, s, f = 1) => `<g transform='translate(${x},${y}) scale(${(s * f).toFixed(2)},${s})'>
+<path d='M-1.7,-10.2 Q-5.8,-4 -6.8,-.3 Q0,.8 6.8,-.3 Q5.8,-4 1.7,-10.2 Z' fill='#b3202e'/><path d='M-6.8,-.3 Q0,.8 6.8,-.3' fill='none' stroke='#f2c14e' stroke-width='.6'/>
+${[[-3.4, -2.6], [0, -3.4], [3.4, -2.6], [-1.6, -6], [1.6, -6]].map(([a, b]) => `<circle cx='${a}' cy='${b}' r='.3' fill='#f2c14e'/>`).join("")}
+<path d='M-1.5,-10.2 L-1.4,-15.4 Q0,-16.2 1.4,-15.4 L1.5,-10.2 Z' fill='#b3202e'/><path d='M-1.6,-10.3 H1.6' stroke='#f2c14e' stroke-width='.4'/>
+<circle cx='-1.35' cy='-17.3' r='.9' fill='#2b1a10'/><circle cx='0' cy='-17.6' r='1.65' fill='${SKIN}'/><circle cx='.75' cy='-18.9' r='.3' fill='#f2c14e'/>
+<path d='M.5,-19.15 Q-1,-20.2 -2.1,-18.4 Q-3.8,-14 -5,-7.6 Q-3,-8.6 -1.5,-12 Q-1,-15.2 -.7,-17 Q-.4,-18.4 .5,-19.15 Z' fill='#d9536d' opacity='.92'/>
+<path d='M.5,-19.15 Q-1,-20.2 -2.1,-18.4 Q-3.8,-14 -5,-7.6' fill='none' stroke='#f2c14e' stroke-width='.35'/>
+<path d='M1.3,-15 Q3,-12.6 4.2,-12.8' fill='none' stroke='#b3202e' stroke-width='1' stroke-linecap='round'/><circle cx='4.4' cy='-12.9' r='.42' fill='${SKIN}'/></g>`;
+const peacock = (x, y, s, f = 1, c = GOLD) => `<g transform='translate(${x},${y}) scale(${(s * f).toFixed(2)},${s})' fill='${c}'>
+<path d='M-1,0.6 Q-7,1.6 -10.5,6.4 Q-6,5.8 -.6,2.6 Z'/><ellipse cx='0' cy='0' rx='2.4' ry='1.6'/>
+<path d='M1.4,-.7 Q2.6,-3 2,-4.6' fill='none' stroke='${c}' stroke-width='.95'/><circle cx='2.1' cy='-5' r='.8'/><path d='M2.8,-5.1 l1.1,.35 l-1.1,.25 Z'/>
+<path d='M1.8,-5.7 l-.4,-1.4 M2.2,-5.7 l0,-1.5 M2.6,-5.7 l.4,-1.4' stroke='${c}' stroke-width='.25'/>
+<circle cx='-6' cy='3.3' r='.5' fill='#fff3dc'/><circle cx='-8.6' cy='5.1' r='.5' fill='#fff3dc'/><circle cx='-3.6' cy='2.1' r='.42' fill='#fff3dc'/></g>`;
+const camel = (x, y, s, f = 1, c = "#b07a2c") => `<g transform='translate(${x},${y}) scale(${(s * f).toFixed(2)},${s})'>
+<path d='M-4.2,-5 V0 M-2.8,-5 V0 M2.2,-5 V0 M3.6,-5 V0' stroke='${c}' stroke-width='.8' stroke-linecap='round'/>
+<path d='M-6.2,-4.6 Q-6,-9 -3,-9.6 Q-1.6,-12.4 .6,-12 Q2.4,-11.2 3,-9.4 Q5,-8.6 5,-4.6 Z' fill='${c}'/>
+<path d='M4.2,-7.2 Q6.8,-7.6 7.6,-11.6 L8.6,-13.2' fill='none' stroke='${c}' stroke-width='1.3' stroke-linecap='round'/><ellipse cx='9.4' cy='-13.2' rx='1.4' ry='.75' fill='${c}'/>
+<path d='M-6,-7 q-1.2,1 -.7,3.2' fill='none' stroke='${c}' stroke-width='.5'/>
+<path d='M-3.6,-9.4 Q-1,-10.8 2.6,-9.6 L2.4,-6.2 Q-.6,-5.4 -3.4,-6.4 Z' fill='#b3202e'/><path d='M-3.4,-6.4 Q-.6,-5.4 2.4,-6.2' fill='none' stroke='#f2c14e' stroke-width='.45' stroke-dasharray='.4 .5'/>
+${[-2.6, -.6, 1.4].map(v => `<path d='M${v},-5.8 v1.4' stroke='#f2b705' stroke-width='.4'/>`).join("")}</g>`;
+const burst = (x, y, r, c1, c2, n, d) => `<g class='fw' style='animation-delay:${d}s'>${Array.from({
+  length: n
+}, (_, k) => {
+  const a = k / n * Math.PI * 2 + .2,
+    cx = Math.cos(a),
+    sy = Math.sin(a);
+  return `<path d='M${(x + cx * r * .32).toFixed(1)},${(y + sy * r * .32).toFixed(1)} L${(x + cx * r).toFixed(1)},${(y + sy * r).toFixed(1)}' stroke='${c1}' stroke-width='.5' stroke-linecap='round'/><circle cx='${(x + cx * r * 1.1).toFixed(1)}' cy='${(y + sy * r * 1.1).toFixed(1)}' r='.55' fill='${c2}'/><circle cx='${(x + cx * r * .62).toFixed(1)}' cy='${(y + sy * r * .62).toFixed(1)}' r='.32' fill='${c2}'/>`;
+}).join("")}<circle cx='${x}' cy='${y}' r='.95' fill='#fff3c4'/></g>`;
+const flute = (x, y, a) => `<g transform='translate(${x},${y}) rotate(${a})'><path d='M-1.7,-12 H1.7 L1.15,-5 Q0,-3.9 -1.15,-5 Z' fill='#f6d98a' fill-opacity='.85' stroke='${GOLD}' stroke-width='.3'/><path d='M-1.45,-9.4 H1.45' stroke='#fff3c4' stroke-width='.3'/><path d='M0,-4.3 V0' stroke='${GOLD}' stroke-width='.45'/><ellipse cx='0' cy='0' rx='1.7' ry='.42' fill='${GOLD}'/><circle cx='-.4' cy='-7' r='.25' fill='#fff'/><circle cx='.5' cy='-8.4' r='.2' fill='#fff'/></g>`;
+const confetti = (pts, cs) => pts.map(([x, y, r], k) => `<rect x='${x}' y='${y}' width='1.5' height='.8' rx='.2' fill='${cs[k % cs.length]}' transform='rotate(${r} ${x} ${y})'/>`).join("");
 const CARD_ART = {
   /* Ganesh Pujan: a mango-leaf and marigold toran, Shubh and Labh, a rangoli with diyas */
   ganesh: FRAME + `<g class='ca-t'><path d='M5,7.2 H85' stroke='${GOLD}' stroke-width='.8'/>
-${Array.from({ length: 13 }, (_, k) => { const x = 9 + k * 6; if (k % 2 === 0) return leaf(x, 7.6, 0, 9.5);
+${Array.from({
+    length: 13
+  }, (_, k) => {
+    const x = 9 + k * 6;
+    if (k % 2 === 0) return leaf(x, 7.6, 0, 9.5);
     const n = k === 5 || k === 7 ? 5 : k === 3 || k === 9 ? 4 : 3;
-    return `<path d='M${x},7.6 V${8 + n * 3.1}' stroke='#8a5a2b' stroke-width='.3'/>` + Array.from({ length: n }, (_, j) => bloom(x, 10 + j * 3.1, 1.55, j % 2 ? "#f2b705" : "#e8771c", j % 2 ? "#f8d05a" : "#f6a723")).join(""); }).join("")}
+    return `<path d='M${x},7.6 V${8 + n * 3.1}' stroke='#8a5a2b' stroke-width='.3'/>` + Array.from({
+      length: n
+    }, (_, j) => bloom(x, 10 + j * 3.1, 1.55, j % 2 ? "#f2b705" : "#e8771c", j % 2 ? "#f8d05a" : "#f6a723")).join("");
+  }).join("")}
 <text x='17' y='33' text-anchor='middle' font-size='6' fill='#b3202e'>शुभ</text><text x='73' y='33' text-anchor='middle' font-size='6' fill='#b3202e'>लाभ</text></g>
 <g class='ca-b'>${petalRing(45, 136, 16, 13.5, 2.6, 4.6, "#e86a8a")}${petalRing(45, 136, 12, 9, 2.2, 3.8, "#f08a24", 15)}${petalRing(45, 136, 8, 5, 1.6, 2.8, "#f6c341")}
-<circle cx='45' cy='136' r='2.6' fill='#b3202e'/>${Array.from({ length: 16 }, (_, k) => { const a = (k / 16) * Math.PI * 2; return `<circle cx='${(45 + Math.cos(a) * 19.5).toFixed(1)}' cy='${(136 + Math.sin(a) * 19.5).toFixed(1)}' r='.7' fill='${GOLD}'/>`; }).join("")}
+<circle cx='45' cy='136' r='2.6' fill='#b3202e'/>${Array.from({
+    length: 16
+  }, (_, k) => {
+    const a = k / 16 * Math.PI * 2;
+    return `<circle cx='${(45 + Math.cos(a) * 19.5).toFixed(1)}' cy='${(136 + Math.sin(a) * 19.5).toFixed(1)}' r='.7' fill='${GOLD}'/>`;
+  }).join("")}
 ${diya(15, 146)}${diya(75, 146)}${bloom(24, 151, 2.2)}${bloom(66, 151, 2.2)}${leaf(20.5, 151, -110, 4)}${leaf(69.5, 151, 110, 4)}</g>`,
-
-  /* Maayra: a Rajasthani jharokha in bandhani red, mirror-work along the sill */
-  maayra: `<g class='ca-t'><path d='M5,5 H85 V155 H80 V46 A7,7 0 0 0 74,34 A9,9 0 0 0 64,24.5 A9,9 0 0 0 53,17.6 Q48,16 45,11 Q42,16 37,17.6 A9,9 0 0 0 26,24.5 A9,9 0 0 0 16,34 A7,7 0 0 0 10,46 V155 H5 Z' fill='#a5122a'/>
+  /* Maayra: a Marwari jharokha, leheriya pillars, a pair of peacocks, and the mama's thaal with a safa and chunari, camels at the sill */
+  maayra: `<g class='ca-t'><path d='M5,5 H85 V46 H80 A7,7 0 0 0 74,34 A9,9 0 0 0 64,24.5 A9,9 0 0 0 53,17.6 Q48,16 45,11 Q42,16 37,17.6 A9,9 0 0 0 26,24.5 A9,9 0 0 0 16,34 A7,7 0 0 0 10,46 H5 Z' fill='#a5122a'/>
+${[5, 80].map(x0 => `<rect x='${x0}' y='46' width='5' height='109' fill='#f2b705'/>` + Array.from({
+    length: 20
+  }, (_, k) => {
+    const y = 50 + k * 5.15;
+    return `<path d='M${x0},${y.toFixed(2)} L${x0 + 5},${(y - 3).toFixed(2)} V${(y - 0.6).toFixed(2)} L${x0},${(y + 2.4).toFixed(2)} Z' fill='${["#c2185b", "#2e8b57", "#e8771c", "#1a9aa0"][k % 4]}'/>`;
+  }).join("")).join("")}
 <path d='M10,155 V46 A7,7 0 0 1 16,34 A9,9 0 0 1 26,24.5 A9,9 0 0 1 37,17.6 Q42,16 45,11 Q48,16 53,17.6 A9,9 0 0 1 64,24.5 A9,9 0 0 1 74,34 A7,7 0 0 1 80,46 V155' fill='none' stroke='${GOLD}' stroke-width='.9'/>
-${[[9, 10], [17, 9], [27, 9], [36, 10], [54, 10], [63, 9], [73, 9], [81, 10], [9, 19], [20, 17], [70, 17], [81, 19], [8, 29], [82, 29], [7.5, 40], [82.5, 40]]
-    .concat(Array.from({ length: 11 }, (_, k) => [7.5, 52 + k * 9.6]), Array.from({ length: 11 }, (_, k) => [82.5, 52 + k * 9.6]))
-    .map(([x, y]) => `<g fill='#fff3dc'><circle cx='${x}' cy='${y}' r='.55'/><circle cx='${x - 1.3}' cy='${y}' r='.4'/><circle cx='${x + 1.3}' cy='${y}' r='.4'/><circle cx='${x}' cy='${y - 1.3}' r='.4'/><circle cx='${x}' cy='${y + 1.3}' r='.4'/></g>`).join("")}
+<path d='M5,46 H10 M80,46 H85' stroke='${GOLD}' stroke-width='.7'/>
+${[[9, 10], [81, 10], [9, 19], [81, 19], [8, 29], [82, 29], [7.5, 40], [82.5, 40], [36, 10], [54, 10]].map(([x, y]) => `<g fill='#fff3dc'><circle cx='${x}' cy='${y}' r='.55'/><circle cx='${x - 1.3}' cy='${y}' r='.4'/><circle cx='${x + 1.3}' cy='${y}' r='.4'/><circle cx='${x}' cy='${y - 1.3}' r='.4'/><circle cx='${x}' cy='${y + 1.3}' r='.4'/></g>`).join("")}
+${peacock(25, 13, 0.82, 1)}${peacock(65, 13, 0.82, -1)}
 <path d='M45,11 V16' stroke='${GOLD}' stroke-width='.5'/>${bloom(45, 17.4, 1.6, "#f2b705", "#f8d05a")}<path d='M44.2,19 l-.6,5 M45,19 v5.6 M45.8,19 l.6,5' stroke='#c2185b' stroke-width='.5'/></g>
-<g class='ca-b'><g fill='none' stroke='#a5122a' stroke-width='.5'><rect x='36.5' y='113.5' width='17' height='17' transform='rotate(45 45 122)'/><rect x='38' y='115' width='14' height='14'/><circle cx='45' cy='122' r='4.4'/></g>
-${petalRing(45, 122, 8, 8.6, 1.3, 2.6, "#f2b705")}<circle cx='45' cy='122' r='1.6' fill='#a5122a'/>${[0, 90, 180, 270].map(a => `<circle cx='45' cy='108.6' r='.8' fill='#a5122a' transform='rotate(${a} 45 122)'/>`).join("")}
-<path d='M10,141 H80' stroke='${GOLD}' stroke-width='.6'/>${Array.from({ length: 9 }, (_, k) => { const x = 14 + k * 7.75;
-    return `<path d='M${x - 3.9},141 Q${x},146 ${x + 3.9},141' fill='none' stroke='${GOLD}' stroke-width='.5'/><circle cx='${x}' cy='147.4' r='2' fill='#cfe3e8' stroke='${GOLD}' stroke-width='.6'/><circle cx='${x - 0.6}' cy='146.8' r='.55' fill='#fff'/>
-<path d='M${x},149.4 v3' stroke='${["#c2185b", "#1a9aa0", "#f2b705"][k % 3]}' stroke-width='1.1' stroke-linecap='round'/>`; }).join("")}</g>`,
-
-  /* Raas Leela: the feathers stay; a sharad-purnima moon and a string of ghungroo join them */
+<g class='ca-b'><ellipse cx='45' cy='135.4' rx='15.5' ry='3.2' fill='#e3b94b' stroke='#8a6420' stroke-width='.4'/><ellipse cx='45' cy='134.8' rx='12.6' ry='2.2' fill='none' stroke='#fff3c4' stroke-width='.35'/>
+<rect x='33' y='127.4' width='24' height='6.4' rx='.8' fill='#b3202e'/>${Array.from({
+    length: 18
+  }, (_, k) => `<circle cx='${(34.6 + (k % 9) * 2.6 + (k > 8 ? 1.3 : 0)).toFixed(1)}' cy='${k > 8 ? 131.8 : 129.4}' r='.38' fill='#fff3dc'/>`).join("")}
+<path d='M33,133.8 H57' stroke='#f2c14e' stroke-width='.6'/>
+<rect x='35.5' y='123.4' width='19' height='4.4' rx='.7' fill='#f2b705'/>${Array.from({
+    length: 7
+  }, (_, k) => `<circle cx='${(37.4 + k * 2.55).toFixed(1)}' cy='125.6' r='.4' fill='#b3202e'/>`).join("")}
+<path d='M37,123.6 Q45,126.6 53,123.6 L52.4,119.4 Q45,121.8 37.6,119.4 Z' fill='#c2185b' stroke='#f2c14e' stroke-width='.35'/>
+<path d='M37.6,119.4 Q36.6,110.4 45,109.4 Q53.4,110.4 52.4,119.4 Q45,121.8 37.6,119.4 Z' fill='#e8771c'/>
+<path d='M38,117.2 Q45,113.2 52,117.2' fill='none' stroke='#c2185b' stroke-width='1.1'/><path d='M38.6,114.4 Q45,110.6 51.6,114.4' fill='none' stroke='#2e8b57' stroke-width='1'/><path d='M40.4,111.8 Q45,109.6 49.8,111.8' fill='none' stroke='#f2b705' stroke-width='.9'/>
+<path d='M52.2,115.6 Q57.6,113.4 59,108.4 Q55.6,111.2 51.6,112.6 Z' fill='#c2185b'/><path d='M52.4,114.6 Q56,112.8 57.6,110' fill='none' stroke='#f2b705' stroke-width='.4'/>
+<path d='M45.2,113 Q43.6,107.6 46.6,104.6 Q46.2,109 46.4,113 Z' fill='#fff3dc' stroke='${GOLD}' stroke-width='.25'/><circle cx='45.4' cy='113.6' r='1' fill='#f2c14e' stroke='#8a6420' stroke-width='.25'/><circle cx='45.4' cy='113.6' r='.42' fill='#1a9aa0'/>
+<path d='M11,150.2 H79' stroke='${GOLD}' stroke-width='.55'/>${camel(19, 150, 1, 1)}${camel(71, 150, 1, -1)}
+${Array.from({
+    length: 11
+  }, (_, k) => `<path d='M${(13 + k * 6.4).toFixed(1)},151.6 l1.2,2 l1.2,-2 Z' fill='${["#c2185b", "#f2b705", "#1a9aa0"][k % 3]}'/>`).join("")}</g>`,
+  /* Raas Leela: the moon and the feathers stay; a faded ring of Krishna, Radha and the gopis dancing under it */
   raas: `<g class='ca-t'><circle cx='73' cy='21' r='13' fill='#f6e7b0' opacity='.35'/><circle cx='73' cy='21' r='8.4' fill='#f8e6a6' stroke='#e3c46b' stroke-width='.4'/>
 <circle cx='70' cy='19' r='1.6' fill='#efd68a'/><circle cx='76' cy='24' r='1.1' fill='#efd68a'/>
 ${[[56, 11, 1.4], [84, 38, 1.1], [60, 33, 0.9], [85, 9, 0.9]].map(([x, y, s]) => sparkle(x, y, s)).join("")}</g>
-<g class='ca-b'><path d='${swag([5, 136], [24, 160], [52, 150])}' fill='none' stroke='#b3202e' stroke-width='1.1'/>
-${Array.from({ length: 11 }, (_, k) => { const [x, y] = qpt([5, 136], [24, 160], [52, 150], 0.08 + k * 0.084); const c = y + 2; return `<circle cx='${x.toFixed(1)}' cy='${c.toFixed(1)}' r='1.9' fill='#e0b44c' stroke='#8a6420' stroke-width='.35'/><path d='M${(x - 0.75).toFixed(1)},${(c + 0.85).toFixed(1)} h1.5' stroke='#4a3013' stroke-width='.45' stroke-linecap='round'/><circle cx='${(x - 0.6).toFixed(1)}' cy='${(c - 0.7).toFixed(1)}' r='.5' fill='#fff3c4'/>`; }).join("")}
-${bloom(5.5, 135, 2.2, "#c2185b", "#e86a8a")}${bloom(52, 149.5, 2.2, "#c2185b", "#e86a8a")}</g>`,
-
-  /* Reception: strands of fairy lights and a small chandelier, roses at the foot */
-  reception: FRAME + `<g class='ca-t'>${[[[5, 7], [25, 24], [45, 9]], [[45, 9], [65, 24], [85, 7]], [[5, 15], [45, 38], [85, 15]]].map(([a, c, b], s) =>
-    `<path d='${swag(a, c, b)}' fill='none' stroke='${GOLD}' stroke-width='.3'/>` + Array.from({ length: s === 2 ? 13 : 7 }, (_, k, arr) => { const [x, y] = qpt(a, c, b, (k + 0.5) / (s === 2 ? 13 : 7));
-      return `<g class='tw' style='animation-delay:${((k * 0.37 + s * 0.5) % 2.4).toFixed(2)}s'><circle cx='${x.toFixed(1)}' cy='${(y + 1.2).toFixed(1)}' r='2' fill='#ffd36b' opacity='.28'/><circle cx='${x.toFixed(1)}' cy='${(y + 1.2).toFixed(1)}' r='.9' fill='#ffe9a8'/></g>`; }).join("")).join("")}
+<g class='ca-b'><g opacity='.34'><ellipse cx='38' cy='142' rx='29' ry='7.5' fill='none' stroke='${GOLD}' stroke-width='.5' stroke-dasharray='1 1.2'/>
+${gopi(13, 137, 0.9, "#7b2d8e", 1)}${gopi(24, 131.5, 0.8, "#1a9aa0", 1)}${gopi(53, 131.5, 0.8, "#e8771c", -1)}${gopi(63, 137, 0.9, "#c2185b", -1)}
+${krishna(34, 141, 1.3)}${gopi(45, 141, 1.25, "#b3202e", -1, "#b3202e", "down")}
+${gopi(17, 151.5, 1.05, "#d9536d", 1)}${gopi(58.5, 151.5, 1.05, "#2e8b57", -1)}</g>
+${[[8, 112, 0.8], [30, 104, 0.6], [50, 108, 0.7]].map(([x, y, s]) => `<g class='tw'>${sparkle(x, y, s, "#e3c46b")}</g>`).join("")}</g>`,
+  /* Reception: fairy lights and a chandelier above; fireworks, glitter and a champagne toast below */
+  reception: FRAME + `<g class='ca-t'>${[[[5, 7], [25, 24], [45, 9]], [[45, 9], [65, 24], [85, 7]], [[5, 15], [45, 38], [85, 15]]].map(([a, c, b], s) => `<path d='${swag(a, c, b)}' fill='none' stroke='${GOLD}' stroke-width='.3'/>` + Array.from({
+    length: s === 2 ? 13 : 7
+  }, (_, k, arr) => {
+    const [x, y] = qpt(a, c, b, (k + 0.5) / (s === 2 ? 13 : 7));
+    return `<g class='tw' style='animation-delay:${((k * 0.37 + s * 0.5) % 2.4).toFixed(2)}s'><circle cx='${x.toFixed(1)}' cy='${(y + 1.2).toFixed(1)}' r='2' fill='#ffd36b' opacity='.28'/><circle cx='${x.toFixed(1)}' cy='${(y + 1.2).toFixed(1)}' r='.9' fill='#ffe9a8'/></g>`;
+  }).join("")).join("")}
 <path d='M45,5 V14' stroke='${GOLD}' stroke-width='.5'/><path d='M40,14 H50 L48,16.4 H42 Z' fill='${GOLD}'/>
 <path d='M36,19 Q45,25 54,19' fill='none' stroke='${GOLD}' stroke-width='.8'/><path d='M45,16.4 V24' stroke='${GOLD}' stroke-width='.8'/>
 ${[36, 40.5, 45, 49.5, 54].map((x, k) => `<path d='M${x},${19 + (k === 2 ? 5 : k % 2 ? 3 : 0)} l-.9,2 l.9,2.6 l.9,-2.6 Z' fill='#e9f2f5' stroke='#a9c3cc' stroke-width='.25'/>`).join("")}
 ${flame(36, 18.6, 0.36)}${flame(54, 18.6, 0.36)}${flame(45, 15.6, 0.36)}</g>
-<g class='ca-b'>${[[18, 112, 1.1], [71, 104, 1.3], [27, 128, 0.8], [62, 125, 0.9], [45, 136, 0.7], [80, 122, 0.7], [10, 100, 0.7]].map(([x, y, s]) => sparkle(x, y, s, "#e3c46b")).join("")}
-${[1, -1].map(d => { const X = v => (d > 0 ? v : 90 - v); return `${leaf(X(10), 139, -150 * d, 8)}${leaf(X(25), 151, -75 * d, 7)}${leaf(X(17), 141, -115 * d, 6)}
-${rose(X(10), 149, 5.8)}${rose(X(20.5), 152.5, 4.4)}${rose(X(9), 136.5, 4)}${bloom(X(16), 143.5, 2, "#fffdf6", "#f1df9a")}${bloom(X(28.5), 154, 1.6, "#fffdf6", "#f1df9a")}`; }).join("")}</g>`,
-
-  /* Baraat: bunting overhead, a dhol and a shehnai striking up below */
-  baraat: FRAME + `<g class='ca-t'>${[[[5, 6.5], [45, 30], [85, 6.5], 13, 5], [[5, 17], [45, 40], [85, 17], 11, 3.8]].map(([a, c, b, n, z], s) =>
-    `<path d='${swag(a, c, b)}' fill='none' stroke='#8a5a2b' stroke-width='.35'/>` + Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, [x, y] = qpt(a, c, b, t);
-      return `<path d='M${(x - z / 2).toFixed(1)},${y.toFixed(1)} H${(x + z / 2).toFixed(1)} L${x.toFixed(1)},${(y + z * 1.25).toFixed(1)} Z' fill='${["#c2185b", "#f2b705", "#1a9aa0", "#e86a1c", "#7b2d8e"][(k + s * 2) % 5]}'/>`; }).join("")).join("")}</g>
-<g class='ca-b'><g transform='translate(25,143) rotate(-8)'><path d='M-9,-7.4 Q0,-19 9,-7.4' fill='none' stroke='#8e1b3a' stroke-width='1'/>
-<path d='M-12,-7 Q0,-9.4 12,-7 V7 Q0,9.4 -12,7 Z' fill='#c0392b' stroke='#7a1f16' stroke-width='.4'/>
-<path d='${Array.from({ length: 9 }, (_, k) => `${k ? "L" : "M"}${-10.5 + k * 2.625},${k % 2 ? 6 : -6}`).join(" ")}' fill='none' stroke='#f2c14e' stroke-width='.55'/>
-<ellipse cx='-12' cy='0' rx='2.6' ry='7.2' fill='#f3e3c0' stroke='${GOLD}' stroke-width='.6'/><ellipse cx='12' cy='0' rx='2.6' ry='7.2' fill='#f3e3c0' stroke='${GOLD}' stroke-width='.6'/></g>
-<g transform='translate(52,131) rotate(38)'><rect x='-2.4' y='-.9' width='3' height='1.8' rx='.5' fill='#5b3b1e'/><path d='M0,-1.1 L22,-2.3 L22,2.3 L0,1.1 Z' fill='#8a5a2b' stroke='#5b3b1e' stroke-width='.3'/>
-${[5, 10, 15].map(x => `<path d='M${x},-1.6 V1.6' stroke='${GOLD}' stroke-width='.7'/>`).join("")}${[7.5, 12.5, 17.5].map(x => `<circle cx='${x}' cy='0' r='.42' fill='#2b1a10'/>`).join("")}
-<path d='M22,-2.3 Q26,-3.4 28.4,-7 V7 Q26,3.4 22,2.3 Z' fill='${GOLD}' stroke='#8a6420' stroke-width='.35'/></g>
-${[[67, 122, 0], [76, 129, 1]].map(([x, y, d]) => `<g fill='${GOLD}' stroke='${GOLD}'><ellipse cx='${x}' cy='${y}' rx='1.3' ry='.95' transform='rotate(-20 ${x} ${y})' stroke='none'/><path d='M${x + 1.1},${y - 0.3} V${y - 5.4}${d ? ` H${x + 4.4} V${y - 1.3}` : ` q1.6,1 2.2,2.8`}' fill='none' stroke-width='.45'/>${d ? `<ellipse cx='${x + 3.3}' cy='${y - 1}' rx='1.3' ry='.95' transform='rotate(-20 ${x + 3.3} ${y - 1})' stroke='none'/>` : ""}</g>`).join("")}</g>`,
-
-  /* Varmaala & Phere: two garlands, rose and marigold, and the seven diyas of the seven vows */
+<g class='ca-b'>${[[22, 158, 21, 118], [68, 158, 67, 115], [46, 158, 46, 131]].map(([a, b, c, d]) => `<path d='M${a},${b} Q${(a + c) / 2 + 3},${(b + d) / 2} ${c},${d + 3}' fill='none' stroke='#e3c46b' stroke-width='.35' stroke-dasharray='.6 1' opacity='.55'/>`).join("")}
+${burst(21, 115, 10.5, "#e3c46b", "#fff3c4", 14, 0)}${burst(67, 112, 12, "#e86a8a", "#ffd1dc", 16, 0.9)}${burst(46, 130, 8.5, "#7fd6d1", "#e9fbf9", 12, 1.7)}${burst(12, 133, 5.5, "#e3c46b", "#fff3c4", 10, 0.5)}${burst(79, 128, 6, "#f2c14e", "#ffe9a8", 10, 1.3)}
+${[[34, 103, 1], [57, 128, 0.8], [81, 101, 0.8], [9, 101, 0.7], [35, 138, 0.7], [62, 142, 0.6]].map(([x, y, s], k) => `<g class='tw' style='animation-delay:${(k * 0.4).toFixed(1)}s'>${sparkle(x, y, s, "#f1df9a")}</g>`).join("")}
+${Array.from({
+    length: 34
+  }, (_, k) => {
+    const x = 8 + (k * 37 % 74),
+      y = 138 + (k * 23 % 15);
+    return `<circle cx='${x}' cy='${y}' r='${(0.22 + (k % 3) * 0.12).toFixed(2)}' fill='${["#e3c46b", "#ffd1dc", "#fff3c4"][k % 3]}'/>`;
+  }).join("")}
+${flute(43.2, 153.4, -14)}${flute(46.8, 153.4, 14)}<g class='tw'>${sparkle(45, 139.6, 1.2, "#fff3c4")}</g></g>`,
+  /* Baraat: no bunting now; confetti overhead, and the dholi, the dancing guests and the decorated #VinamraKiBaraat car below */
+  baraat: FRAME + `<g class='ca-t'>${confetti([[14, 12, 20], [24, 20, -30], [33, 9, 60], [41, 17, 10], [52, 11, -40], [61, 19, 35], [70, 10, -15], [78, 18, 50], [19, 28, -55], [47, 26, 25], [66, 29, -20], [10, 21, 70], [83, 27, 15], [29, 33, 40], [57, 34, -60]], ["#c2185b", "#f2b705", "#1a9aa0", "#e86a1c", "#7b2d8e"])}
+<g fill='${GOLD}'><ellipse cx='16' cy='40' rx='1.3' ry='.95' transform='rotate(-20 16 40)'/><path d='M17.1,39.7 V34.6 q1.6,1 2.2,2.8' fill='none' stroke='${GOLD}' stroke-width='.45'/><ellipse cx='72' cy='38' rx='1.3' ry='.95' transform='rotate(-20 72 38)'/><ellipse cx='75.3' cy='37' rx='1.3' ry='.95' transform='rotate(-20 75.3 37)'/><path d='M73.1,37.7 V32.6 H76.4 V36.7' fill='none' stroke='${GOLD}' stroke-width='.45'/></g></g>
+<g class='ca-b'><path d='M7,150.4 H83' stroke='${GOLD}' stroke-width='.5'/>
+${dholi(12.5, 150, 1.05)}${dancer(23, 150, 0.95, "#f2b705", "#c2185b", 1)}${gopi(32.5, 150, 0.9, "#c2185b", 1, SKIN)}
+<rect x='36.6' y='116.4' width='34.4' height='6.8' rx='1' fill='#b3202e' stroke='#f2c14e' stroke-width='.45'/><text x='53.8' y='121.3' text-anchor='middle' font-size='3.6' fill='#fff3dc' style='font-family:var(--f-text);font-weight:700;letter-spacing:.01em'>#VinamraKiBaraat</text>
+<path d='M45,123.2 V124.4 M62.6,123.2 V124.4' stroke='${GOLD}' stroke-width='.6'/>
+<rect x='41' y='124.2' width='25.6' height='1.7' rx='.5' fill='#8e1b3a' stroke='${GOLD}' stroke-width='.3'/><path d='M42.2,125.9 V134 M65.2,125.9 V134' stroke='${GOLD}' stroke-width='.55'/>
+${Array.from({
+    length: 10
+  }, (_, k) => {
+    const [x, y] = qpt([42.2, 126], [53.7, 131.6], [65.2, 126], (k + 0.5) / 10);
+    return bloom(x.toFixed(1), y.toFixed(1), 0.95, k % 2 ? "#f2b705" : "#e8771c", "#f8d05a");
+  }).join("")}
+<path d='M40.5,144 Q38.8,139 41.4,134.8 Q42.4,134 44,134 H66 L67.2,131 H68.2 L68.2,134 H79 Q83.2,134.6 83.6,138.2 V144 Z' fill='#8e1b3a'/>
+<path d='M66.6,134 L67.8,127.2 H68.8 L68,134 Z' fill='#cfe3e8' stroke='${GOLD}' stroke-width='.25'/>
+<path d='M41,137.4 H82.6' stroke='#f2c14e' stroke-width='.5'/><path d='M41,141.4 H82.6' stroke='#f2c14e' stroke-width='.35' stroke-dasharray='.8 .6'/>
+<rect x='82.8' y='136' width='1.4' height='6' rx='.4' fill='${GOLD}'/><circle cx='83' cy='135.4' r='1.15' fill='#ffe9a8' stroke='${GOLD}' stroke-width='.35'/>
+${bloom(73, 133.2, 1.5, "#e8771c", "#f6a723")}${bloom(77.4, 133.6, 1.2, "#c2185b", "#e86a8a")}${leaf(70.8, 133.4, -100, 3)}${bloom(44.6, 136, 1.1, "#f2b705", "#f8d05a")}
+${[49, 75].map(x => `<path d='M${x - 6.4},144.4 A6.4,6.4 0 0 1 ${x + 6.4},144.4' fill='#6e1430' stroke='#f2c14e' stroke-width='.45'/><circle cx='${x}' cy='145.8' r='4.2' fill='#2b1a10'/><circle cx='${x}' cy='145.8' r='2.6' fill='#f3e3c0'/>${[0, 45, 90, 135].map(a => `<path d='M${x},143.3 V148.3' stroke='${GOLD}' stroke-width='.35' transform='rotate(${a} ${x} 145.8)'/>`).join("")}<circle cx='${x}' cy='145.8' r='.8' fill='${GOLD}'/>`).join("")}
+<path d='M44.8,144 H69.8' stroke='#5a0f22' stroke-width='.6'/></g>`,
+  /* Varmaala & Phere: the two garlands stay; the couple below, exchanging a varmala under a mandap arch */
   phere: FRAME + `<g class='ca-t'><path d='M8,6.6 H82' stroke='${GOLD}' stroke-width='.8'/>
-${[[13, 41, ["#c0263f", "#fffdf6"]], [49, 77, ["#e8771c", "#f2b705"]]].map(([l, r, cs]) => { const P = t => [0, 1].map(i => { const p = [[l, 6.6], [l, 40], [r, 40], [r, 6.6]]; return (1 - t) ** 3 * p[0][i] + 3 * (1 - t) ** 2 * t * p[1][i] + 3 * (1 - t) * t * t * p[2][i] + t ** 3 * p[3][i]; });
+${[[13, 41, ["#c0263f", "#fffdf6"]], [49, 77, ["#e8771c", "#f2b705"]]].map(([l, r, cs]) => {
+    const P = t => [0, 1].map(i => {
+      const p = [[l, 6.6], [l, 40], [r, 40], [r, 6.6]];
+      return (1 - t) ** 3 * p[0][i] + 3 * (1 - t) ** 2 * t * p[1][i] + 3 * (1 - t) * t * t * p[2][i] + t ** 3 * p[3][i];
+    });
     const m = (l + r) / 2;
-    return Array.from({ length: 23 }, (_, k) => { const [x, y] = P(k / 22); return k % 2 ? bloom(x.toFixed(1), y.toFixed(1), 1.5, cs[1], cs[1] === "#fffdf6" ? "#f1df9a" : "#f8d05a") : `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='1.75' fill='${cs[0]}'/>`; }).join("") +
-      `<path d='M${m - 1},33 l-1.4,7 M${m},33 v7.6 M${m + 1},33 l1.4,7' stroke='${cs[0]}' stroke-width='.55'/>${bloom(m, 32.6, 1.9, cs[0], cs[1])}`; }).join("")}</g>
-<g class='ca-b'><path d='${Array.from({ length: 31 }, (_, k) => { const a = (Math.PI * (30 + k * 4)) / 180; return `${k ? "L" : "M"}${(45 + Math.cos(a) * 31).toFixed(1)},${(117 + Math.sin(a) * 31 + 4).toFixed(1)}`; }).join(" ")}' fill='none' stroke='${GOLD}' stroke-width='.45' stroke-dasharray='.8 1.2'/>
-${Array.from({ length: 7 }, (_, k) => { const a = (Math.PI * (30 + k * 20)) / 180; return diya((45 + Math.cos(a) * 31).toFixed(1), (117 + Math.sin(a) * 31).toFixed(1), 0.72); }).join("")}</g>`,
+    return Array.from({
+      length: 23
+    }, (_, k) => {
+      const [x, y] = P(k / 22);
+      return k % 2 ? bloom(x.toFixed(1), y.toFixed(1), 1.5, cs[1], cs[1] === "#fffdf6" ? "#f1df9a" : "#f8d05a") : `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='1.75' fill='${cs[0]}'/>`;
+    }).join("") + `<path d='M${m - 1},33 l-1.4,7 M${m},33 v7.6 M${m + 1},33 l1.4,7' stroke='${cs[0]}' stroke-width='.55'/>${bloom(m, 32.6, 1.9, cs[0], cs[1])}`;
+  }).join("")}</g>
+<g class='ca-b'><path d='M19,153 V125 Q19,108.5 45,106 Q71,108.5 71,125 V153' fill='none' stroke='${GOLD}' stroke-width='.55' stroke-dasharray='1 1'/>
+${bloom(45, 106, 1.6, "#e8771c", "#f6a723")}${bloom(19, 125, 1.2, "#c2185b", "#e86a8a")}${bloom(71, 125, 1.2, "#c2185b", "#e86a8a")}
+<path d='M14,153.4 H76' stroke='${GOLD}' stroke-width='.6'/>
+${bride(35.6, 153, 2)}${groom(56, 153, 2, -1)}
+<path d='${Array.from({
+    length: 15
+  }, (_, k) => {
+    const t = k / 14,
+      x = 44.4 + (46.4 - 44.4) * t,
+      y = 127.2 + Math.sin(t * Math.PI) * 6.4;
+    return `${k ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`;
+  }).join(" ")}' fill='none' stroke='#2f5d1c' stroke-width='.25'/>
+${Array.from({
+    length: 9
+  }, (_, k) => {
+    const t = (k + 0.5) / 9,
+      a = t * Math.PI,
+      x = 45.4 - Math.cos(a) * 1.6,
+      y = 127.4 + Math.sin(a) * 6.2;
+    return bloom(x.toFixed(2), y.toFixed(2), 0.85, k % 2 ? "#f2b705" : "#e8771c", "#f8d05a");
+  }).join("")}
+${[[28, 111, -20], [62, 112, 30], [25, 117, 60], [58, 117, -40], [24, 128, 10], [66, 130, -10]].map(([x, y, r], k) => `<ellipse cx='${x}' cy='${y}' rx='.75' ry='1.2' fill='${k % 2 ? "#e86a8a" : "#e8771c"}' transform='rotate(${r} ${x} ${y})'/>`).join("")}
+<g class='tw'>${sparkle(45, 113, 0.9, "#e3c46b")}</g></g>`
 };
 function labelBox(f) {
   // Sized for 14px bold labels; widths are checked against the real text in testing.
@@ -639,6 +788,429 @@ function PreWedding() {
       h("button", { className: "close", ref: closeRef, onClick: close, "aria-label": "Close" }, "\xD7"),
       h("div", { className: `big${PHOTOS[open] ? "" : " ph-box"}` }, frame(open, true))), document.body));
 }
+/* ---------- How to reach: the hand-drawn map of the last 2 km (from the map-design page "Finding Heaven Space", Dec 2 version: starts from Indore, 5 steps) ----------
+   Built once into its own svg; ids are prefixed rm so they don't clash with the journey map. */
+const RM_SVG = "<defs><linearGradient id=\"rmCarBody\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a33a46\"/><stop offset=\".55\" stop-color=\"#7d2230\"/><stop offset=\"1\" stop-color=\"#561520\"/></linearGradient><linearGradient id=\"rmCarChrome\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbf3dc\"/><stop offset=\"1\" stop-color=\"#b59a64\"/></linearGradient></defs><g data-k=\"fields\"></g><g data-k=\"sideRoads\"></g><g data-k=\"road\"></g><g data-k=\"trees\"></g><g data-k=\"scenery\"></g><g data-k=\"trail\"></g><g data-k=\"badges\"></g><g data-k=\"labels\"></g><g data-k=\"carLayer\"></g><g data-k=\"bridge\"></g><g data-k=\"bubbleLayer\"></g>";
+const RM_LABEL = "Drawn map: coming from Indore along NH 52, past UP Bihar restaurant and the Parshuram Janmasthali board, left exit to Hari Om Kirana Bhandar, right under the highway on Hasalpur Road, then left past Chaudhary Iron Work and the Indian Oil pump to Heaven Space Resort";
+const RM_STEPS = [
+  "Coming from <b>Indore</b> on NH&nbsp;52, pass <b>UP Bihar restaurant</b>, then a green board for <b>Parshuram Janmasthali, 4&nbsp;km</b>.",
+  "Take the <b>exit on your left</b> towards Hasalpur Road and change lanes.",
+  "Turn right at <b>Hari Om Kirana Bhandar</b> onto Hasalpur Road.<small>It goes under the highway.</small>",
+  "Turn left after the underpass. Pass <b>Chaudhary Iron Work</b>, then the <b>Indian Oil pump</b>, both on your right.",
+  "Turn right into <b>Heaven Space Resort</b>, just after the pump."
+];
+function buildRouteMap(svg){
+
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => svg.querySelector('[data-k="' + id + '"]');
+const reduce = reduceMotion;
+
+/* The highway. Down the page is south-west along NH 52, towards Manpur. */
+const ROAD = "M262,-30 C262,60 270,110 262,170 S234,300 238,400 S260,620 252,740 S236,900 240,1040";
+const ROAD_W = 46;
+
+function el(tag, attrs, parent, html){
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (html != null) n.innerHTML = html;
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+/* road layers, in the invite's cream-on-cream style */
+const roadG = $("road");
+el("path",{d:ROAD,fill:"none",stroke:"#e4d3ab","stroke-width":ROAD_W,"stroke-linecap":"round"},roadG);
+el("path",{d:ROAD,fill:"none",stroke:"#f6eed8","stroke-width":ROAD_W-7,"stroke-linecap":"round"},roadG);
+el("path",{d:ROAD,fill:"none",stroke:"#fffaf0","stroke-width":ROAD_W-16,"stroke-linecap":"round",opacity:.55},roadG);
+const roadPath = el("path",{d:ROAD,fill:"none",stroke:"#c4a46c","stroke-width":1.4,"stroke-dasharray":"7 9","stroke-linecap":"round"},roadG);
+
+/* sample the road so we can ask where it is at any height */
+const RL = roadPath.getTotalLength();
+const samples = [];
+for (let s = 0; s <= RL; s += 2){ const p = roadPath.getPointAtLength(s); samples.push({s, x:p.x, y:p.y}); }
+function atY(y){ let best = samples[0]; for (const p of samples) if (Math.abs(p.y - y) < Math.abs(best.y - y)) best = p; return best; }
+const roadX = y => atY(y).x;
+const roadLeft = y => roadX(y) - ROAD_W / 2;
+const roadRight = y => roadX(y) + ROAD_W / 2;
+/* a point on one half of the highway: side -1 = screen left (west), +1 = screen right (east) */
+function half(y, side){
+  const a = atY(y), p = roadPath.getPointAtLength(a.s), q = roadPath.getPointAtLength(Math.min(a.s + 1, RL));
+  const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+  return {x: p.x + side * 10 * dy / len, y: p.y - side * 10 * dx / len};
+}
+function pathPts(d, step){ const t = el("path",{d,fill:"none"},svg), out = [];
+  const L2 = t.getTotalLength();
+  for (let s = 0; s <= L2; s += step){ const q = t.getPointAtLength(s); out.push([q.x, q.y]); }
+  const e = t.getPointAtLength(L2); out.push([e.x, e.y]); t.remove(); return out; }
+
+/* side roads: the left exit, Hasalpur Rd (under the highway) and the ramp back up on the far side */
+const sideG = $("sideRoads");
+const P0 = half(330, 1);                 // where the exit leaves the left-hand lane
+const J = {x:306, y:452};                // the exit meets Hasalpur Rd, at Hari Om Kirana Bhandar
+const SLIP = `M${P0.x.toFixed(1)},${P0.y.toFixed(1)} C${(P0.x + 6).toFixed(1)},${P0.y + 26} ${J.x},${J.y - 60} ${J.x},${J.y}`;
+const HASALPUR = `M420,438 C376,446 336,452 ${J.x},${J.y} S140,452 -20,440`;
+const hasPts = pathPts(HASALPUR, 2);
+const underX = roadX(J.y);
+const under = hasPts.reduce((m, p) => Math.abs(p[0] - underX) < Math.abs(m[0] - underX) ? p : m);
+const H = hasPts.reduce((m, p) => Math.abs(p[0] - (roadLeft(under[1]) - 6)) < Math.abs(m[0] - (roadLeft(under[1]) - 6)) ? p : m);
+const L0 = half(522, -1);                // back onto the west side, heading south
+const RAMP = `M${H[0].toFixed(1)},${H[1].toFixed(1)} C${(H[0] - 18).toFixed(1)},${(H[1] + 2).toFixed(1)} ${(L0.x - 6).toFixed(1)},${(L0.y - 44).toFixed(1)} ${L0.x.toFixed(1)},${L0.y.toFixed(1)}`;
+for (const [d, w] of [[HASALPUR, 18], [SLIP, 16], [RAMP, 14]]){
+  el("path",{d,fill:"none",stroke:"#e9dcbc","stroke-width":w,"stroke-linecap":"round"},sideG);
+  el("path",{d,fill:"none",stroke:"#f7f0dc","stroke-width":w-5,"stroke-linecap":"round"},sideG);
+}
+// shade where Hasalpur Rd runs under the highway
+el("rect",{x:roadLeft(under[1]) - 7, y:under[1] - 9, width:ROAD_W + 14, height:18, fill:"#5b3b1e", opacity:.18},sideG);
+el("path",{id:"rmHasalpurText",d:"M12,428 C70,432 120,436 176,438",fill:"none"},sideG);
+el("text",{class:"svgNote"},sideG,"<textPath href='#rmHasalpurText' startOffset='2'>Hasalpur Rd</textPath>");
+el("text",{x:(roadLeft(under[1]) - 8).toFixed(1),y:(under[1] - 13).toFixed(1),"text-anchor":"end",class:"svgNote",style:"font-size:12.5px"},sideG,"underpass");
+el("text",{x:320,y:384,class:"svgNote",style:"font-size:12.5px"},sideG,"exit left,");
+el("text",{x:320,y:399,class:"svgNote",style:"font-size:12.5px"},sideG,"change lanes");
+// Janapav Kuti village, east of the junction
+const vg = el("g",{},sideG);
+[[300,624],[318,632],[336,620],[350,638],[312,662],[330,656],[352,668]].forEach(([x,y],k) => {
+  el("rect",{x:x-5,y:y-6,width:10,height:7,fill:k%2?"#f2dfb8":"#efd2b0",stroke:"#5b3b1e","stroke-width":.7},vg);
+  el("path",{d:`M${x-6.5},${y-5.6} L${x},${y-11} L${x+6.5},${y-5.6} Z`,fill:"#c4622d",stroke:"#5b3b1e","stroke-width":.7},vg);
+});
+el("text",{x:330,y:604,"text-anchor":"middle",class:"svgPlace"},sideG,"Janapav Kuti");
+
+/* top and bottom of the highway */
+const topG = $("scenery");
+// coming in from Indore at the top of the highway
+el("g",{transform:"translate(176,30)"},topG,
+  `<rect x='-50' y='-14' width='100' height='26' rx='13' fill='#fffaf0' stroke='#a6824f' stroke-width='1.2'/>
+   <text y='4.2' text-anchor='middle' style='font:700 11.5px var(--f-display);fill:#3b3920'>From Indore</text>
+   <path d='M30,14 C36,30 44,40 52,48' fill='none' stroke='#8e1b3a' stroke-width='2' stroke-linecap='round'/>
+   <path d='M45.5,47.5 L52.5,48.5 L51.5,41.5' fill='none' stroke='#8e1b3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>`);
+el("text",{x:276,y:993,class:"svgNote"},topG,"towards Manpur");
+// NH 52 shield
+el("g",{transform:`translate(${roadX(282)},282)`},topG,
+  "<path d='M-13,-9 h26 v9 q0,8 -13,12 q-13,-4 -13,-12 Z' fill='#f2c14e' stroke='#7f6032' stroke-width='1.1'/><text y='3.4' text-anchor='middle' style='font:700 10px var(--f-display);fill:#3b3920'>52</text>");
+el("text",{x:(roadLeft(282) - 8).toFixed(1),y:287,"text-anchor":"end",class:"svgNote"},topG,"NH 52");
+// the green direction board just before the exit
+const BOARD = {x: roadRight(326) + 58, y: 352};
+el("g",{transform:`translate(${BOARD.x.toFixed(1)},${BOARD.y}) scale(.88)`},topG,
+  `<ellipse cx='0' cy='1' rx='42' ry='3.4' fill='#5f8a33' opacity='.35'/>
+   <path d='M-32,0 V-22 M32,0 V-22' stroke='#5b3b1e' stroke-width='3' stroke-linecap='round'/><path d='M-32,0 V-22 M32,0 V-22' stroke='#9aa3a8' stroke-width='1.4' stroke-linecap='round'/>
+   <rect x='-50' y='-47' width='100' height='27' rx='3' fill='#2f7a43' stroke='#1f4f2c' stroke-width='1.2'/>
+   <rect x='-47.5' y='-44.5' width='95' height='22' rx='2' fill='none' stroke='#fffaf0' stroke-width='.9'/>
+   <text x='0' y='-35.2' text-anchor='middle' style='font:700 7.3px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#fffaf0'>Parshuram Janmasthali</text>
+   <text x='0' y='-26' text-anchor='middle' style='font:700 7.3px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#fffaf0'>4 km</text>`);
+// compass: down the page is south-west, so north points up and to the left
+el("g",{transform:"translate(352,128)"},topG,
+  `<circle r='21' fill='#fffaf0' stroke='#d9c49a' stroke-width='1.2'/>
+   <g transform='rotate(-45)'><path d='M0,-17 L4.6,0 L0,-3 L-4.6,0 Z' fill='#8e1b3a'/><path d='M0,17 L4.6,0 L0,3 L-4.6,0 Z' fill='#d9c49a'/>
+   <text y='-20' text-anchor='middle' style='font:700 10px var(--f-display);fill:#3b3920'>N</text></g>
+   <circle r='2' fill='#a6824f'/>`);
+el("text",{x:352,y:166,"text-anchor":"middle",class:"svgNote",style:"font-size:12px"},topG,"not to scale");
+
+/* ---------- hand-drawn scenes (same line and colour as the invite's map vignettes) ---------- */
+const VO = "stroke='#5b3b1e' stroke-width='1.2' stroke-linejoin='round'";
+const VO_THIN = "stroke='#5b3b1e' stroke-width='.9' stroke-linejoin='round'";
+const GRASS = `<ellipse cx='0' cy='2' rx='42' ry='7.4' fill='#5f8a33'/>
+<ellipse cx='0' cy='-.6' rx='42' ry='7.4' fill='#8fbd58' stroke='#4e7529' stroke-width='1.1'/>
+<ellipse cx='-6' cy='-2.4' rx='26' ry='3.6' fill='#a6cf6c' opacity='.7'/>
+<path d='M-39,-1 l1.4,-5 l1,4 l1.5,-6 l1,6.4 M34,-1 l1.4,-6 l1,5 l1.4,-4.5 l1,5' fill='none' stroke='#4e7529' stroke-width='1.1' stroke-linecap='round'/>
+<circle cx='-31' cy='2' r='1.7' fill='#f6c341'/><circle cx='-26' cy='4' r='1.4' fill='#e86a8a'/><circle cx='29' cy='3' r='1.7' fill='#fff7e6'/><circle cx='33' cy='1' r='1.4' fill='#f6c341'/>`;
+const flame = (x, y, s = 1) => `<g transform='translate(${x},${y}) scale(${s})'><circle cx='0' cy='-4.5' r='5.4' fill='#ffd36b' opacity='.38'/>
+<path class='flame' d='M0,0 Q-2.8,-3.6 0,-8.6 Q2.8,-3.6 0,0 Z' fill='#f6a723' stroke='#d9700f' stroke-width='.7'/>
+<path class='flame' d='M0,-1 Q-1.1,-3.4 0,-5.4 Q1.1,-3.4 0,-1 Z' fill='#fff1b0'/></g>`;
+const bananaPlant = x => `<g transform='translate(${x},0)'>
+<path d='M0,-2 L0,-30' stroke='#5f8f35' stroke-width='3.2' stroke-linecap='round'/>
+<path d='M0,-27 Q-13,-38 -10,-56 Q-2,-44 0,-27 Z' fill='#79b04a' ${VO_THIN}/>
+<path d='M0,-30 Q9,-46 3,-64 Q-5,-50 0,-30 Z' fill='#8cc256' ${VO_THIN}/>
+<path d='M0,-22 Q-12,-23 -14,-34 Q-6,-32 0,-22 Z' fill='#6aa13f' ${VO_THIN}/>
+<path d='M0,-25 Q11,-28 12,-40 Q4,-36 0,-25 Z' fill='#6aa13f' ${VO_THIN}/></g>`;
+const plate = (y, w, text, color = "#8e1b3a") => `<rect x='${-w/2}' y='${y}' width='${w}' height='11' rx='2' fill='#fffaf0' stroke='#a6824f' stroke-width='.9'/>
+<text x='0' y='${y + 7.9}' text-anchor='middle' style='font:700 6px var(--f-display);fill:${color};letter-spacing:.04em'>${text}</text>`;
+
+const SCENES = {
+  /* UP Bihar: a two-storey roadside hotel with a green parapet */
+  upbihar: GRASS + `
+<rect x='-28' y='-50' width='56' height='46' fill='#efd2b0' ${VO}/>
+<rect x='-31' y='-55' width='62' height='6' fill='#6a8f3a' ${VO}/>
+${[-20,-5,10].map(x=>`<rect x='${x}' y='-45' width='10' height='9' fill='#f6c341' ${VO_THIN}/>`).join("")}
+<path d='M-28,-31 H28' stroke='#5b3b1e' stroke-width='.9'/>
+<rect x='-22' y='-26' width='10' height='9' fill='#f6c341' ${VO_THIN}/><rect x='12' y='-26' width='10' height='9' fill='#f6c341' ${VO_THIN}/>
+<rect x='-6' y='-26' width='12' height='22' fill='#6b4420' ${VO}/>
+<path d='M-18,-59 V-55 M18,-59 V-55' stroke='#5b3b1e' stroke-width='1.2'/>
+${plate(-70, 52, "UP BIHAR", "#2f6b3a")}
+<g transform='translate(-36,-4)'><path d='M-5,0 h10 l-1.6,-9 h-6.8 Z' fill='#c4622d' ${VO_THIN}/>
+<path class='flame' d='M-1,-11 q-2,-3 0,-6 M1.5,-11 q2,-3 0,-6' fill='none' stroke='#d9c49a' stroke-width='.8' opacity='.8'/></g>`,
+  /* Hari Om Kirana Bhandar: a small grocery with its shutter up and packets hanging in front */
+  kirana: GRASS + `
+<rect x='-26' y='-40' width='52' height='36' fill='#f2dfb8' ${VO}/>
+<rect x='-29' y='-45' width='58' height='6' fill='#e8862a' ${VO}/>
+<rect x='-20' y='-35' width='40' height='31' fill='#4b4236'/>
+<path d='M-20,-26 H20 M-20,-17 H20' stroke='#c89a5a' stroke-width='1.2'/>
+${Array.from({length:14},(_,k)=>`<rect x='${-18 + (k%7)*5.4}' y='${k<7?-33:-24}' width='3.6' height='6' rx='.6' fill='${["#e04a3a","#f6c341","#4a8fd1","#8fbd58","#d9536d","#fff7e6","#e8862a"][k%7]}'/>`).join("")}
+<rect x='-20' y='-13' width='40' height='9' fill='#c89a5a' ${VO_THIN}/>
+${[-14,-7,0,7,14].map((x,k)=>`<path d='M${x},-35 v${5+k%2*2}' stroke='${k%2?"#f6c341":"#e04a3a"}' stroke-width='2.2' stroke-dasharray='2 1'/>`).join("")}
+<path d='M-20,-60 V-56 M20,-60 V-56' stroke='#5b3b1e' stroke-width='1.2'/>
+${plate(-60, 62, "HARI OM KIRANA")}`,
+  /* fabrication shed: corrugated roof, a welding spark, steel rods and a gate frame leaning outside */
+  iron: GRASS + `
+<rect x='-32' y='-40' width='48' height='36' fill='#c9c2ae' ${VO}/>
+<rect x='-25' y='-33' width='30' height='29' fill='#4b4236'/>
+<path d='M-36,-40 L22,-40 L18,-54 L-32,-54 Z' fill='#8fa3b0' ${VO}/>
+${Array.from({length:12},(_,k)=>`<path d='M${-32+k*4.4},-53 L${-35+k*4.6},-41' stroke='#6f8593' stroke-width='.6'/>`).join("")}
+<g class='rmtw'><path d='M-10,-16 l1.4,-4 l1.4,4 l4,1.4 l-4,1.4 l-1.4,4 l-1.4,-4 l-4,-1.4 Z' fill='#ffe27a'/></g>
+<circle cx='-10' cy='-14.6' r='5' fill='#ffd36b' opacity='.3'/>
+<path d='M-18,-4 L-16,-12 L-4,-12 L-2,-4' fill='#6b6a66' ${VO_THIN}/>
+${[24,27,30,33,36].map((x,k)=>`<path d='M${x},-3 L${x+6+k},-46' stroke='#5b3b1e' stroke-width='2.4' stroke-linecap='round'/><path d='M${x},-3 L${x+6+k},-46' stroke='#9aa3a8' stroke-width='1.3' stroke-linecap='round'/>`).join("")}
+<g transform='translate(8,-4) rotate(-8)'><rect x='0' y='-30' width='14' height='30' fill='none' stroke='#3e3e3a' stroke-width='1.6'/>
+<path d='M3.5,-30 V0 M7,-30 V0 M10.5,-30 V0' stroke='#3e3e3a' stroke-width='.9'/></g>
+${plate(-66, 46, "IRON WORK", "#3b3920")}`,
+  /* a plain fuel stop: canopy, one dispenser on its island; no company branding drawn */
+  pump: GRASS + `
+<rect x='-30' y='-60' width='4.4' height='56' fill='#e8e0cc' ${VO}/><rect x='25.6' y='-60' width='4.4' height='56' fill='#e8e0cc' ${VO}/>
+<rect x='-40' y='-69' width='80' height='10' rx='1.4' fill='#fffaf0' ${VO}/>
+<rect x='-40' y='-63' width='80' height='3' fill='#a6824f'/>
+<rect x='-17' y='-7' width='34' height='4' rx='1' fill='#d9c49a' ${VO}/>
+<rect x='-10' y='-35' width='20' height='28' rx='2.4' fill='#fbf6ec' ${VO}/>
+<rect x='-6.4' y='-31' width='12.8' height='7' rx='1' fill='#3b3920'/>
+<path d='M-4.6,-27.6 h3 M.6,-27.6 h3.6' stroke='#f6c341' stroke-width='1.2'/>
+<rect x='-6.4' y='-21' width='12.8' height='3' rx='1' fill='#d9c49a'/>
+<path d='M10,-25 q9,1 8,13 q-.4,4 -3,5' fill='none' stroke='#3b3920' stroke-width='1.4' stroke-linecap='round'/>
+<rect x='13' y='-9' width='4.4' height='7' rx='1' fill='#3b3920'/>
+${flame(-33,-69,.55)}${flame(33,-69,.55)}`,
+  /* the resort's welcome gate, dressed for the wedding: sandstone pillars, red arch, marigold toran, lamps */
+  gate: `<ellipse cx='0' cy='2' rx='52' ry='8' fill='#5f8a33'/><ellipse cx='0' cy='-.6' rx='52' ry='8' fill='#8fbd58' stroke='#4e7529' stroke-width='1.1'/>
+<path d='M-14,-1 L14,-1 L22,7 L-22,7 Z' fill='#efe2c2' opacity='.9'/>
+${bananaPlant(-46)}${bananaPlant(46)}
+<rect x='-40' y='-64' width='12' height='62' fill='#e9d3a6' ${VO}/><rect x='28' y='-64' width='12' height='62' fill='#e9d3a6' ${VO}/>
+<path d='M-38,-20 h8 M-38,-40 h8 M30,-20 h8 M30,-40 h8' stroke='#c8a04a' stroke-width='1'/>
+<rect x='-42' y='-69' width='16' height='5' fill='#c4622d' ${VO}/><rect x='26' y='-69' width='16' height='5' fill='#c4622d' ${VO}/>
+<path d='M-40,-69 Q-34,-81 -28,-69 Z' fill='#d8b25a' ${VO}/><path d='M28,-69 Q34,-81 40,-69 Z' fill='#d8b25a' ${VO}/>
+${flame(-34,-81,.8)}${flame(34,-81,.8)}
+<path d='M-28,-58 Q0,-90 28,-58 L28,-49 Q0,-78 -28,-49 Z' fill='#c0392b' stroke='#f2c14e' stroke-width='1.4'/>
+${Array.from({length:11},(_,k)=>{const t=k/10,x=-28+56*t,y=-49+(-29+29*0)*0 - 2*(1-t)*t*29*1.0;return `<circle cx='${x.toFixed(1)}' cy='${(y+3).toFixed(1)}' r='2.3' fill='${k%2?"#f6c341":"#f08a24"}' ${VO_THIN}/>`;}).join("")}
+${[-18,-9,0,9,18].map(x=>{const t=(x+28)/56,y=-49-2*(1-t)*t*29+5;return `<path d='M${x},${y.toFixed(1)} v${(10-Math.abs(x)/3).toFixed(1)}' stroke='#f08a24' stroke-width='2.2' stroke-dasharray='2 1'/>`;}).join("")}
+<circle cx='0' cy='-77' r='2.6' fill='#f2c14e' ${VO_THIN}/>
+${plate(-96, 62, "HEAVEN SPACE")}
+<path d='M-6,-85 V-77 M6,-85 V-77' stroke='#5b3b1e' stroke-width='.9'/>`
+};
+
+/* where each stop sits: x,y is the bottom-middle of its scene */
+const STOPS = [
+  {key:"upbihar", x:roadRight(246) + 64, y:246, s:.88, side:1, title:"UP Bihar", sub:"restaurant"},
+  {key:"kirana",  x:350, y:524, s:.88,  side:1, title:"Hari Om Kirana", sub:"turn right here"},
+  {key:"iron",    x:150, y:612, s:.88,  title:"Chaudhary Iron Work", sub:"on your right"},
+  {key:"pump",    x:170, y:740, s:.88,  title:"Indian Oil pump", sub:"on your right"},
+  {key:"gate",    x:108, y:912, s:1.08, title:"Heaven Space Resort", sub:"you've arrived", end:true}
+];
+const GATE = STOPS[4];
+const scG = $("scenery");
+STOPS.forEach(st => el("g",{transform:`translate(${st.x},${st.y}) scale(${st.s})`},scG,SCENES[st.key]));
+
+/* ---------- the route: left-hand lane, left exit, right under the highway, left down the west side, into the gate ---------- */
+const pts = [];
+for (let y = 20; y < P0.y; y += 4){ const p = half(y, 1); pts.push([p.x, p.y]); }
+pathPts(SLIP, 4).forEach(p => pts.push(p));
+hasPts.filter(p => p[0] <= J.x && p[0] >= H[0]).forEach((p, k) => { if (k % 2 === 0) pts.push(p); });
+pts.push(H);
+pathPts(RAMP, 4).slice(1).forEach(p => pts.push(p));
+for (let y = Math.ceil(L0.y) + 4; y <= 848; y += 4){ const p = half(y, -1); pts.push([p.x, p.y]); }
+const last = pts[pts.length - 1];
+const TRAIL = "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L") +
+  ` C${(last[0]-2).toFixed(1)},${(last[1]+30).toFixed(1)} ${(GATE.x+64).toFixed(1)},${GATE.y+4} ${GATE.x+8},${GATE.y+4}`;
+const trG = $("trail");
+el("path",{d:TRAIL,fill:"none",stroke:"#fffaf0","stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round",opacity:.9},trG);
+const trailPath = el("path",{d:TRAIL,fill:"none",stroke:"#8e1b3a","stroke-width":3,"stroke-dasharray":"1 6.5","stroke-linecap":"round","stroke-linejoin":"round"},trG);
+// destination glow
+el("circle",{cx:GATE.x+8,cy:GATE.y+4,r:7,fill:"#f2c14e",class:reduce?"":"rmpulse"},trG);
+
+/* the highway's bridge over Hasalpur Rd, drawn on top so the trail and the car pass under it */
+const brG = $("bridge");
+const by = under[1], bh = 13;
+const clip = el("clipPath",{id:"rmDeckClip"},brG);
+el("rect",{x:0,y:by - bh,width:400,height:bh * 2},clip);
+const deck = el("g",{"clip-path":"url(#rmDeckClip)"},brG);
+el("path",{d:ROAD,fill:"none",stroke:"#7f6032","stroke-width":ROAD_W + 3},deck);
+el("path",{d:ROAD,fill:"none",stroke:"#e4d3ab","stroke-width":ROAD_W - 1},deck);
+el("path",{d:ROAD,fill:"none",stroke:"#f6eed8","stroke-width":ROAD_W - 8},deck);
+el("path",{d:ROAD,fill:"none",stroke:"#c4a46c","stroke-width":1.4,"stroke-dasharray":"7 9"},deck);
+for (const yy of [by - bh, by + bh]) el("path",{d:`M${(roadLeft(yy) - 1.5).toFixed(1)},${yy} H${(roadRight(yy) + 1.5).toFixed(1)}`,stroke:"#7f6032","stroke-width":1.6,"stroke-linecap":"round"},brG);
+
+/* numbered badges matching the list, on the far half of the road */
+const bG = $("badges");
+const badge = (n, x, y) => { el("g",{transform:`translate(${x.toFixed(1)},${y.toFixed(1)})`},bG,
+  `<circle r='10' fill='#fffaf0' stroke='#a6824f' stroke-width='1.3'/><text y='4.2' text-anchor='middle' class='svgNum'>${n}</text>`); };
+badge(1, half(226, -1).x - 2, 226);
+badge(2, half(338, -1).x - 2, 338);
+badge(3, J.x + 26, J.y - 22);
+badge(4, H[0] - 34, H[1] + 34);
+badge(5, half(840, 1).x + 2, 840);
+
+/* ---------- labels: sized to their text, kept clear of the road ---------- */
+const lG = $("labels");
+function layoutLabels(){
+  lG.innerHTML = "";
+  STOPS.forEach(st => {
+    const top = st.y + 9;
+    const g = el("g",{},lG);
+    const box = el("rect",{rx:10,fill:"#fffaf0",stroke:st.end?"#3b3920":"#d9c49a","stroke-width":st.end?1.5:1.2},g);
+    const t1 = el("text",{class:"svgTitle"},g,st.title);
+    const t2 = el("text",{class:"svgSub"},g,st.sub);
+    let w = Math.max(t1.getComputedTextLength(), t2.getComputedTextLength()) + 24;
+    const minLeft = st.side === 1 ? roadRight(top + 20) + 6 : 8;
+    const maxRight = st.side === 1 ? 392 : Math.min(392, roadLeft(top + 20) - 6), avail = maxRight - minLeft;
+    if (w > avail){ const k = (avail - 24) / (w - 24); t1.style.fontSize = (12.5 * k).toFixed(2) + "px"; t2.style.fontSize = (14 * k).toFixed(2) + "px"; w = avail; }
+    let x = Math.max(minLeft, Math.min(st.x - w / 2, maxRight - w));
+    const h = 42;
+    box.setAttribute("x", x); box.setAttribute("y", top); box.setAttribute("width", w); box.setAttribute("height", h);
+    t1.setAttribute("x", x + 12); t1.setAttribute("y", top + 18);
+    t2.setAttribute("x", x + 12); t2.setAttribute("y", top + 35);
+    st.box = {x, y:top, w, h};
+  });
+}
+layoutLabels();
+let alive = true;
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (alive && svg.isConnected){ layoutLabels(); growTrees(); } });
+
+/* ---------- fields and trees, scattered around everything else ---------- */
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+(function fields(){
+  const r = rng(7), g = $("fields");
+  const tones = ["rgba(143,189,88,.20)","rgba(166,207,108,.24)","rgba(217,196,154,.26)","rgba(196,214,140,.22)"];
+  for (let k = 0; k < 34; k++){
+    const x = r() * 420 - 10, y = 10 + r() * 980, w = 46 + r() * 70, h = 24 + r() * 34;
+    el("rect",{x:x - w/2,y:y - h/2,width:w,height:h,rx:6,fill:tones[k % tones.length],transform:`rotate(${(-38 + r()*16).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`},g);
+  }
+})();
+function growTrees(){
+  const r = rng(11), g = $("trees"); g.innerHTML = "";
+  const blocked = [
+    {x:120,y:12,w:140,h:72},{x:326,y:100,w:56,h:76},{x:150,y:266,w:90,h:30},
+    {x:282,y:590,w:96,h:90},{x:268,y:972,w:132,h:28},{x:276,y:14,w:124,h:30},
+    {x:BOARD.x - 54,y:BOARD.y - 52,w:108,h:58},{x:240,y:326,w:80,h:136},{x:314,y:370,w:86,h:72},
+    {x:0,y:416,w:420,h:48},{x:H[0] - 50,y:H[1] - 6,w:L0.x - H[0] + 66,h:L0.y - H[1] + 12},{x:J.x + 12,y:J.y - 36,w:30,h:30}
+  ];
+  STOPS.forEach(st => { const hw = 50 * st.s; blocked.push({x:st.x - hw, y:st.y - 100 * st.s, w:hw * 2, h:100 * st.s + 10}); if (st.box) blocked.push({x:st.box.x - 4, y:st.box.y - 4, w:st.box.w + 8, h:st.box.h + 8}); });
+  const hit = (x, y, rad) => blocked.some(b => x + rad > b.x && x - rad < b.x + b.w && y + rad > b.y && y - rad < b.y + b.h) || Math.abs(x - roadX(y)) < ROAD_W / 2 + rad + 4;
+  let placed = 0;
+  for (let k = 0; k < 500 && placed < 32; k++){
+    const x = 10 + r() * 380, y = 30 + r() * 950, s = .7 + r() * .5;
+    if (hit(x, y - 9 * s, 12 * s)) continue;
+    blocked.push({x:x - 12 * s, y:y - 22 * s, w:24 * s, h:24 * s});
+    el("g",{transform:`translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s.toFixed(2)})`},g,
+      `<ellipse cx='0' cy='1' rx='8' ry='2' fill='#5f8a33' opacity='.35'/><path d='M0,0 V-7' stroke='#6b4420' stroke-width='2.2'/>
+       <circle cx='-4' cy='-11' r='6' fill='${k%3?"#79b04a":"#8fbd58"}' stroke='#4e7529' stroke-width='.9'/><circle cx='4' cy='-12' r='6.4' fill='${k%3?"#8cc256":"#6aa13f"}' stroke='#4e7529' stroke-width='.9'/><circle cx='0' cy='-17' r='6' fill='${k%2?"#8fbd58":"#79b04a"}' stroke='#4e7529' stroke-width='.9'/>`);
+    placed++;
+  }
+}
+growTrees();
+
+/* ---------- the car: the invite's maroon tourer, smaller, facing the way it drives ---------- */
+const carLayer = $("carLayer");
+const garland = [];
+[[-54,-28],[-28,-2],[-2,22]].forEach(([a,b],s) => { for (let k = 0; k <= 7; k++){ const t = k/7, x = a + (b-a)*t, y = -33.5 + Math.sin(Math.PI*t)*5.5;
+  garland.push(`<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='${k%7===0?2.6:1.9}' fill='${k%7===0?"#d9536d":k%2?"#f2b705":"#e8862a"}'/>`); } });
+const wheel = cx => `<g class='wheel' data-cx='${cx}' transform='translate(${cx},-10)'><circle r='11.5' fill='#2b2418'/><circle r='8.6' fill='none' stroke='#f4ecd8' stroke-width='2.4'/><circle r='7.2' fill='#5e1a24'/>
+${[0,45,90,135].map(a=>`<rect x='-.5' y='-7' width='1' height='14' fill='#e6cf95' transform='rotate(${a})'/>`).join("")}<circle r='2.8' fill='#e6cf95' stroke='#8a6a35' stroke-width='.6'/></g>`;
+const CAR = `<ellipse cx='0' cy='1.5' rx='60' ry='4.2' fill='#3b3920' opacity='.16'/>
+<path d='M-50,-36 Q-50,-47 -40,-47 L-4,-47 Q4,-47 4,-38 L4,-36 Z' fill='#c9a46a'/>
+<path d='M-46,-44 L-2,-44' stroke='#a9834c' stroke-width='.8'/>
+<path d='M15,-37 L21,-37 L16.5,-59 L12,-59 Z' fill='rgba(210,228,232,.4)' stroke='url(#rmCarChrome)' stroke-width='1.6' stroke-linejoin='round'/>
+<path d='M-62,-16 C-63,-27 -60,-35 -49,-37 L16,-37.5 C32,-37.5 46,-35.5 54,-31 C60,-28 63,-22.5 63,-17 L63,-14 L46.5,-14 A13.5,13.5 0 0 0 19.5,-14 L-19.5,-14 A13.5,13.5 0 0 0 -46.5,-14 L-62,-14 Z' fill='url(#rmCarBody)'/>
+<path d='M-58,-35.2 L16,-35.8 C30,-35.8 44,-34 52,-30' fill='none' stroke='rgba(255,240,220,.45)' stroke-width='1' stroke-linecap='round'/>
+<path d='M-61,-25 L61.5,-23.5' stroke='#d6b46a' stroke-width='1.1'/>
+<path d='M-12,-35 L-12,-15' stroke='rgba(0,0,0,.28)' stroke-width='.8'/>
+<rect x='-9.5' y='-31' width='5' height='1.4' rx='.7' fill='url(#rmCarChrome)'/>
+<rect x='-19.5' y='-15.5' width='39' height='2.6' rx='1.2' fill='#3b2a20'/>
+<path d='M30,-37 L60,-23' stroke='#f3b6c3' stroke-width='1.4' opacity='.95'/>
+<circle cx='38' cy='-39' r='3.4' fill='#d9536d'/><circle cx='34.6' cy='-38' r='2.4' fill='#f2b705'/><circle cx='41.4' cy='-38' r='2.4' fill='#e8862a'/><circle cx='38' cy='-39' r='1.2' fill='#a8304b'/>
+<circle cx='53' cy='-33' r='4.2' fill='url(#rmCarChrome)'/><circle cx='53.6' cy='-33' r='2.7' fill='#fff6d5'/>
+<rect x='61' y='-19' width='4.2' height='5.6' rx='1.6' fill='url(#rmCarChrome)'/><rect x='-65' y='-19' width='4.2' height='5.6' rx='1.6' fill='url(#rmCarChrome)'/>
+<rect x='-63' y='-31' width='2.6' height='5' rx='1' fill='#e04a3a'/>
+${garland.join("")}${wheel(-33)}${wheel(33)}`;
+const SC = .34;
+const car = el("g",{},carLayer);
+const carBody = el("g",{transform:`scale(${-SC},${SC})`},car,CAR);
+const wheels = [...carBody.querySelectorAll(".wheel")];
+const TL = trailPath.getTotalLength();
+function placeCar(d){
+  const p = trailPath.getPointAtLength(d);
+  car.setAttribute("transform", `translate(${p.x.toFixed(2)},${(p.y + 4).toFixed(2)})`);
+  const ang = -(d / (11.5 * SC)) * 180 / Math.PI;
+  wheels.forEach(w => w.setAttribute("transform", `translate(${w.dataset.cx},-10) rotate(${ang.toFixed(1)})`));
+}
+/* ---------- the lane-change cloud by the green board ---------- */
+const bub = el("g",{class:"rmbubble"},$("bubbleLayer"));
+const BX = 40, BY = 300, BW = 156, BHT = 50;
+const bumps = [];
+for (let x = BX + 14; x <= BX + BW - 14; x += 21){ bumps.push([x, BY + 7, 13]); bumps.push([x + 6, BY + BHT - 7, 13]); }
+bumps.push([BX + 7, BY + BHT / 2, 16], [BX + BW - 7, BY + BHT / 2, 16]);
+const lane = half(330, 1);
+const tail = [[BX + BW + 17, BY + 18, 5.2], [BX + BW + 30, BY + 14, 3.4]];
+bumps.concat(tail).forEach(([x, y, r]) => el("circle",{cx:x,cy:y,r,fill:"#fffaf0",stroke:"#a6824f","stroke-width":2.4},bub));
+bumps.forEach(([x, y, r]) => el("circle",{cx:x,cy:y,r,fill:"#fffaf0"},bub));
+el("rect",{x:BX + 6,y:BY + 6,width:BW - 12,height:BHT - 12,fill:"#fffaf0"},bub);
+el("text",{x:BX + BW / 2,y:BY + 21,"text-anchor":"middle",style:"font:italic 700 15px var(--f-text);fill:#3b3920"},bub,
+  `<tspan x='${BX + BW / 2}'>Hi we need to change</tspan><tspan x='${BX + BW / 2}' dy='16'>lane from here</tspan>`);
+// how far along the trail the lane change happens
+let dLane = 0, best = 1e9;
+for (let d = 0; d <= TL; d += 2){ const q = trailPath.getPointAtLength(d), e = Math.hypot(q.x - lane.x, q.y - lane.y); if (e < best){ best = e; dLane = d; } }
+const showBubble = d => bub.classList.toggle("on", d > dLane - 110 && d < dLane + 170);
+
+if (reduce){ placeCar(TL); bub.classList.add("on"); return () => { alive = false; }; }
+placeCar(0);
+/* the whole drive takes 15 seconds; it starts when the map scrolls into view and pauses off screen */
+const DRIVE = 15000, HOLD_START = 1200, HOLD_END = 3000, CYCLE = HOLD_START + DRIVE + HOLD_END;
+const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
+let elapsed = 0, lastT = null, raf = 0, onScreen = false;
+function tick(now){
+  raf = 0;
+  if (!alive || !onScreen || document.hidden) return;
+  if (lastT != null) elapsed += Math.min(100, now - lastT);
+  lastT = now;
+  const t = elapsed % CYCLE;
+  const k = t < HOLD_START ? 0 : t > HOLD_START + DRIVE ? 1 : ease((t - HOLD_START) / DRIVE);
+  placeCar(k * TL);
+  showBubble(k * TL);
+  raf = requestAnimationFrame(tick);
+}
+const run = () => { if (!raf && alive && onScreen && !document.hidden){ lastT = null; raf = requestAnimationFrame(tick); } };
+const io = new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; run(); }, {threshold: .12});
+io.observe(svg);
+document.addEventListener("visibilitychange", run);
+return () => { alive = false; io.disconnect(); document.removeEventListener("visibilitychange", run); if (raf) cancelAnimationFrame(raf); };
+
+}
+function HowToReach(){
+  const ref = useRef(null);
+  useEffect(() => {
+    const svg = ref.current;
+    svg.innerHTML = RM_SVG;
+    let undo = () => {};
+    try { undo = buildRouteMap(svg) || undo; } catch (e) { console.error(e); }
+    return () => undo();
+  }, []);
+  return h("section", { className: "panel reach-panel" },
+    h("p", { className: "eyebrow" }, "How to reach"),
+    h("h2", { className: "name title" }, "Finding Heaven Space"),
+    h("p", { className: "italic" }, "Coming from Indore on NH\xA052, follow the little car."),
+    h("div", { className: "rmap" }, h("svg", { ref, viewBox: "0 0 400 1000", role: "img", "aria-label": RM_LABEL })),
+    h("h3", null, "Turn by turn"),
+    h("ol", { className: "rsteps" }, RM_STEPS.map((s, k) => h("li", { key: k },
+      h("span", { className: "n", "aria-hidden": "true" }, k + 1),
+      h("p", { className: "t", dangerouslySetInnerHTML: { __html: s } })))),
+    h("p", { className: "fine" }, "The drawing isn't to scale. Use Google Maps for live directions."));
+}
+
+/* Google Maps button on the venue card, with a bobbing pointer and "tap here to open" under it */
+function MapsCta(){
+  return h("div", { className: "mapcta" },
+    h("a", { className: "mapbtn", href: MAPS_URL, target: "_blank", rel: "noopener" },
+      h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, h("path", { fill: "currentColor", d: "M12 2.5c-3.6 0-6.5 2.8-6.5 6.4 0 4.6 5.4 11 6 11.7.3.3.7.3 1 0 .6-.7 6-7.1 6-11.7 0-3.6-2.9-6.4-6.5-6.4Zm0 9a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z" })),
+      "Open in Google Maps"),
+    h("span", { className: "tapnote", "aria-hidden": "true" },
+      h("svg", { viewBox: "0 0 40 30" },
+        h("path", { d: "M30,27 C22,25 14,19 12,5", fill: "none", stroke: "#8e1b3a", strokeWidth: 2, strokeLinecap: "round" }),
+        h("path", { d: "M6.5,10.5 L12,4 L16.5,10.8", fill: "none", stroke: "#8e1b3a", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" })),
+      h("span", null, "tap here to open")));
+}
+
 /* ---------- Car (placeholder, faces right) ---------- */
 function Car({ look, prevLook, refs }) {
   // Vintage open tourer in maroon and gold, dressed for a baraat: marigold swags, rose posy, satin ribbon.
@@ -803,6 +1375,7 @@ function FnCard({ f }) {
           <img className="feather br" src="img/feather-br.webp" alt="" width="211" height="316" />
         </>
       )}
+      {f.scene === "ganesh" && <span className="gbg" aria-hidden="true" />}
       <svg className="cardArt" viewBox="0 0 90 160" aria-hidden="true" dangerouslySetInnerHTML={{ __html: CARD_ART[f.scene] }} />
         <span className="col">
           <span className="fdate" data-in>{f.d}<sup>{f.sfx}</sup></span>
@@ -836,9 +1409,28 @@ function Cover({ onOpen, coverRef }) {
 
 /* ---------- Invitation sheet ---------- */
 function IntroSheet({ onStart }) {
+  const sref = useRef(null);
+  const [more, setMore] = useState(false); // more of the invitation is below, so show the scroll cue
+  useEffect(() => {
+    const el = sref.current;
+    if (!el) return;
+    const chk = () => setMore(el.clientHeight > 0 && el.scrollHeight - el.scrollTop - el.clientHeight > 28);
+    chk();
+    el.addEventListener("scroll", chk, { passive: true });
+    window.addEventListener("resize", chk);
+    const ro = window.ResizeObserver ? new ResizeObserver(chk) : null;
+    if (ro) ro.observe(el);
+    const t = setTimeout(chk, 1200);
+    return () => {
+      el.removeEventListener("scroll", chk);
+      window.removeEventListener("resize", chk);
+      if (ro) ro.disconnect();
+      clearTimeout(t);
+    };
+  }, []);
   return (
     <div className="sheet">
-      <div className="sheetScroll">
+      <div className="sheetScroll" ref={sref}>
         <img className="logo" src="img/logo.webp" alt="Shreya and Vinamra wedding logo" data-reveal />
         <p className="eyebrow" data-reveal>Wedding Invitation</p>
         <p className="italic" data-reveal>Shri Nilesh Rathi &amp; Smt. Krishna Rathi<br />request your presence at the wedding of</p>
@@ -858,6 +1450,11 @@ function IntroSheet({ onStart }) {
           <p className="and">and</p>
           <p className="name sm">Smt. Sarla Devi Ladha</p>
         </div>
+        <button type="button" className={`scrollcue${more ? "" : " gone"}`} aria-hidden={!more} tabIndex={more ? 0 : -1}
+          onClick={() => sref.current && sref.current.scrollBy({ top: sref.current.clientHeight * 0.8, behavior: reduceMotion ? "auto" : "smooth" })}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          Scroll up to read the invitation
+        </button>
       </div>
       <div className="sheetActions">
         <button id="start" className="primary" onClick={onStart}>Ride to the celebrations</button>
@@ -1001,14 +1598,18 @@ function Finale({ onReplay, finaleRef }) {
   const cd = useCountdown(VARMAALA_AT);
   const pad = (v) => String(v).padStart(2, "0");
   return (
-    <div className="finale" ref={finaleRef} role="dialog" aria-label="Venue, wishes and RSVP">
+    <div className="finale" ref={finaleRef} role="dialog" aria-label="Venue, directions, countdown, wishes and RSVP">
       <div className="finaleInner">
         <section className="panel venue-panel">
           <img className="corner tr" src="img/c8-tr.jpg" alt="" />
           <p className="eyebrow">You have arrived</p>
           <h2 className="name vname">{VENUE}</h2>
           <p className="addr">Mhow-Manpur Road,<br />Indore</p>
-          <a className="mapbtn" href={MAPS_URL} target="_blank" rel="noopener">Open in Google Maps</a>
+          <MapsCta />
+        </section>
+        <HowToReach />
+        <section className="panel days-panel">
+          <p className="eyebrow">Counting down</p>
           {cd.done ? (
             <p className="name cd-done">The wedding day is here</p>
           ) : (
@@ -1043,6 +1644,8 @@ function Finale({ onReplay, finaleRef }) {
 function App() {
   const [phase, setPhase] = useState("cover"); // cover, intro, driving, arrived, finale
   const [stop, setStop] = useState(-1);
+  const [cardShut, setCardShut] = useState(false); // the card was closed with its cross; Back and Next stay
+  const wasShut = useRef(false);
   const [look, setLook] = useState(0);
   const [prevLook, setPrevLook] = useState(null);
   const [visited, setVisited] = useState([]);
@@ -1164,6 +1767,24 @@ function App() {
     }
   }, [phase, stop]);
 
+  function closeCard() {
+    const el = stopRef.current;
+    const parts = el ? el.querySelectorAll(".fnWrap, .stopTag") : [];
+    if (!parts.length) return setCardShut(true);
+    gsap.to(parts, { opacity: 0, scale: 0.92, duration: 0.25, ease: "power2.in", onComplete: () => { wasShut.current = true; setCardShut(true); } });
+  }
+  function openCard() {
+    setCardShut(false);
+  }
+  useLayoutEffect(() => {
+    if (cardShut || !wasShut.current || phase !== "arrived" || !stopRef.current) return;
+    wasShut.current = false;
+    const el = stopRef.current;
+    gsap.fromTo(el.querySelectorAll(".fnWrap, .stopTag"), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" });
+    const x = el.querySelector(".cardX");
+    if (x) x.focus({ preventScroll: true });
+  }, [cardShut]);
+
   function setTint(t, instant) {
     TINTS.forEach((k) => { const el = tintRefs.current[k]; if (el) gsap.to(el, { opacity: k === t ? 1 : 0, duration: instant ? 0 : 1.4 }); });
   }
@@ -1228,6 +1849,8 @@ function App() {
     burstAt(f.pin.x, f.pin.y - 28, f.dot);
     setCam(0.11);
     arriveTimer.current = setTimeout(() => {
+      setCardShut(false);
+      wasShut.current = false;
       setStop(i);
       setPhase("arrived");
       busy.current = false;
@@ -1236,7 +1859,10 @@ function App() {
 
   function goTo(i) {
     if (busy.current || !geo || phase === "cover") return;
-    if (phase === "arrived" && i === stop) return;
+    if (phase === "arrived" && i === stop) {
+      if (cardShut) openCard(); // tapping the current pin brings its card back
+      return;
+    }
     busy.current = true;
     hidePanels(() => {
       setPhase("driving");
@@ -1296,9 +1922,18 @@ function App() {
       <div className="world" ref={worldRef}>
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Map of the journey to the ${NUM_WORDS[FUNCS.length]} celebrations`}>
           <defs>
+            {["T", "B"].map((k) => (
+              <React.Fragment key={k}>
+                <linearGradient id={`artG${k}`} x1={0} y1={k === "T" ? 0 : 1} x2={0} y2={k === "T" ? 1 : 0}>
+                  <stop offset={0} stopColor="#000" />
+                  <stop offset={0.34} stopColor="#fff" />
+                </linearGradient>
+                <mask id={`artFade${k}`} maskContentUnits="objectBoundingBox"><rect width={1} height={1} fill={`url(#artG${k})`} /></mask>
+              </React.Fragment>
+            ))}
             <clipPath id="seatClip"><rect x={-70} y={-150} width={140} height={113} /></clipPath>
           </defs>
-          {MAP_ART.map((a) => <image key={a.src} href={a.src} x={a.x} y={a.y} width={a.w} height={a.h} preserveAspectRatio="xMidYMid slice" />)}
+          {MAP_ART.map((a) => <image key={a.src} mask={a.m ? `url(#artFade${a.m})` : undefined} href={a.src} x={a.x} y={a.y} width={a.w} height={a.h} preserveAspectRatio="xMidYMid slice" />)}
 
           <path d={ROAD_IN} fill="none" stroke="#e4d3ab" strokeWidth={46} strokeLinecap="round" />
           <path d={ROAD_IN} fill="none" stroke="#f6eed8" strokeWidth={39} strokeLinecap="round" />
@@ -1374,12 +2009,19 @@ function App() {
       )}
 
       {phase === "arrived" && f && (
-        <div className={`stopLayer fx-${f.fx}`} ref={stopRef} key={stop} role="dialog" aria-live="polite" aria-label={f.name}>
+        <div className={`stopLayer fx-${f.fx}${cardShut ? " shut" : ""}`} ref={stopRef} key={stop} role={cardShut ? "group" : "dialog"} aria-live="polite" aria-label={f.name}
+          onKeyDown={(e) => { if (e.key === "Escape" && !cardShut) closeCard(); }}>
           {f.fx === "smoke" && <Smoke />}
           {f.fx === "fireworks" && <Fireworks />}
           <div className="stopInner">
             <p className="stopTag" data-after>Celebration {stop + 1} of {FUNCS.length}</p>
-            <div className="fnWrap"><FnCard f={f} /></div>
+            <div className="fnWrap">
+              <FnCard f={f} />
+              <button type="button" className="cardX" onClick={closeCard} aria-label={`Close the ${f.name} card`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+              </button>
+            </div>
+            {cardShut && <p className="shutHint">Tap the {f.name} pin to open its card again</p>}
             <div className="actions" data-after>
               {stop > 0 && <button id="back" className="ghost" onClick={() => goTo(stop - 1)}>Back</button>}
               {stop === FUNCS.length - 1 ? (
