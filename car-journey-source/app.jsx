@@ -15,31 +15,27 @@ const VENUE = "Heaven Space Resort";
 const ADDRESS = "Mhow-Manpur Road, Indore";
 const MAPS_URL = "https://www.google.com/maps/place/Heaven+sppace+resort/data=!4m2!3m1!1s0x0:0x61ed38f0ca569a2c?sa=X&ved=1t:2428&ictx=111";
 const RSVP_NUM = "917354513427";
+const RSVP_SHEET_URL = "https://script.google.com/macros/s/AKfycbyOca49kNm4bAesxob0rS1MSyFqWotZp7i8zOKKjtvTbXG9uRp9JiR2xmwVOtQQ9zVclg/exec"; // the Apps Script web app's /exec URL, see car-journey-source/rsvp-sheet.gs
+const TEAMS = [
+  ["groom", [["Nilesh Ji Rathi", "98930 00518"], ["Nitin Ji Rathi", "98260 95010"]]],
+  ["bride", [["Madhav Ji Ladha", "87188 04645"], ["BalKrishna Ji Ladha", "98672 40136"]]]
+];
 const VARMAALA_AT = "2027-02-02T13:00:00+05:30"; // Varmaala at 1 PM, confirmed
 
-/* Outfit colours per stop (placeholders until real couple art). */
-const LOOKS = [
-  { img: null, groom: { coat: "#f2c14e", safa: "#c0392b", trim: "#7a1f1f" }, bride: { dress: "#e86a1c", dupatta: "#f2c14e" } },
-  { img: null, groom: { coat: "#e3a531", safa: "#b3202e", trim: "#1f6b4f" }, bride: { dress: "#b3202e", dupatta: "#e3a531" } },
-  { img: null, groom: { coat: "#1a9aa0", safa: "#f2b705", trim: "#c2185b" }, bride: { dress: "#c2185b", dupatta: "#f2b705" } },
-  { img: null, groom: { coat: "#1f2a52", safa: "#6e1f2a", trim: "#c9a24a" }, bride: { dress: "#6e1f2a", dupatta: "#c9a24a" } },
-  { img: null, groom: { coat: "#c9a24a", safa: "#d4502a", trim: "#7a1f1f" }, bride: { dress: "#8e1b3a", dupatta: "#c9a24a" } },
-  { img: null, groom: { coat: "#f4ecd8", safa: "#a5122a", trim: "#c8a04a" }, bride: { dress: "#a5122a", dupatta: "#c8a04a" } },
-];
-
-/* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra); venue not given yet. Baraat: assumed at the wedding venue. */
+/* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra). Venues from the user, Dec 2: Ganesh Pujan in two halls (bride side, groom side);
+   Maayra on the groom side only; the Baraat goes from The Elegant Hall to The Golden Royal Hall. Baraat time and day still assumed. */
 const FUNCS = [
-  { name: "Ganesh Pujan", scene: "ganesh", fx: "petals", cls: "f5", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 AM onwards", t: "8:00 AM", venue: null,
+  { name: "Ganesh Pujan", scene: "ganesh", fx: "petals", cls: "f5", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 AM onwards", t: "8:00 AM", venues: [{ n: "The Golden Royal Hall", side: "bride" }, { n: "The Elegant Hall", side: "groom" }],
     dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 470 }, pin: { x: 226, y: 460 }, side: 1 },
-  { name: "Maayra", scene: "maayra", fx: "maayra", cls: "f1", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "10:00 AM onwards", t: "10:00 AM", venue: "The Golden Royal Hall",
+  { name: "Maayra", scene: "maayra", fx: "maayra", cls: "f1", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "10:00 AM onwards", t: "10:00 AM", venues: [{ n: "The Elegant Hall", side: "groom" }],
     dot: "#b3202e", tint: "morning", anchor: { x: 290, y: 750 }, pin: { x: 200, y: 740 }, side: -1 },
-  { name: "Raas Leela", scene: "raas", fx: "smoke", feathers: true, cls: "f2", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "2:00 PM onwards", t: "2:00 PM", venue: "Outside Courtyard",
+  { name: "Raas Leela", scene: "raas", fx: "smoke", feathers: true, cls: "f2", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "2:00 PM onwards", t: "2:00 PM", venues: [{ n: "The Heritage Lawn" }],
     dot: "#c2185b", tint: "afternoon", anchor: { x: 110, y: 1030 }, pin: { x: 226, y: 1020 }, side: 1 },
-  { name: "Reception", scene: "reception", fx: "fireworks", cls: "f3", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 PM onwards", t: "8:00 PM", venue: "The Grand Lawn",
+  { name: "Reception", scene: "reception", fx: "fireworks", cls: "f3", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 PM onwards", t: "8:00 PM", venues: [{ n: "The Party Lawn" }],
     dot: "#1f2a52", tint: "night", anchor: { x: 290, y: 1310 }, pin: { x: 200, y: 1300 }, side: -1 },
-  { name: "Baraat", scene: "baraat", fx: "petals", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", venue: "Heaven Space Resort",
+  { name: "Baraat", scene: "baraat", fx: "petals", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", route: { from: "The Elegant Hall", to: "The Golden Royal Hall" },
     dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 1590 }, pin: { x: 226, y: 1580 }, side: 1 },
-  { name: "Varmaala & Phere", scene: "phere", fx: "petals", cls: "f4", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venue: "The Lotus",
+  { name: "Varmaala & Phere", scene: "phere", fx: "petals", cls: "f4", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venues: [{ n: "The Lotus" }],
     dot: "#a5122a", tint: "midday", anchor: { x: 290, y: 1870 }, pin: { x: 212, y: 1860 }, side: -1 },
 ];
 const NUM_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
@@ -347,76 +343,304 @@ function petals(count, kind) {
   }
 }
 
+/* What the couple wear at each stop (placeholder art until the real couple art arrives).
+   Ganesh Pujan: haldi yellow kurta, yellow saree with the dupatta on the shoulder and gajra in the bun.
+   Maayra: Rajasthani poshak in bandhani with the odhni over the head; groom in an achkan with a leheriya safa.
+   Raas Leela: kediyu with a mirror-work yoke and a dandiya; chaniya choli with mirror work.
+   Reception: navy bandhgala with a safa; wine lehenga, open hair, statement necklace.
+   Baraat: ivory sherwani, safa with kalgi and a sehra of pearls; the groom rides alone (groomOnly).
+   Varmaala & Phere: ivory sherwani with a red safa and red stole; red bridal lehenga with a gold-edged veil, nath and varmala. */
+const LOOKS = [{
+  img: null,
+  groom: { top: "#f6c636", kind: "kurta", trim: "#d9531e", head: "hair", tilak: true },
+  bride: { dress: "#f6c636", border: "#e0561f", drape: "shoulder", dupatta: "#ee7a2b", edge: "#c8a04a", hair: "bun", gajra: true, jewel: "light" }
+}, {
+  img: null,
+  groom: { top: "#1f6b4f", kind: "sherwani", trim: "#e3a531", head: "safa", safa: "#b3202e", stripes: "#f2b705" },
+  bride: { dress: "#b3202e", border: "#e3a531", pattern: "bandhani", drape: "veil", dupatta: "#e3a531", edge: "#b3202e", veilDots: "#b3202e", hair: "bun", jewel: "borla" }
+}, {
+  img: null,
+  groom: { top: "#1a9aa0", kind: "kediyu", trim: "#c2185b", yoke: "#f2b705", head: "hair", band: "#c2185b", dandiya: true },
+  bride: { dress: "#c2185b", border: "#f2b705", pattern: "mirror", drape: "shoulder", dupatta: "#1a9aa0", edge: "#f2b705", hair: "bun", gajra: true, jewel: "light" }
+}, {
+  img: null,
+  groom: { top: "#1f2a52", kind: "bandhgala", trim: "#c9a24a", head: "safa", safa: "#6e1f2a", stripes: "#c9a24a", pocket: "#c9a24a" },
+  bride: { dress: "#6e1f2a", border: "#c9a24a", pattern: "zari", drape: "shoulder", dupatta: "#c9a24a", sheer: true, edge: "#a8812f", hair: "open", jewel: "statement" }
+}, {
+  img: null,
+  groomOnly: true,
+  groom: { top: "#efdfb8", kind: "sherwani", trim: "#c9a24a", head: "sehra", safa: "#d4502a", stripes: "#f2b705", kalgi: true, pearls: true },
+  bride: { dress: "#d64f86", border: "#c9a24a", pattern: "zari", drape: "veil", dupatta: "#f39cbc", sheer: true, edge: "#c9a24a", hair: "bun", jewel: "light" } // built but not drawn
+}, {
+  img: null,
+  mala: true,
+  groom: { top: "#f4ecd8", kind: "sherwani", trim: "#c8a04a", head: "safa", safa: "#a5122a", stripes: "#c8a04a", kalgi: true, stole: "#a5122a", pearls: true },
+  bride: { dress: "#a5122a", border: "#c8a04a", pattern: "zari", drape: "veil", dupatta: "#b3172f", edge: "#d9b04f", heavy: true, hair: "bun", jewel: "bridal" }
+}];
+
 /* ---------- Couple (placeholder) ---------- */
+const h = React.createElement;
+const P = (d, fill, extra) => h("path", Object.assign({ d, fill }, extra));
+const C = (cx, cy, r, fill, extra) => h("circle", Object.assign({ cx, cy, r, fill }, extra));
+function garland(x0, x1, y0, sag, n, colors, r) {
+  const out = [];
+  for (let k = 0; k <= n; k++) {
+    const t = k / n;
+    out.push(C(x0 + (x1 - x0) * t, y0 + Math.sin(Math.PI * t) * sag, r, colors[k % colors.length], { key: "g" + k }));
+  }
+  return out;
+}
+/* dots kept inside the torso: rows of the small spots of bandhani, mirror work or zari buti */
+function spots(kind, fill) {
+  const pts = kind === "mirror" ? [[-5, -50], [0, -47], [5, -50], [-3, -42], [3, -42]] : kind === "zari" ? [[-5.5, -51], [0, -48.5], [5.5, -51], [-3, -43], [3, -43]] : [[-6, -53], [-2, -51], [2, -51], [6, -53], [-5, -46], [-1, -44], [3, -45], [6.5, -47], [-6.5, -41], [-2, -40], [2, -40.5], [5.5, -41]];
+  return pts.map(([x, y], k) => kind === "mirror" ? C(x, y, 1.05, "#eef2f2", { key: k, stroke: fill, strokeWidth: 0.5 }) : C(x, y, kind === "zari" ? 0.75 : 0.55, fill, { key: k }));
+}
 function Couple({ look, armRef }) {
   const L = LOOKS[look];
-  if (L.img) return <image href={L.img} x={-46} y={-108} width={76} height={76} />;
-  const skin = "#c08a64";
-  const shade = "rgba(43,26,26,.14)";
-  const hair = "#24160f";
-  const gold = "#c8a04a";
-  const ink = "#3b2a20";
-  const mala = [];
-  for (let k = 0; k <= 10; k++) {
-    const t = k / 10, x = -6.5 + 13 * t, y = -60 + Math.sin(Math.PI * t) * 12;
-    mala.push(<circle key={k} cx={x} cy={y} r={1.25} fill={k % 2 ? "#d9536d" : "#fff3ea"} />);
+  if (L.img) return h("image", { href: L.img, x: -46, y: -108, width: 76, height: 76 });
+  const g = L.groom, b = L.bride;
+  const skin = "#c08a64", shade = "rgba(43,26,26,.14)", hair = "#24160f", gold = "#c8a04a", ink = "#3b2a20";
+  /* ---- bride ---- */
+  const bride = [];
+  if (b.hair === "open") bride.push(P("M-7.2,-67 Q-9.6,-53 -8.6,-41 L-5.2,-41 Q-6.4,-53 -5.8,-62 Z M7.2,-67 Q9.6,-53 8.6,-41 L5.2,-41 Q6.4,-53 5.8,-62 Z", hair, { key: "bh" }));
+  else if (b.drape !== "veil") {
+    bride.push(h("ellipse", { key: "bun", cx: -6.5, cy: -64, rx: 4.6, ry: 4.2, fill: hair }));
+    if (b.gajra) [[-10.4, -64], [-9.6, -61], [-7.4, -59.6], [-9.8, -67], [-7.8, -68.6]].forEach(([x, y], k) => bride.push(C(x, y, 1.05, "#fffaf0", { key: "gj" + k, stroke: "#e8dcc0", strokeWidth: 0.3 })));
   }
-  return (
-    <g>
-      <g transform="translate(-23,1)">
-        {/* bride: bun, blouse, dupatta over the head, tikka, earrings, necklace */}
-        <ellipse cx={-6.5} cy={-64} rx={4.6} ry={4.2} fill={hair} />
-        <path d="M-9.5,-37 L-9.5,-49 Q-9.5,-58 0,-58.5 Q9.5,-58 9.5,-49 L9.5,-37 Z" fill={L.bride.dress} />
-        <path d="M0,-58.5 Q9.5,-58 9.5,-49 L9.5,-37 L3,-37 Z" fill={shade} />
-        <rect x={-2} y={-62} width={4} height={5} fill={skin} />
-        <ellipse cx={0} cy={-67} rx={6.4} ry={7.2} fill={skin} />
-        <path d="M-6.6,-66 Q-7.2,-74.6 0,-75 Q7.2,-74.6 6.6,-66 Q5.4,-71.4 0,-71.8 Q-5.4,-71.4 -6.6,-66 Z" fill={hair} />
-        <circle cx={-2.4} cy={-66.4} r={0.75} fill={ink} />
-        <circle cx={2.4} cy={-66.4} r={0.75} fill={ink} />
-        <path d="M-1.6,-62.9 Q0,-61.9 1.6,-62.9" fill="none" stroke="#9b3b3b" strokeWidth={0.8} strokeLinecap="round" />
-        <circle cx={0} cy={-69.2} r={0.65} fill="#b3202e" />
-        <path d="M0,-75 L0,-71.4" stroke={gold} strokeWidth={0.7} />
-        <circle cx={0} cy={-71} r={1.1} fill={gold} />
-        <circle cx={-6.3} cy={-63.4} r={1.15} fill={gold} />
-        <circle cx={6.3} cy={-63.4} r={1.15} fill={gold} />
-        <path d="M-4.2,-57.6 Q0,-52.4 4.2,-57.6" fill="none" stroke={gold} strokeWidth={1.3} strokeLinecap="round" />
-        <path d="M-8.4,-66 Q-9.6,-79 0,-79.4 Q9.6,-79 8.4,-66 Q10.2,-55 11.4,-44 Q11.8,-40 10.6,-37 L7.6,-37 Q8.2,-49 6.6,-61 Q5.4,-74.4 0,-74.6 Q-5.4,-74.4 -6.6,-61 Q-8.2,-49 -7.6,-37 L-10.6,-37 Q-11.8,-40 -11.4,-44 Q-10.2,-55 -8.4,-66 Z"
-          fill={L.bride.dupatta} opacity={0.94} stroke={gold} strokeWidth={0.6} />
-      </g>
-      <g transform="translate(4,0)">
-        {/* groom: sherwani, safa with kalgi, moustache, mala, waving arm */}
-        <path d="M-8,-73 Q-12,-66 -11,-58 L-8,-60 Z" fill={L.groom.safa} />
-        <path d="M-10.5,-37 L-10.5,-51 Q-10.5,-61.5 0,-61.5 Q10.5,-61.5 10.5,-51 L10.5,-37 Z" fill={L.groom.coat} />
-        <path d="M0,-61.5 Q10.5,-61.5 10.5,-51 L10.5,-37 L3,-37 Z" fill={shade} />
-        <path d="M0,-57 L0,-37" stroke={L.groom.trim} strokeWidth={0.9} />
-        {[-53, -48, -43].map((y) => <circle key={y} cx={1.6} cy={y} r={0.85} fill={gold} />)}
-        <rect x={-2.2} y={-64.5} width={4.4} height={5} fill={skin} />
-        <path d="M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z" fill={L.groom.trim} />
-        <ellipse cx={-7} cy={-69.5} rx={1.4} ry={2} fill={skin} />
-        <ellipse cx={7} cy={-69.5} rx={1.4} ry={2} fill={skin} />
-        <ellipse cx={0} cy={-70} rx={6.8} ry={7.6} fill={skin} />
-        <path d="M-6.8,-72 L-6.4,-67 L-5.6,-72 Z M6.8,-72 L6.4,-67 L5.6,-72 Z" fill={hair} />
-        <circle cx={-2.5} cy={-70} r={0.8} fill={ink} />
-        <circle cx={2.5} cy={-70} r={0.8} fill={ink} />
-        <path d="M-3,-66.2 Q-1.4,-67.4 0,-66.4 Q1.4,-67.4 3,-66.2 Q1.4,-65.4 0,-65.9 Q-1.4,-65.4 -3,-66.2 Z" fill={hair} />
-        <path d="M-8.4,-71 Q-10.4,-82.4 -1.6,-85 Q7,-86.6 9.6,-79 Q10.6,-75 8.4,-71 Q0,-74.6 -8.4,-71 Z" fill={L.groom.safa} />
-        <path d="M-8.6,-75.6 Q0,-80.4 9.4,-76.4 M-7.4,-79.6 Q1,-84 8.4,-80.6" fill="none" stroke="rgba(0,0,0,.2)" strokeWidth={0.9} />
-        <path d="M1.4,-80 Q2,-87 5.6,-91" fill="none" stroke="#fff3ea" strokeWidth={1.5} strokeLinecap="round" />
-        <circle cx={1.4} cy={-79.4} r={1.8} fill={gold} />
-        <circle cx={1.4} cy={-79.4} r={0.8} fill="#b3202e" />
-        {mala}
-        <g ref={armRef}>
-          <rect x={7.6} y={-75} width={5.2} height={18} rx={2.6} fill={L.groom.coat} />
-          <rect x={7.6} y={-73.2} width={5.2} height={1.6} fill={gold} />
-          <ellipse cx={10.2} cy={-76.6} rx={2.4} ry={2.8} fill={skin} />
-        </g>
-      </g>
-    </g>
-  );
+  bride.push(P("M-9.5,-37 L-9.5,-49 Q-9.5,-58 0,-58.5 Q9.5,-58 9.5,-49 L9.5,-37 Z", b.dress, { key: "dr" }));
+  if (b.pattern) bride.push(h("g", { key: "pt" }, spots(b.pattern, b.pattern === "bandhani" ? "#fff3d6" : b.pattern === "mirror" ? b.border : b.border)));
+  bride.push(P("M-5.4,-58.2 Q0,-51.6 5.4,-58.2", "none", { key: "nk", stroke: b.border, strokeWidth: 1.3 }));
+  bride.push(P("M-9.5,-39.6 L9.5,-39.6", "none", { key: "wb", stroke: b.border, strokeWidth: 1.6 }));
+  bride.push(P("M0,-58.5 Q9.5,-58 9.5,-49 L9.5,-37 L3,-37 Z", shade, { key: "sh" }));
+  bride.push(h("rect", { key: "neck", x: -2, y: -62, width: 4, height: 5, fill: skin }));
+  bride.push(h("ellipse", { key: "face", cx: 0, cy: -67, rx: 6.4, ry: 7.2, fill: skin }));
+  bride.push(P("M-6.6,-66 Q-7.2,-74.6 0,-75 Q7.2,-74.6 6.6,-66 Q5.4,-71.4 0,-71.8 Q-5.4,-71.4 -6.6,-66 Z", hair, { key: "hr" }));
+  bride.push(C(-2.4, -66.4, 0.75, ink, { key: "e1" }), C(2.4, -66.4, 0.75, ink, { key: "e2" }));
+  bride.push(P("M-1.6,-62.9 Q0,-61.9 1.6,-62.9", "none", { key: "m", stroke: "#9b3b3b", strokeWidth: 0.8, strokeLinecap: "round" }));
+  bride.push(C(0, -69.2, 0.65, "#b3202e", { key: "bindi" }));
+  /* jewellery */
+  const big = b.jewel === "bridal" || b.jewel === "statement";
+  if (b.jewel === "borla") bride.push(C(0, -72.6, 1.6, gold, { key: "borla", stroke: "#8a6a2a", strokeWidth: 0.35 }));
+  else bride.push(P("M0,-75 L0,-71.4", "none", { key: "tk", stroke: gold, strokeWidth: 0.7 }), C(0, -71, b.jewel === "bridal" ? 1.5 : 1.1, gold, { key: "tkc" }));
+  bride.push(C(-6.3, -63.4, big ? 1.5 : 1.15, gold, { key: "ea1" }), C(6.3, -63.4, big ? 1.5 : 1.15, gold, { key: "ea2" }));
+  if (b.jewel === "light" || b.jewel === "borla") bride.push(P("M-4.2,-57.6 Q0,-52.4 4.2,-57.6", "none", { key: "nl", stroke: gold, strokeWidth: 1.1, strokeLinecap: "round" }));
+  else {
+    bride.push(P("M-4.6,-57.8 Q0,-53.6 4.6,-57.8", "none", { key: "ch", stroke: gold, strokeWidth: 2, strokeLinecap: "round" }));
+    bride.push(P("M-5.6,-57.4 Q0,-47.6 5.6,-57.4", "none", { key: "hr2", stroke: gold, strokeWidth: 1, strokeLinecap: "round" }));
+    [-2.6, 0, 2.6].forEach((x, k) => bride.push(C(x, -55.2 + (x ? 0.5 : 0), 0.7, b.jewel === "bridal" ? "#b3202e" : "#2e7d5b", { key: "dr" + k })));
+  }
+  if (b.jewel === "bridal") bride.push(C(2.7, -64.2, 1.45, "none", { key: "nath", stroke: gold, strokeWidth: 0.55 }), P("M4,-64.6 Q5.6,-65.4 6.2,-66.6", "none", { key: "nch", stroke: gold, strokeWidth: 0.35 }));
+  /* dupatta / odhni */
+  const op = b.sheer ? 0.72 : 0.94;
+  if (b.drape === "veil") {
+    bride.push(P("M-8.4,-66 Q-9.6,-79 0,-79.4 Q9.6,-79 8.4,-66 Q10.2,-55 11.4,-44 Q11.8,-40 10.6,-37 L7.6,-37 Q8.2,-49 6.6,-61 Q5.4,-74.4 0,-74.6 Q-5.4,-74.4 -6.6,-61 Q-8.2,-49 -7.6,-37 L-10.6,-37 Q-11.8,-40 -11.4,-44 Q-10.2,-55 -8.4,-66 Z", b.dupatta, { key: "veil", opacity: op, stroke: b.edge, strokeWidth: b.heavy ? 1.4 : 0.6 }));
+    if (b.heavy) bride.push(P("M-7.4,-66 Q-8.4,-77.6 0,-78 Q8.4,-77.6 7.4,-66", "none", { key: "ve", stroke: "#f3d98a", strokeWidth: 0.5, strokeDasharray: "0.6 1.1" }));
+    if (b.veilDots) [[-9.6, -56], [-10.2, -48], [-9.8, -41], [9.6, -56], [10.2, -48], [9.8, -41], [-4, -77.6], [0, -78.4], [4, -77.6]].forEach(([x, y], k) => bride.push(C(x, y, 0.55, b.veilDots, { key: "vd" + k })));
+  } else if (b.drape === "shoulder") {
+    bride.push(P("M2.6,-58.4 Q8.4,-58.2 9.8,-54 L-3.6,-37 L-9.6,-37 Z", b.dupatta, { key: "dup", opacity: op, stroke: b.edge, strokeWidth: 0.6 }));
+    bride.push(P("M8.2,-57 Q11.6,-50 11,-37 L8.4,-37 Q9.4,-48 7,-55 Z", b.dupatta, { key: "fall", opacity: op }));
+    if (b.pattern === "mirror") [[3, -50], [-1.6, -44.6]].forEach(([x, y], k) => bride.push(C(x, y, 0.9, "#eef2f2", { key: "dm" + k, stroke: b.edge, strokeWidth: 0.4 })));
+  }
+  if (L.mala) bride.push(h("g", { key: "mala" }, garland(-6.2, 6.2, -57.6, 11, 10, ["#d9536d", "#fff3ea", "#e8a33b"], 1.15)));
+
+  /* ---- groom ---- */
+  const groom = [];
+  const turban = g.head === "safa" || g.head === "sehra";
+  if (turban) groom.push(P("M-8,-73 Q-12,-66 -11,-58 L-8,-60 Z", g.safa, { key: "tail" }));
+  groom.push(P("M-10.5,-37 L-10.5,-51 Q-10.5,-61.5 0,-61.5 Q10.5,-61.5 10.5,-51 L10.5,-37 Z", g.top, { key: "top" }));
+  if (g.kind === "kediyu") {
+    groom.push(P("M-10.5,-53.5 Q0,-49.5 10.5,-53.5 L10.5,-48.4 Q0,-44.4 -10.5,-48.4 Z", g.yoke, { key: "yoke" }));
+    groom.push(P("M-10,-51 L-7.5,-49 L-5,-50.6 L-2.5,-48.4 L0,-49.6 L2.5,-48.4 L5,-50.6 L7.5,-49 L10,-51", "none", { key: "zz", stroke: g.trim, strokeWidth: 0.8 }));
+    [-6.5, -2.2, 2.2, 6.5].forEach((x, k) => groom.push(C(x, -46.2 + Math.abs(x) * 0.2, 0.85, "#eef2f2", { key: "mi" + k, stroke: g.trim, strokeWidth: 0.4 })));
+  } else {
+    const full = g.kind !== "kurta";
+    groom.push(P(full ? "M0,-57 L0,-37" : "M0,-57.4 L0,-49", "none", { key: "pl", stroke: g.trim, strokeWidth: 0.9 }));
+    (g.kind === "kurta" ? [-55, -51.4] : g.kind === "bandhgala" ? [-55, -51, -47, -43, -39] : [-54, -49, -44, -39.5]).forEach(y => groom.push(C(1.6, y, 0.85, gold, { key: "b" + y })));
+    if (g.kind === "sherwani") groom.push(P("M-1.2,-57 L-1.2,-37", "none", { key: "emb", stroke: g.trim, strokeWidth: 0.8, strokeDasharray: "1 0.8" }), P("M-10.5,-39 L10.5,-39", "none", { key: "hem", stroke: g.trim, strokeWidth: 1.1 }));
+  }
+  if (g.pocket) groom.push(P("M-8.2,-51 L-4.4,-51 L-5.4,-53.6 L-6.4,-51.8 L-7.4,-53.8 Z", g.pocket, { key: "pk" }));
+  groom.push(P("M0,-61.5 Q10.5,-61.5 10.5,-51 L10.5,-37 L3,-37 Z", shade, { key: "sh" }));
+  if (g.stole) groom.push(P("M-10.4,-55 Q-8.8,-60.6 -5.2,-61 L10.5,-42.6 L10.5,-37 L6.8,-37 Z", g.stole, { key: "stole", stroke: gold, strokeWidth: 0.55 }));
+  if (g.pearls) groom.push(h("g", { key: "pearls" }, garland(-4.8, 4.8, -60.2, 8.4, 9, ["#fff6e0"], 0.62)));
+  groom.push(h("rect", { key: "neck", x: -2.2, y: -64.5, width: 4.4, height: 5, fill: skin }));
+  groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, { key: "col", stroke: g.kind === "bandhgala" ? g.trim : "none", strokeWidth: 0.5 }));
+  groom.push(h("ellipse", { key: "ea1", cx: -7, cy: -69.5, rx: 1.4, ry: 2, fill: skin }), h("ellipse", { key: "ea2", cx: 7, cy: -69.5, rx: 1.4, ry: 2, fill: skin }));
+  groom.push(h("ellipse", { key: "face", cx: 0, cy: -70, rx: 6.8, ry: 7.6, fill: skin }));
+  groom.push(P("M-6.8,-72 L-6.4,-67 L-5.6,-72 Z M6.8,-72 L6.4,-67 L5.6,-72 Z", hair, { key: "sb" }));
+  groom.push(C(-2.5, -70, 0.8, ink, { key: "e1" }), C(2.5, -70, 0.8, ink, { key: "e2" }));
+  groom.push(P("M-3,-66.2 Q-1.4,-67.4 0,-66.4 Q1.4,-67.4 3,-66.2 Q1.4,-65.4 0,-65.9 Q-1.4,-65.4 -3,-66.2 Z", hair, { key: "mo" }));
+  if (turban) {
+    groom.push(P("M-8.4,-71 Q-10.4,-82.4 -1.6,-85 Q7,-86.6 9.6,-79 Q10.6,-75 8.4,-71 Q0,-74.6 -8.4,-71 Z", g.safa, { key: "safa" }));
+    if (g.stripes) groom.push(P("M-8.8,-74.2 Q0,-78.6 9.6,-74.8 M-8.4,-78.4 Q0.4,-82.8 9,-79.2 M-5.4,-82.6 Q1.6,-86 7.2,-83.4", "none", { key: "lh", stroke: g.stripes, strokeWidth: 1.05, strokeDasharray: g.head === "safa" && g.kind === "sherwani" && !g.kalgi ? "1.4 1" : "none" }));
+    groom.push(P("M-8.6,-75.6 Q0,-80.4 9.4,-76.4 M-7.4,-79.6 Q1,-84 8.4,-80.6", "none", { key: "fold", stroke: "rgba(0,0,0,.2)", strokeWidth: 0.9 }));
+    if (g.kalgi) groom.push(P("M1.4,-80 Q2,-87 5.6,-91", "none", { key: "kalgi", stroke: "#fff3ea", strokeWidth: 1.5, strokeLinecap: "round" }));
+    groom.push(C(1.4, -79.4, 1.8, gold, { key: "br" }), C(1.4, -79.4, 0.8, "#b3202e", { key: "brc" }));
+    if (g.head === "sehra") {
+      groom.push(P("M-7.8,-72.4 Q0,-75.6 8,-72.6", "none", { key: "sb2", stroke: gold, strokeWidth: 1.2 }));
+      [-6, -4, -2, 0, 2, 4, 6].forEach((x, k) => {
+        const y0 = -73.6 + Math.abs(x) * 0.12, y1 = -61.6 + Math.abs(x) * 0.5;
+        groom.push(P(`M${x},${y0} L${x},${y1}`, "none", { key: "s" + k, stroke: "#fff6e0", strokeWidth: 0.45, opacity: 0.9 }));
+        for (let y = y0 + 1.6; y < y1; y += 2.4) groom.push(C(x, y, 0.55, (k + Math.round(y)) % 3 ? "#fff6e0" : "#f2b705", { key: "s" + k + "_" + y.toFixed(1) }));
+        groom.push(C(x, y1, 0.8, "#e8892b", { key: "sf" + k }));
+      });
+    }
+  } else {
+    groom.push(P("M-6.9,-70.6 Q-7.6,-78.8 0,-79 Q7.6,-78.8 6.9,-70.6 Q6,-74.6 0,-75 Q-6,-74.6 -6.9,-70.6 Z", hair, { key: "hairtop" }));
+    if (g.band) groom.push(P("M-6.9,-74.4 Q0,-78.2 6.9,-74.4", "none", { key: "band", stroke: g.band, strokeWidth: 1.5 }));
+    if (g.tilak) groom.push(P("M0,-74 L0,-71.2", "none", { key: "tilak", stroke: "#c0392b", strokeWidth: 1, strokeLinecap: "round" }), C(0, -70.6, 0.45, "#f2b705", { key: "tdot" }));
+  }
+  if (L.mala) groom.push(h("g", { key: "mala" }, garland(-6.5, 6.5, -60, 12, 10, ["#d9536d", "#fff3ea", "#e8a33b"], 1.25)));
+  groom.push(h("g", { key: "arm", ref: armRef }, g.dandiya && P("M10.6,-77 L13.6,-92", "none", { stroke: "#e2a23a", strokeWidth: 1.3, strokeLinecap: "round" }), g.dandiya && P("M11.4,-81 L12,-84 M12.4,-86 L13,-89", "none", { stroke: "#c2185b", strokeWidth: 1.4 }), h("rect", { x: 7.6, y: -75, width: 5.2, height: 18, rx: 2.6, fill: g.top }), h("rect", { x: 7.6, y: -73.2, width: 5.2, height: 1.6, fill: g.kind === "kediyu" ? g.yoke : gold }), h("ellipse", { cx: 10.2, cy: -76.6, rx: 2.4, ry: 2.8, fill: skin })));
+  return h("g", null, !L.groomOnly && h("g", { transform: "translate(-23,1)" }, bride), h("g", { transform: "translate(4,0)" }, groom));
 }
 
+
+/* ---------- Venue lines with the bride and groom sides marked ---------- */
+function SideTag({ side, children }) {
+  const bride = side === "bride";
+  return h("span", { className: `side ${side}` }, h("svg", { viewBox: "0 0 20 20", "aria-hidden": "true" }, bride ? [
+    P("M3.2,18 Q2.6,4.4 10,3.4 Q17.4,4.4 16.8,18 L14.4,18 Q14.8,8.8 10,8.2 Q5.2,8.8 5.6,18 Z", "#c2185b", { key: 1 }),
+    C(10, 12, 4.4, "#c08a64", { key: 2 }), C(10, 8.6, 1.1, "#c8a04a", { key: 3 }), C(10, 11.2, 0.6, "#b3202e", { key: 4 })
+  ] : [
+    C(10, 12.6, 4.6, "#c08a64", { key: 1 }),
+    P("M4.6,11.6 Q3.4,4.4 10,3.4 Q16.6,4.4 15.4,11.6 Q10,9 4.6,11.6 Z", "#d4502a", { key: 2 }),
+    P("M10.6,4.2 Q11.4,1.6 13.8,0.6", "none", { key: 3, stroke: "#c8a04a", strokeWidth: 1.4, strokeLinecap: "round" }),
+    C(10.4, 5.4, 1.3, "#c8a04a", { key: 4 })
+  ]), children || (bride ? "(Bride)" : "(Groom)"));
+}
+/* one line per place: "at X" for a single venue, one line per side, or "from X" / "to Y" for the Baraat */
+function venueLines(f, compact) {
+  if (f.route) return [["from", f.route.from], ["to", f.route.to]].map(([w, n]) => h("span", { className: "vl", key: w }, w, " ", n));
+  if (!f.venues || !f.venues.length) return [h("span", { className: "vl", key: 0 }, "Venue to be shared soon")];
+  return f.venues.map(v => h("span", { className: "vl", key: v.n + (v.side || "") }, compact ? "" : "at ", v.n, v.side && " ", v.side && h(SideTag, { side: v.side })));
+}
+const venueText = f => f.route ? `from ${f.route.from} to ${f.route.to}` : (f.venues || []).map(v => v.n + (v.side ? ` (${v.side === "bride" ? "Bride" : "Groom"})` : "")).join(", ");
+
+/* ---------- Song: loops, tries to play on load, otherwise starts on the guest's first tap ---------- */
+const SONG_SRC = "audio/aaj-sajeya.mp3"; // the song file goes at this path next to the page
+const song = {
+  el: null,
+  state: "off",
+  subs: new Set(),
+  set(s) {
+    this.state = s;
+    this.subs.forEach(fn => fn(s));
+  }
+};
+(function initSong() {
+  if (!SONG_SRC) {
+    song.state = "missing";
+    return;
+  }
+  const a = new Audio();
+  a.loop = true;
+  a.preload = "auto";
+  a.volume = 0.7;
+  song.el = a;
+  a.addEventListener("play", () => song.set("on"));
+  a.addEventListener("pause", () => song.state !== "missing" && song.set("off"));
+  a.addEventListener("error", () => {
+    song.set("missing");
+    detach();
+  });
+  a.src = SONG_SRC;
+  let done = false;
+  const evs = ["pointerup", "touchend", "click", "keydown"];
+  const detach = () => evs.forEach(t => document.removeEventListener(t, kick, true));
+  const tryPlay = () => a.play().then(() => {
+    done = true;
+    detach();
+  }).catch(() => {});
+  function kick(e) {
+    if (done || song.state === "missing") return detach();
+    if (e && e.target && e.target.closest && e.target.closest(".music")) {
+      done = true;
+      return detach();
+    }
+    tryPlay();
+  }
+  evs.forEach(t => document.addEventListener(t, kick, true));
+  tryPlay();
+})();
+function MusicBtn({ className }) {
+  const [s, setS] = useState(song.state);
+  useEffect(() => {
+    song.subs.add(setS);
+    return () => song.subs.delete(setS);
+  }, []);
+  const missing = s === "missing", on = s === "on";
+  const label = missing ? "Song to be added" : on ? "Mute the song" : "Play the song";
+  return h("button", {
+    type: "button",
+    className: `music ${className || ""}${on ? " playing" : ""}${missing ? " missing" : ""}`,
+    "aria-pressed": on,
+    "aria-label": label,
+    title: label,
+    disabled: missing,
+    onClick: () => {
+      if (!song.el) return;
+      if (song.el.paused) song.el.play().catch(() => {});
+      else song.el.pause();
+    }
+  }, h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "#a6824f", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
+    P("M4 9v6h4l5 4V5L8 9H4z", "#a6824f"),
+    on ? P("M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12", "none") : P("M17 9l5 6M22 9l-5 6", "none")));
+}
+
+/* ---------- Pre-wedding shoot (from the wedding guide): frames wait for the photos ---------- */
+const PHOTOS = [null, null, null, null, null]; // put each photo's path here, e.g. "img/pre-1.jpg"
+function PreWedding() {
+  const rowRef = useRef(null);
+  const [cur, setCur] = useState(0);
+  const [open, setOpen] = useState(-1);
+  const closeRef = useRef(null);
+  const lastFocus = useRef(null);
+  const onScroll = () => {
+    const row = rowRef.current;
+    if (!row) return;
+    const mid = row.scrollLeft + row.clientWidth / 2;
+    let best = 0, bd = 1e9;
+    [...row.children].forEach((c, k) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bd) {
+        bd = d;
+        best = k;
+      }
+    });
+    setCur(best);
+  };
+  useEffect(() => {
+    if (open < 0) return;
+    closeRef.current && closeRef.current.focus();
+    const onKey = e => e.key === "Escape" && close();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+  const show = k => {
+    lastFocus.current = document.activeElement;
+    setOpen(k);
+  };
+  const close = () => {
+    setOpen(-1);
+    lastFocus.current && lastFocus.current.focus && lastFocus.current.focus();
+  };
+  const frame = (k, big) => PHOTOS[k] ? h("img", { src: PHOTOS[k], alt: `Pre-wedding photo ${k + 1}` }) : h(React.Fragment, null, h("b", null, "Photo ", k + 1), h("span", null, big ? "Pre-wedding photo to be added" : "to be added"));
+  return h("section", { className: "panel photos-panel" },
+    h("img", { className: "corner tr wide", src: "img/c6-tr.jpg", alt: "" }),
+    h("p", { className: "eyebrow" }, h("b", null, "Vinamra"), " & ", h("b", null, "Shreya")),
+    h("h2", { className: "name title" }, "Pre-wedding Shoot"),
+    h("p", { className: "italic" }, "A few moments from before the big day"),
+    h("div", { className: "prow", ref: rowRef, onScroll, "aria-label": "Pre-wedding photos, swipe sideways" },
+      PHOTOS.map((_, k) => h("button", { key: k, type: "button", className: `photo${PHOTOS[k] ? "" : " ph-box"}`, onClick: () => show(k), "aria-label": PHOTOS[k] ? `Open photo ${k + 1}` : `Photo ${k + 1}, to be added` }, frame(k)))),
+    h("div", { className: "ppager", "aria-hidden": "true" }, PHOTOS.map((_, k) => h("i", { key: k, className: k === cur ? "on" : "" }))),
+    h("p", { className: "phint" }, "Swipe sideways \xB7 tap a photo to open it"),
+    h("img", { className: "plotus", src: "img/c6-lotus.jpg", alt: "" }),
+    open >= 0 && ReactDOM.createPortal(h("div", { className: "pviewer", role: "dialog", "aria-modal": "true", "aria-label": `Photo ${open + 1}`, onClick: e => e.target === e.currentTarget && close() },
+      h("button", { className: "close", ref: closeRef, onClick: close, "aria-label": "Close" }, "\xD7"),
+      h("div", { className: `big${PHOTOS[open] ? "" : " ph-box"}` }, frame(open, true))), document.body));
+}
 /* ---------- Car (placeholder, faces right) ---------- */
-function Car({ look, refs }) {
+function Car({ look, prevLook, refs }) {
   // Vintage open tourer in maroon and gold, dressed for a baraat: marigold swags, rose posy, satin ribbon.
   const garland = [];
   const swags = [[-54, -28], [-28, -2], [-2, 22]];
@@ -454,8 +678,12 @@ function Car({ look, refs }) {
         <path d="M-46,-44 L-2,-44" stroke="#a9834c" strokeWidth={0.8} />
         <g clipPath="url(#seatClip)">
           <g ref={refs.couple}>
-            <Couple look={look} armRef={refs.arm} />
+            <g ref={refs.prevCouple} opacity={0}>{prevLook != null && prevLook !== look && <Couple look={prevLook} armRef={refs.prevArm} />}</g>
+            <g ref={refs.curCouple}><Couple look={look} armRef={refs.arm} /></g>
           </g>
+        </g>
+        <g ref={refs.sparkle} pointerEvents="none">
+          {Array.from({ length: 10 }, (_, k) => <path key={k} d="M0,-3.4 L0.8,-0.8 L3.4,0 L0.8,0.8 L0,3.4 L-0.8,0.8 L-3.4,0 L-0.8,-0.8 Z" fill={k % 3 ? "#f3d98a" : "#fffaf0"} opacity={0} stroke="#c8a04a" strokeWidth={0.3} />)}
         </g>
         <path d="M15,-37 L21,-37 L16.5,-59 L12,-59 Z" fill="rgba(210,228,232,.4)" stroke="url(#carChrome)" strokeWidth={1.6} strokeLinejoin="round" />
         <path d="M-62,-16 C-63,-27 -60,-35 -49,-37 L16,-37.5 C32,-37.5 46,-35.5 54,-31 C60,-28 63,-22.5 63,-17 L63,-14 L46.5,-14 A13.5,13.5 0 0 0 19.5,-14 L-19.5,-14 A13.5,13.5 0 0 0 -46.5,-14 L-62,-14 Z" fill="url(#carBody)" />
@@ -581,7 +809,7 @@ function FnCard({ f }) {
           <span className="fday" data-in>{f.day}</span>
           <span className="fname" data-in>{f.name}</span>
           <span className="ftime" data-in>{f.time}</span>
-          <span className="fvenue" data-in>{f.venue ? `at ${f.venue}` : "Venue to be shared soon"}</span>
+          <span className="fvenue" data-in>{venueLines(f)}</span>
         </span>
     </div>
   );
@@ -662,8 +890,8 @@ function Wishes() {
         <label htmlFor="wishMsg" className="sr">Your message</label>
         <textarea id="wishMsg" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="Write a message for the couple" maxLength={1000} />
         <div className="wa-btns">
-          <a className="wa-btn" href={ready ? href("917354513427") : undefined} aria-disabled={!ready} target="_blank" rel="noopener">Send to the groom · <b>Vinamra</b></a>
-          <a className="wa-btn" href={ready ? href("916262734181") : undefined} aria-disabled={!ready} target="_blank" rel="noopener">Send to the bride · <b>Shreya</b></a>
+          <a className="wa-btn" href={ready ? href("917354513427") : undefined} aria-disabled={!ready} target="_blank" rel="noopener">Send to <b>Vinamra</b> <SideTag side="groom" /></a>
+          <a className="wa-btn" href={ready ? href("916262734181") : undefined} aria-disabled={!ready} target="_blank" rel="noopener">Send to <b>Shreya</b> <SideTag side="bride" /></a>
         </div>
         <p className="wa-note">{ready ? "Each button opens WhatsApp with your wish ready to send." : "Add your name and a message to send it."}</p>
       </form>
@@ -685,12 +913,27 @@ function Rsvp() {
   } else lines.push("Attending: Regretfully declining");
   if (note.trim()) lines.push("Note: " + note.trim());
   const href = "https://wa.me/" + RSVP_NUM + "?text=" + encodeURIComponent(lines.join("\n"));
+  const [sent, setSent] = useState(""); // "", "sending", "done", "error"
+  async function submit(e) {
+    e.preventDefault();
+    if (!ready || sent === "sending") return;
+    if (!RSVP_SHEET_URL) return window.open(href, "_blank", "noopener"); // shortcut: WhatsApp until the sheet URL is set, then the sheet
+    setSent("sending");
+    const ceremonies = going ? FUNCS.filter((f) => cer.includes(f.name)).map((f) => f.name).join(", ") : "";
+    try {
+      // no-cors: Apps Script sends no CORS headers, so the reply is opaque; a network failure still throws
+      await fetch(RSVP_SHEET_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ name: name.trim(), attending: going ? "Yes" : "No", guests: going ? count : 0, ceremonies, note: note.trim() }) });
+      setSent("done");
+    } catch {
+      setSent("error");
+    }
+  }
   return (
     <section className="panel">
       <img className="corner tr" src="img/c7-tr.jpg" alt="" />
       <p className="italic">Your gracious presence will make our celebration truly special</p>
       <h2 className="name rsvp">RSVP</h2>
-      <form className="rs-form" onSubmit={(e) => e.preventDefault()}>
+      <form className="rs-form" onSubmit={submit}>
         <div>
           <label className="rs-q" htmlFor="rsName">Your name</label>
           <input id="rsName" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" maxLength={80} autoComplete="name" />
@@ -731,14 +974,24 @@ function Rsvp() {
           <label className="rs-q" htmlFor="rsNote">A note for us (optional)</label>
           <textarea id="rsNote" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Food preferences, travel plans, anything at all" maxLength={600} />
         </div>
-        <a className="rs-send" href={ready ? href : undefined} aria-disabled={!ready} target="_blank" rel="noopener">Reply on WhatsApp</a>
-        <p className="rs-hint">{ready ? "This opens WhatsApp with your reply already written. Just press send." : going ? "Add your name and pick a ceremony to reply." : "Add your name to reply."}</p>
+        {sent === "done" ? (
+          <p className="rs-done" role="status">Thank you, {name.trim().split(" ")[0]}! Your reply has reached us.</p>
+        ) : (
+          <button type="submit" className="rs-send" disabled={!ready || sent === "sending"}>{sent === "sending" ? "Sending…" : "Submit"}</button>
+        )}
+        {sent === "error" && <p className="rs-hint" role="alert">That didn't go through. <a href={href} target="_blank" rel="noopener">Send it on WhatsApp instead</a>.</p>}
+        {!sent && <p className="rs-hint">{ready ? "Your reply goes straight to the family." : going ? "Add your name and pick a ceremony to reply." : "Add your name to reply."}</p>}
       </form>
       <div className="contacts">
         <p className="eyebrow">Or call us</p>
-        <p className="row">Nilesh Rathi</p>
-        <p className="row">Nitin Rathi</p>
-        <p className="row"><b>Vinamra Rathi</b> <a className="tel" href="tel:+917354513427">+91 73545 13427</a></p>
+        <div className="teams">
+          {TEAMS.map(([side, people]) => (
+            <div className="team" key={side}>
+              <p className="team-h"><SideTag side={side}>Team {side === "groom" ? "Groom" : "Bride"}</SideTag></p>
+              {people.map(([n, tel]) => <p className="row" key={tel}>{n}<a className="tel" href={"tel:+91" + tel.replace(/ /g, "")}>+91 {tel}</a></p>)}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -769,17 +1022,17 @@ function Finale({ onReplay, finaleRef }) {
             {FUNCS.map((f) => (
               <li key={f.name}>
                 <span className="dot" />
-                <span className="ln"><b>{f.name}</b><small>{f.venue || "Venue to be shared soon"}</small></span>
+                <span className="ln"><b>{f.name}</b><small>{venueLines(f, true)}</small></span>
                 <span className="when">{f.short}<small>{f.t}</small></span>
               </li>
             ))}
           </ol>
         </section>
+        <PreWedding />
         <Wishes />
         <Rsvp />
         <div className="endActions">
           <button id="replay" className="primary" onClick={onReplay}>Replay the journey</button>
-          <p className="proto">Prototype · the couple and car are placeholders</p>
         </div>
       </div>
     </div>
@@ -791,6 +1044,7 @@ function App() {
   const [phase, setPhase] = useState("cover"); // cover, intro, driving, arrived, finale
   const [stop, setStop] = useState(-1);
   const [look, setLook] = useState(0);
+  const [prevLook, setPrevLook] = useState(null);
   const [visited, setVisited] = useState([]);
   const [geo, setGeo] = useState(null);
 
@@ -806,7 +1060,10 @@ function App() {
   const burstRef = useRef(null);
   const tintRefs = useRef({});
   const pinRefs = useRef([]);
-  const refs = { squash: useRef(null), bob: useRef(null), couple: useRef(null), arm: useRef(null), w1: useRef(null), w2: useRef(null) };
+  const refs = { squash: useRef(null), bob: useRef(null), couple: useRef(null), arm: useRef(null), w1: useRef(null), w2: useRef(null),
+    prevArm: useRef(null), prevCouple: useRef(null), curCouple: useRef(null), sparkle: useRef(null) };
+  const armApply = useRef(() => {});
+  useLayoutEffect(() => armApply.current(), [look, prevLook]);
   const lenRef = useRef(0);
   const facingRef = useRef(1);
   const busy = useRef(false);
@@ -862,7 +1119,10 @@ function App() {
     if (!geo) return;
     placeCar(0);
     setTint("morning", true);
-    gsap.to(refs.arm.current, { rotation: -28, transformOrigin: "50% 100%", duration: 0.45, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    // one waving angle shared by both outfit layers, so the arm stays in step while outfits crossfade
+    const arm = { r: 0 };
+    armApply.current = () => [refs.arm.current, refs.prevArm.current].forEach((el) => el && el.setAttribute("transform", `rotate(${arm.r.toFixed(2)} 10.2 -57)`));
+    gsap.to(arm, { r: -28, duration: 0.45, repeat: -1, yoyo: true, ease: "sine.inOut", onUpdate: () => armApply.current() });
     const onResize = () => placeCar(lenRef.current);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -900,7 +1160,7 @@ function App() {
     }
     if (phase === "finale" && finaleRef.current) {
       gsap.fromTo(finaleRef.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" });
-      petals(24);
+      document.querySelectorAll(".petal").forEach((el) => el.remove()); // the last card's shower stops at the resort
     }
   }, [phase, stop]);
 
@@ -923,16 +1183,28 @@ function App() {
       { x: (k) => Math.cos((k / dots.length) * Math.PI * 2) * 34, y: (k) => Math.sin((k / dots.length) * Math.PI * 2) * 34, opacity: 0, scale: 0.4, duration: 0.8, ease: "power2.out" });
   }
 
+  function sparkles(tl, at) {
+    const stars = [...refs.sparkle.current.children];
+    stars.forEach((s, k) => {
+      const x = -34 + Math.random() * 52, y = -98 + Math.random() * 50;
+      tl.fromTo(s, { x, y, scale: 0, rotation: 0, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1.7 + Math.random() * 0.7, rotation: 90, duration: 0.35, ease: "sine.out" }, at + k * 0.07);
+      tl.to(s, { scale: 0, opacity: 0, rotation: 180, duration: 0.35, ease: "sine.in" }, at + k * 0.07 + 0.35);
+    });
+  }
+
   function changeOutfit(i, cb) {
     if (i === look) return cb();
-    const tl = gsap.timeline({ onComplete: cb });
-    tl.to(refs.couple.current, { y: 56, duration: 0.3, ease: "power2.in" });
-    tl.call(() => {
-      ReactDOM.flushSync(() => setLook(i));
-      const pt = pathRef.current.getPointAtLength(lenRef.current);
-      burstAt(pt.x, pt.y - 40, "#c8a04a");
-    });
-    tl.to(refs.couple.current, { y: 0, duration: 0.5, ease: "back.out(1.6)" });
+    // the new outfit dissolves in over the old one, with a shimmer of sparkles; the couple never leaves the seat
+    ReactDOM.flushSync(() => { setPrevLook(look); setLook(i); });
+    const prev = refs.prevCouple.current, cur = refs.curCouple.current, both = refs.couple.current;
+    gsap.set(prev, { opacity: 1 });
+    gsap.set(cur, { opacity: 0 });
+    const tl = gsap.timeline({ onComplete: () => { gsap.set(prev, { opacity: 0 }); cb(); } });
+    sparkles(tl, 0);
+    tl.to(both, { scale: 1.04, transformOrigin: "50% 100%", duration: 0.5, ease: "sine.out" }, 0);
+    tl.to(cur, { opacity: 1, duration: 0.85, ease: "sine.inOut" }, 0.1);
+    tl.to(prev, { opacity: 0, duration: 0.6, ease: "sine.inOut" }, 0.5);
+    tl.to(both, { scale: 1, duration: 0.6, ease: "sine.inOut" }, 0.55);
   }
 
   function drive(to, cb) {
@@ -959,7 +1231,7 @@ function App() {
       setStop(i);
       setPhase("arrived");
       busy.current = false;
-    }, reduceMotion ? 0 : 850);
+    }, reduceMotion ? 0 : 1250); // the pin finishes popping up before the card opens
   }
 
   function goTo(i) {
@@ -975,7 +1247,6 @@ function App() {
 
   function openCover() {
     if (phase !== "cover") return;
-    petals(30);
     gsap.to(coverRef.current, { opacity: 0, scale: 1.04, duration: 0.8, ease: "power2.inOut", onComplete: () => setPhase("intro") });
   }
 
@@ -985,8 +1256,7 @@ function App() {
     hidePanels(() => {
       setPhase("driving");
       const tl = gsap.timeline({ onComplete: () => drive(geo.stopLens[0], () => arrive(0)) });
-      tl.to(refs.couple.current, { y: 56, duration: 0.25, ease: "power2.in" });
-      tl.to(refs.couple.current, { y: 0, duration: 0.5, ease: "back.out(1.6)" });
+      sparkles(tl, 0);
     });
   }
 
@@ -1075,7 +1345,7 @@ function App() {
 
           <g ref={carRef}>
             <g ref={flipRef}>
-              <Car look={look} refs={refs} />
+              <Car look={look} prevLook={prevLook} refs={refs} />
             </g>
           </g>
         </svg>
@@ -1086,12 +1356,14 @@ function App() {
       {phase !== "cover" && phase !== "finale" && (
         <header className={`hud${phase === "arrived" ? " bare" : ""}`}>
           {phase !== "arrived" && <span className="mono"><b>Vinamra</b> <i>&amp;</i> <b>Shreya</b></span>}
+          {phase === "arrived" && <MusicBtn className="inhud" />}
           <span className="hudR">
             {phase !== "arrived" && (
               <span className="dots" aria-label={`${visited.length} of ${FUNCS.length} celebrations visited`}>
                 {FUNCS.map((fn, i) => <span key={i} className={`d ${visited.includes(i) ? "on" : ""} ${stop === i ? "cur" : ""}`} />)}
               </span>
             )}
+            {phase !== "arrived" && <MusicBtn className="inhud" />}
             <button className="skip" onClick={skip} aria-label="Skip to the venue and RSVP">Skip</button>
           </span>
         </header>
@@ -1123,6 +1395,7 @@ function App() {
       {phase === "finale" && <Finale onReplay={replay} finaleRef={finaleRef} />}
 
       {phase === "cover" && <Cover onOpen={openCover} coverRef={coverRef} />}
+      {(phase === "cover" || phase === "finale") && <MusicBtn className="float" />}
     </div>
   );
 }

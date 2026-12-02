@@ -48,7 +48,7 @@ button{font-family:var(--f-text)}
 .pin:focus-visible .plabel{stroke:var(--ink);stroke-width:2}
 .vig .flame,.cardArt .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
 @keyframes flick{from{transform:scale(.92,.9) skewX(-4deg)}to{transform:scale(1.04,1.08) skewX(4deg)}}
-.pin .rv{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .55s var(--ease-out)}
+.pin .rv{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .75s ease,transform .95s var(--ease-out)}
 .pin .rv-scene{transition-delay:.12s}
 .pin .rv-label{transition-delay:.24s}
 .pin.unseen{pointer-events:none}
@@ -207,7 +207,7 @@ canvas.fx{width:100%;height:100%}
 .cd .lbl{display:block;margin-top:5px;font-weight:700;color:var(--gold-ink);font-size:13px;line-height:1}
 .cd-done{font-size:20px;margin-top:8px}
 .list{list-style:none;margin:12px 0 0;padding:0;width:100%;border-top:1px solid var(--gold-light);text-align:left}
-.list li{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--gold-light)}
+.list li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--gold-light)}
 .list .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);justify-self:center}
 .list .ln{min-width:0}
 .list b{display:block;font-family:var(--f-display);font-weight:700;font-size:15.5px;color:var(--ink)}
@@ -223,16 +223,16 @@ canvas.fx{width:100%;height:100%}
 input::placeholder,textarea::placeholder{color:#8f7f60;font-style:italic;font-weight:500}
 input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,130,79,.15)}
 .wa-btns{display:flex;flex-direction:column;gap:9px;align-items:center}
-.wa-btn{display:inline-flex;justify-content:center;gap:.28em;width:100%;font-weight:700;font-size:18px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
+.wa-btn{display:inline-flex;justify-content:center;align-items:center;gap:.28em;width:100%;font-weight:700;font-size:18px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
   border-radius:999px;padding:9px 18px;text-decoration:none}
-.wa-btn[aria-disabled="true"],.rs-send[aria-disabled="true"]{opacity:.62;pointer-events:none}
+.wa-btn[aria-disabled="true"],.rs-send:disabled{opacity:.62;pointer-events:none}
 .wa-note,.rs-hint{text-align:center;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:16.5px}
 .rs-form{padding:16px 14px;background:rgba(255,251,242,.94);border:1px solid var(--gold-light);border-radius:12px}
 .rs-q{display:block;font-weight:700;color:var(--ink);font-size:17.5px;margin:0 0 6px}
 .rs-seg,.rs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rs-opt{font-weight:700;font-size:17px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:10px;padding:10px 6px;cursor:pointer;line-height:1.2}
 .rs-opt[aria-pressed="true"],.rs-opt[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fffaf0}
-.rs-tile{text-align:left;padding:9px 11px}
+.rs-tile{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:9px 11px}
 .rs-tile b{display:block;font-size:17px}
 .rs-tile span{display:block;margin-top:3px;font-weight:600;font-size:15.5px;opacity:.9}
 .rs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -242,13 +242,17 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .rs-step{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold-light);background:#f6eedb;color:var(--ink);font-size:22px;cursor:pointer;padding:0}
 .rs-step:disabled{opacity:.4;cursor:default}
 .rs-count{min-width:84px;text-align:center;font-weight:700;font-size:18px}
-.rs-send{display:flex;justify-content:center;font-weight:700;font-size:19px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px;text-decoration:none}
-.contacts{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.contacts .row{font-weight:600;color:var(--ink);font-size:18px}
+.rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:19px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px}
+.rs-done{text-align:center;font-weight:700;font-size:18px;color:var(--ink);padding:10px 0}
+.rs-hint a{color:var(--ink)}
+.contacts{margin-top:18px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.team{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
+.team-h{font-size:17px;color:var(--ink)}
+.contacts .row{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
 .contacts .tel{color:var(--gold-ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:tabular-nums}
 .endActions{display:flex;flex-direction:column;align-items:center;gap:8px}
 .endActions .primary{width:100%;max-width:360px}
-.proto{font-style:italic;font-weight:600;color:var(--ink-soft);font-size:15px}
 
 /* petals, from the invite */
 .petal-sky{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
@@ -271,6 +275,56 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
   .pin .rv{transition:opacity .2s ease}
   .pin.unseen .rv{transform:none}
 }
+/* venues: bride and groom sides */
+.fn .fvenue .vl,.list small .vl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.3em}
+.list small .vl{justify-content:flex-start;column-gap:.22em}
+.list small .side{font-size:.78em}
+.fn .fvenue .vl+.vl{margin-top:.15em}
+.side{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap;font-style:normal;font-weight:700;font-size:.84em;line-height:1}
+.side svg{width:1.3em;height:1.3em;flex:none}
+.side.bride{color:#a3184f}
+.side.groom{color:#9a3d14}
+.list small{font-size:16px;line-height:1.3}
+/* song: round speaker button, from the wedding guide */
+.music{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:999px;color:var(--ink);background:#fffaf0;
+  border:1px solid var(--gold-light);box-shadow:0 8px 20px -10px rgba(40,36,15,.55);cursor:pointer;pointer-events:auto;flex:none}
+.music svg{width:24px;height:24px}
+.music.float{position:fixed;z-index:30;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.music.inhud{width:40px;height:40px;box-shadow:none}
+.music.inhud svg{width:21px;height:21px}
+.music.missing{border-style:dashed;border-color:var(--gold);opacity:.75;cursor:default}
+.music:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.music:active{transform:scale(.96)}
+.finaleInner{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+/* pre-wedding shoot, from the wedding guide */
+.photos-panel{padding-top:88px;padding-bottom:0}
+.panel .corner.tr.wide{width:min(40%,160px)}
+.prow{align-self:stretch;margin:8px -20px 0;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  padding:4px 23% 8px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.prow::-webkit-scrollbar{display:none}
+.photo{flex:0 0 54%;aspect-ratio:3/4;scroll-snap-align:center;cursor:pointer;padding:0;font:inherit;border-radius:12px;overflow:hidden;border:0;background:none}
+.photo img,.pviewer .big img{display:block;width:100%;height:100%;object-fit:cover}
+.photo:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ph-box{border:1.5px dashed var(--gold);background:rgba(255,252,242,.8);color:#6f5c3c;font-family:var(--f-text);font-style:italic;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.ph-box b{font-family:var(--f-display);font-weight:700;font-style:normal;color:var(--gold-ink);font-size:17px}
+.ph-box span{font-size:16.5px;font-weight:600;padding:0 10px}
+.ppager{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.ppager i{width:7px;height:7px;border-radius:50%;background:var(--gold-light);transition:background .3s,transform .3s}
+.ppager i.on{background:var(--gold);transform:scale(1.3)}
+.phint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16px}
+.plotus{display:block;width:92%;height:auto;margin-top:6px}
+.pviewer{position:fixed;inset:0;z-index:60;background:rgba(43,39,20,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;animation:pvin .3s ease;
+  padding:calc(env(safe-area-inset-top,0px) + 64px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
+@keyframes pvin{from{opacity:0}}
+.pviewer .big{width:min(100%,calc((100dvh - 110px) * .75),520px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--page)}
+.pviewer .big b{font-size:22px}
+.pviewer .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,250,236,.6);background:rgba(255,250,236,.12);color:#fff9ec;font:300 28px/1 var(--f-text);cursor:pointer}
+.pviewer .close:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pviewer{animation:none}}
+.hud.bare{justify-content:space-between}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
