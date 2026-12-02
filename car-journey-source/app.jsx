@@ -33,7 +33,7 @@ const FUNCS = [
     dot: "#c2185b", tint: "afternoon", anchor: { x: 110, y: 1030 }, pin: { x: 226, y: 1020 }, side: 1 },
   { name: "Reception", scene: "reception", fx: "fireworks", cls: "f3", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 PM onwards", t: "8:00 PM", venues: [{ n: "The Party Lawn" }],
     dot: "#1f2a52", tint: "night", anchor: { x: 290, y: 1310 }, pin: { x: 200, y: 1300 }, side: -1 },
-  { name: "Baraat", scene: "baraat", fx: "petals", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", route: { from: "The Elegant Hall", to: "The Golden Royal Hall" },
+  { name: "Baraat", scene: "baraat", fx: "petals", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", venues: [{ w: "from", n: "The Elegant Hall", side: "groom" }, { w: "to", n: "The Golden Royal Hall", side: "bride" }],
     dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 1590 }, pin: { x: 226, y: 1580 }, side: 1 },
   { name: "Varmaala & Phere", scene: "phere", fx: "petals", cls: "f4", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venues: [{ n: "The Lotus" }],
     dot: "#a5122a", tint: "midday", anchor: { x: 290, y: 1870 }, pin: { x: 212, y: 1860 }, side: -1 },
@@ -659,11 +659,13 @@ function SideTag({ side, children }) {
 }
 /* one line per place: "at X" for a single venue, one line per side, or "from X" / "to Y" for the Baraat */
 function venueLines(f, compact) {
-  if (f.route) return [["from", f.route.from], ["to", f.route.to]].map(([w, n]) => h("span", { className: "vl", key: w }, w, " ", n));
   if (!f.venues || !f.venues.length) return [h("span", { className: "vl", key: 0 }, "Venue to be shared soon")];
-  return f.venues.map(v => h("span", { className: "vl", key: v.n + (v.side || "") }, compact ? "" : "at ", v.n, v.side && " ", v.side && h(SideTag, { side: v.side })));
+  return f.venues.map(v => {
+    const i = v.n.lastIndexOf(" "); // the tag stays on the line with the hall's last word
+    return h("span", { className: "vl", key: v.n + (v.side || "") }, compact && !v.w ? "" : (v.w || "at") + " ",
+      v.side ? [v.n.slice(0, i + 1), h("span", { className: "nb", key: "nb" }, v.n.slice(i + 1), " ", h(SideTag, { side: v.side }))] : v.n);
+  });
 }
-const venueText = f => f.route ? `from ${f.route.from} to ${f.route.to}` : (f.venues || []).map(v => v.n + (v.side ? ` (${v.side === "bride" ? "Bride" : "Groom"})` : "")).join(", ");
 
 /* ---------- Song: loops, tries to play on load, otherwise starts on the guest's first tap ---------- */
 const SONG_SRC = "audio/aaj-sajeya.mp3"; // the song file goes at this path next to the page
@@ -1990,7 +1992,7 @@ function App() {
 
       {phase !== "cover" && phase !== "finale" && (
         <header className={`hud${phase === "arrived" ? " bare" : ""}`}>
-          {phase !== "arrived" && <span className="mono"><b>Vinamra</b> <i>&amp;</i> <b>Shreya</b></span>}
+          {phase !== "arrived" && <span className="mono"><b>Vinamra</b> <i>&amp;</i>{"\u00a0"}<b>Shreya</b></span>}
           {phase === "arrived" && <MusicBtn className="inhud" />}
           <span className="hudR">
             {phase !== "arrived" && (
