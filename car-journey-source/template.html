@@ -122,6 +122,23 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
 .fnWrap{width:min(100%,calc((100dvh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px);flex:none}
 .actions{display:flex;gap:10px;width:100%;max-width:min(100%,470px)}
+/* per-function effects: behind the card (fx-back) and along its edges (fx-front) */
+.stopInner{position:relative;z-index:1}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+canvas.fx{width:100%;height:100%}
+.fx-back{z-index:0}
+.fx-front{z-index:2}
+.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 30%,#27305a 0%,#141a33 60%,#0b0f22 100%)}
+.fx-fireworks .stopTag{color:#ecdcb4}
+.fx-fireworks button.primary{background:#ecdcb4;color:var(--ink)}
+.puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
+  animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes puffIn{to{opacity:1}}
+@keyframes drift{from{transform:translate3d(-7%,5%,0) scale(.9)}to{transform:translate3d(7%,-6%,0) scale(1.15)}}
+.wisp{position:absolute;bottom:-14vmin;width:44vmin;height:44vmin;margin-left:-22vmin;border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;animation:rise var(--t) ease-out var(--d) infinite}
+@keyframes rise{0%{transform:translate3d(0,10%,0) scale(.7);opacity:0}30%{opacity:.85}100%{transform:translate3d(var(--dx),-150%,0) scale(1.4);opacity:0}}
 .stopTag{margin:0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:17px;font-variant-numeric:tabular-nums}
 
 /* function card, from the invite */
@@ -224,6 +241,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .petal{position:absolute;top:-40px;left:0;pointer-events:none;will-change:transform;animation:fall var(--t,7s) cubic-bezier(.35,.1,.6,1) var(--d,0s) forwards}
 .petal b{display:block;width:100%;height:100%;animation:sway var(--sw,2.2s) ease-in-out infinite alternate}
 .petal.rose b{border-radius:60% 60% 55% 55% / 70% 70% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#f39aa8 0%,#d9536d 55%,#a8304b 100%)}
+.petal.marigold b,.petal.mogra b{background-position:center;background-size:contain;background-repeat:no-repeat}
 .petal.lotus b{border-radius:50% 50% 50% 50% / 85% 85% 15% 15%;background:linear-gradient(180deg,#f7b9c8 0%,#fbd9e1 55%,#fff3ea 100%)}
 @keyframes fall{0%{transform:translate3d(0,0,0) rotate(var(--r0,0deg));opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx,0px),calc(100vh + 80px),0) rotate(var(--r1,360deg));opacity:0}}
 @keyframes sway{from{transform:translateX(calc(var(--sx,14px) * -1)) rotateX(0deg)}to{transform:translateX(var(--sx,14px)) rotateX(60deg)}}
@@ -231,6 +249,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 @media (prefers-reduced-motion:reduce){
   .pulse,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
   .petal-sky{display:none}
+  .puff{animation:puffIn .4s forwards}
+  .wisp{display:none}
 }
 </style>
 <div id="root"></div>

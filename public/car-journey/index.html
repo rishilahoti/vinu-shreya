@@ -127,6 +127,23 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
 .fnWrap{width:min(100%,calc((100dvh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px);flex:none}
 .actions{display:flex;gap:10px;width:100%;max-width:min(100%,470px)}
+/* per-function effects: behind the card (fx-back) and along its edges (fx-front) */
+.stopInner{position:relative;z-index:1}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+canvas.fx{width:100%;height:100%}
+.fx-back{z-index:0}
+.fx-front{z-index:2}
+.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 30%,#27305a 0%,#141a33 60%,#0b0f22 100%)}
+.fx-fireworks .stopTag{color:#ecdcb4}
+.fx-fireworks button.primary{background:#ecdcb4;color:var(--ink)}
+.puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
+  animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes puffIn{to{opacity:1}}
+@keyframes drift{from{transform:translate3d(-7%,5%,0) scale(.9)}to{transform:translate3d(7%,-6%,0) scale(1.15)}}
+.wisp{position:absolute;bottom:-14vmin;width:44vmin;height:44vmin;margin-left:-22vmin;border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;animation:rise var(--t) ease-out var(--d) infinite}
+@keyframes rise{0%{transform:translate3d(0,10%,0) scale(.7);opacity:0}30%{opacity:.85}100%{transform:translate3d(var(--dx),-150%,0) scale(1.4);opacity:0}}
 .stopTag{margin:0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:17px;font-variant-numeric:tabular-nums}
 
 /* function card, from the invite */
@@ -229,6 +246,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .petal{position:absolute;top:-40px;left:0;pointer-events:none;will-change:transform;animation:fall var(--t,7s) cubic-bezier(.35,.1,.6,1) var(--d,0s) forwards}
 .petal b{display:block;width:100%;height:100%;animation:sway var(--sw,2.2s) ease-in-out infinite alternate}
 .petal.rose b{border-radius:60% 60% 55% 55% / 70% 70% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#f39aa8 0%,#d9536d 55%,#a8304b 100%)}
+.petal.marigold b,.petal.mogra b{background-position:center;background-size:contain;background-repeat:no-repeat}
 .petal.lotus b{border-radius:50% 50% 50% 50% / 85% 85% 15% 15%;background:linear-gradient(180deg,#f7b9c8 0%,#fbd9e1 55%,#fff3ea 100%)}
 @keyframes fall{0%{transform:translate3d(0,0,0) rotate(var(--r0,0deg));opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx,0px),calc(100vh + 80px),0) rotate(var(--r1,360deg));opacity:0}}
 @keyframes sway{from{transform:translateX(calc(var(--sx,14px) * -1)) rotateX(0deg)}to{transform:translateX(var(--sx,14px)) rotateX(60deg)}}
@@ -236,6 +254,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 @media (prefers-reduced-motion:reduce){
   .pulse,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
   .petal-sky{display:none}
+  .puff{animation:puffIn .4s forwards}
+  .wisp{display:none}
 }
 </style>
 <div id="root"></div>
@@ -337,6 +357,8 @@ const LOOKS = [{
 /* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra); venue not given yet. Baraat: assumed at the wedding venue. */
 const FUNCS = [{
   name: "Ganesh Pujan",
+  medal: "img/m-ganesh.jpg",
+  fx: "petals",
   layers: [["img/c3-bells.jpg", "bells l"], ["img/c3-bells.jpg", "bells r"], ["img/c3-lotus.jpg", "lotus"]],
   cls: "f5",
   d: "1",
@@ -359,6 +381,8 @@ const FUNCS = [{
   side: 1
 }, {
   name: "Maayra",
+  medal: "img/m-maayra.jpg",
+  fx: "maayra",
   art: "img/fn3.jpg",
   cls: "f1",
   d: "1",
@@ -381,6 +405,8 @@ const FUNCS = [{
   side: -1
 }, {
   name: "Raas Leela",
+  medal: "img/m-raas.jpg",
+  fx: "smoke",
   feathers: true,
   cls: "f2",
   d: "1",
@@ -403,6 +429,8 @@ const FUNCS = [{
   side: 1
 }, {
   name: "Reception",
+  medal: "img/m-reception.jpg",
+  fx: "fireworks",
   art: "img/fn2.jpg",
   cls: "f3",
   d: "1",
@@ -425,6 +453,8 @@ const FUNCS = [{
   side: -1
 }, {
   name: "Baraat",
+  medal: "img/m-baraat.jpg",
+  fx: "petals",
   art: "img/fn1.jpg",
   cls: "f6",
   d: "2",
@@ -447,6 +477,8 @@ const FUNCS = [{
   side: 1
 }, {
   name: "Varmaala & Phere",
+  medal: "img/m-phere.jpg",
+  fx: "petals",
   art: "img/fn4.jpg",
   cls: "f4",
   d: "2",
@@ -486,37 +518,37 @@ const MAP_ART = [{
 }, {
   src: "img/c8-tr.jpg",
   x: 310,
-  y: 470,
+  y: 530,
   w: 90,
   h: 196
 }, {
   src: "img/c4-tl.jpg",
   x: 0,
-  y: 750,
+  y: 810,
   w: 80,
   h: 158
 }, {
   src: "img/c2-br.jpg",
   x: 260,
-  y: 1020,
+  y: 1090,
   w: 140,
   h: 150
 }, {
   src: "img/c7-bl.jpg",
   x: 0,
-  y: 1320,
+  y: 1370,
   w: 120,
   h: 162
 }, {
   src: "img/c4-br.jpg",
   x: 300,
-  y: 1590,
+  y: 1650,
   w: 100,
   h: 119
 }, {
   src: "img/c9-tl.jpg",
   x: 0,
-  y: 1880,
+  y: 1930,
   w: 150,
   h: 81
 }, {
@@ -528,21 +560,36 @@ const MAP_ART = [{
 }];
 const TINTS = ["morning", "afternoon", "night", "midday"];
 const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+// Stop marker: pin, the function's medallion beside it (away from the road), title card underneath.
+const MEDAL_DX = 60,
+  MEDAL_DY = -37,
+  MEDAL_R = 34;
 function labelBox(f) {
   // Sized for 14px bold labels; widths are checked against the real text in testing.
   const sub = `${f.short} · ${f.t}`;
   const w = Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
-  const x = f.side > 0 ? f.pin.x + 18 : Math.max(6, f.pin.x - 18 - w);
+  const x = f.side > 0 ? f.pin.x - 22 : f.pin.x + 22 - w;
   return {
     x,
-    y: f.pin.y - 52,
+    y: f.pin.y + 10,
     w,
     h: 46
   };
 }
 
-/* Rose and lotus petals, as on the invite's scroll. */
-function petals(count) {
+/* Flowers for the Maayra shower: marigold heads and mogra (jasmine), drawn once as SVG. */
+const svgUrl = body => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'>${body}</svg>`)}")`;
+const ring = (n, cy, rx, ry, fill, turn) => Array.from({
+  length: n
+}, (_, k) => `<ellipse cx='20' cy='${cy}' rx='${rx}' ry='${ry}' fill='${fill}' transform='rotate(${k * 360 / n + turn} 20 20)'/>`).join("");
+const FLOWERS = {
+  marigold: svgUrl(ring(14, 8, 4.4, 7.2, "#d9700f", 0) + ring(12, 11, 3.8, 5.8, "#ee8f18", 13) + ring(10, 14, 3, 4.4, "#f6ac25", 6) + "<circle cx='20' cy='20' r='3.4' fill='#f8c445'/>"),
+  mogra: svgUrl(ring(5, 10.5, 4.8, 8, "#fffdf6", 0).replace(/\/>/g, " stroke='#e6dcc2' stroke-width='.7'/>") + "<circle cx='20' cy='20' r='2.6' fill='#f1df9a'/>")
+};
+
+/* Rose and lotus petals, as on the invite's scroll; kind "maayra" drops marigolds and mogra instead. */
+function petals(count, kind) {
   if (reduceMotion) return;
   let sky = document.querySelector(".petal-sky");
   if (!sky) {
@@ -553,12 +600,18 @@ function petals(count) {
   }
   const Wd = window.innerWidth || 390;
   for (let p = 0; p < count; p++) {
-    const lotus = p % 3 === 0;
+    const type = kind === "maayra" ? p % 5 < 3 ? "marigold" : "mogra" : p % 3 === 0 ? "lotus" : "rose";
     const el = document.createElement("i");
-    el.className = "petal " + (lotus ? "lotus" : "rose");
+    el.className = "petal " + type;
     const s = 0.75 + Math.random() * 0.6;
-    el.style.width = (lotus ? 11 : 14) * s + "px";
-    el.style.height = (lotus ? 22 : 13) * s + "px";
+    const [pw, ph] = {
+      lotus: [11, 22],
+      rose: [14, 13],
+      marigold: [24, 24],
+      mogra: [17, 17]
+    }[type];
+    el.style.width = pw * s + "px";
+    el.style.height = ph * s + "px";
     el.style.left = Math.random() * 100 + "%";
     el.style.setProperty("--t", (5.6 + Math.random() * 1.4).toFixed(2) + "s");
     el.style.setProperty("--d", (Math.random() * 0.8).toFixed(2) + "s");
@@ -568,6 +621,7 @@ function petals(count) {
     el.style.setProperty("--sx", Math.round(8 + Math.random() * 16) + "px");
     el.style.setProperty("--sw", (1.6 + Math.random() * 1.4).toFixed(2) + "s");
     el.innerHTML = "<b></b>";
+    if (FLOWERS[type]) el.firstChild.style.backgroundImage = FLOWERS[type];
     el.addEventListener("animationend", function (e) {
       if (e.animationName === "fall") this.remove();
     });
@@ -996,6 +1050,155 @@ function Car({
     rx: 1,
     fill: "#e04a3a"
   }), garland, wheel(-33, refs.w1), wheel(33, refs.w2)));
+}
+
+/* ---------- Card-opening effects: Raas Leela colour smoke, Reception fireworks ---------- */
+const GULAL = ["rgba(232,69,123,.68)", "rgba(243,156,18,.66)", "rgba(31,181,165,.58)", "rgba(247,208,56,.66)", "rgba(92,184,92,.52)", "rgba(59,130,246,.5)", "rgba(214,72,160,.56)"];
+const PUFFS = [[8, 12], [88, 10], [50, 2], [4, 58], [96, 52], [22, 96], [80, 94]];
+function Smoke() {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "fx fx-back",
+    "aria-hidden": "true"
+  }, PUFFS.map(([x, y], k) => /*#__PURE__*/React.createElement("i", {
+    key: k,
+    className: "puff",
+    style: {
+      left: x + "%",
+      top: y + "%",
+      "--c": GULAL[k],
+      "--d": (k * 0.18).toFixed(2) + "s",
+      "--t": 7 + k % 3 * 2 + "s",
+      "--s": 66 + k % 3 * 12 + "vmin"
+    }
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "fx fx-front",
+    "aria-hidden": "true"
+  }, [3, 11, 89, 97, 6, 94].map((x, k) => /*#__PURE__*/React.createElement("i", {
+    key: k,
+    className: "wisp",
+    style: {
+      left: x + "%",
+      "--c": GULAL[k * 3 % GULAL.length],
+      "--d": (k * 1.1).toFixed(1) + "s",
+      "--t": 6 + k % 2 * 1.5 + "s",
+      "--dx": (x < 50 ? 1 : -1) * 18 + "%"
+    }
+  }))));
+}
+const SPARK = ["#ffd36b", "#ff7aa8", "#7fe3d6", "#fff4d6", "#ff9f43", "#c9a7ff"];
+function Fireworks() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (reduceMotion) return;
+    const cv = ref.current,
+      ctx = cv.getContext("2d");
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let w = 0,
+      h = 0,
+      raf = 0,
+      last = 0,
+      next = 0;
+    const fit = () => {
+      w = cv.clientWidth;
+      h = cv.clientHeight;
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    const rockets = [],
+      sparks = [];
+    const burst = (x, y) => {
+      const c1 = SPARK[Math.random() * SPARK.length | 0],
+        c2 = SPARK[Math.random() * SPARK.length | 0];
+      const n = 60 + (Math.random() * 24 | 0),
+        sp = 2.6 + Math.random() * 1.6;
+      for (let k = 0; k < n; k++) {
+        const a = k / n * Math.PI * 2 + Math.random() * 0.2,
+          v = sp * (0.55 + Math.random() * 0.45);
+        sparks.push({
+          x,
+          y,
+          px: x,
+          py: y,
+          vx: Math.cos(a) * v,
+          vy: Math.sin(a) * v,
+          life: 1,
+          c: k % 3 ? c1 : c2,
+          decay: 0.011 + Math.random() * 0.01
+        });
+      }
+    };
+    // Phones show little sky around the full-screen card, so most bursts go to the band above it.
+    const skyY = () => h * (w < 600 && Math.random() < 0.85 ? 0.02 + Math.random() * 0.06 : 0.08 + Math.random() * 0.3);
+    burst(w * 0.25, skyY());
+    burst(w * 0.72, skyY());
+    const tick = t => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(2.5, (t - last) / 16.7) : 1;
+      last = t;
+      if (t > next) {
+        const ty = skyY();
+        rockets.push({
+          x: w * (0.08 + Math.random() * 0.84),
+          y: h + 8,
+          ty,
+          vy: -(h + 8 - ty) / 52
+        });
+        next = t + 600 + Math.random() * 700;
+      }
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+      for (let k = rockets.length - 1; k >= 0; k--) {
+        const r = rockets[k];
+        r.y += r.vy * dt;
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = "#ffe7a8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(r.x, r.y);
+        ctx.lineTo(r.x, r.y - r.vy * 2.4);
+        ctx.stroke();
+        if (r.y <= r.ty) {
+          burst(r.x, r.y);
+          rockets.splice(k, 1);
+        }
+      }
+      for (let k = sparks.length - 1; k >= 0; k--) {
+        const p = sparks[k];
+        p.px = p.x;
+        p.py = p.y;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.035 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= p.decay * dt;
+        if (p.life <= 0) {
+          sparks.splice(k, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.min(1, p.life * 1.3);
+        ctx.strokeStyle = p.c;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(p.px - p.vx * 2, p.py - p.vy * 2);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
+  return /*#__PURE__*/React.createElement("canvas", {
+    ref: ref,
+    className: "fx fx-back",
+    "aria-hidden": "true"
+  });
 }
 
 /* ---------- Function card (same layout as the invite) ---------- */
@@ -1603,7 +1806,8 @@ function App() {
         stagger: 0.06,
         ease: "expo.out"
       }, 0.3);
-      petals(14);
+      const fx = FUNCS[stop].fx;
+      if (fx === "petals" || fx === "maayra") petals(fx === "maayra" ? 20 : 14, fx);
     }
     if (phase === "finale" && finaleRef.current) {
       gsap.fromTo(finaleRef.current, {
@@ -1823,6 +2027,10 @@ function App() {
     y: -150,
     width: 140,
     height: 113
+  })), /*#__PURE__*/React.createElement("clipPath", {
+    id: "medalClip"
+  }, /*#__PURE__*/React.createElement("circle", {
+    r: MEDAL_R - 4
   }))), MAP_ART.map(a => /*#__PURE__*/React.createElement("image", {
     key: a.src,
     href: a.src,
@@ -1882,6 +2090,9 @@ function App() {
     const b = labelBox(fn);
     const done = visited.includes(i);
     const active = stop === i && phase === "arrived";
+    const mx = fn.pin.x + fn.side * MEDAL_DX;
+    const hitL = Math.min(b.x, mx - MEDAL_R, fn.pin.x - 16),
+      hitR = Math.max(b.x + b.w, mx + MEDAL_R, fn.pin.x + 16);
     return /*#__PURE__*/React.createElement("g", {
       key: fn.name,
       className: "pin",
@@ -1891,10 +2102,10 @@ function App() {
       onClick: () => goTo(i),
       onKeyDown: onPinKey(i)
     }, /*#__PURE__*/React.createElement("rect", {
-      x: Math.min(b.x, fn.pin.x - 18),
-      y: b.y - 6,
-      width: b.w + 40,
-      height: b.h + 52,
+      x: hitL - 4,
+      y: fn.pin.y + MEDAL_DY - MEDAL_R - 4,
+      width: hitR - hitL + 8,
+      height: b.y + b.h + 4 - (fn.pin.y + MEDAL_DY - MEDAL_R - 4),
       fill: "transparent"
     }), /*#__PURE__*/React.createElement("rect", {
       className: "plabel",
@@ -1924,7 +2135,27 @@ function App() {
       ry: 2.2,
       fill: "#3b3920",
       opacity: 0.18
-    }), active && /*#__PURE__*/React.createElement("circle", {
+    }), /*#__PURE__*/React.createElement("g", {
+      transform: `translate(${fn.side * MEDAL_DX},${MEDAL_DY})`
+    }, /*#__PURE__*/React.createElement("circle", {
+      r: MEDAL_R,
+      fill: "#fffaf0",
+      stroke: done ? fn.dot : "#d9c49a",
+      strokeWidth: 1.4
+    }), /*#__PURE__*/React.createElement("image", {
+      href: fn.medal,
+      x: 4 - MEDAL_R,
+      y: 4 - MEDAL_R,
+      width: (MEDAL_R - 4) * 2,
+      height: (MEDAL_R - 4) * 2,
+      clipPath: "url(#medalClip)",
+      preserveAspectRatio: "xMidYMid slice"
+    }), /*#__PURE__*/React.createElement("circle", {
+      r: MEDAL_R - 4,
+      fill: "none",
+      stroke: "#a6824f",
+      strokeWidth: 1.2
+    })), active && /*#__PURE__*/React.createElement("circle", {
       cx: 0,
       cy: -29,
       r: 18,
@@ -1990,13 +2221,13 @@ function App() {
   }, /*#__PURE__*/React.createElement(IntroSheet, {
     onStart: start
   }))), phase === "arrived" && f && /*#__PURE__*/React.createElement("div", {
-    className: "stopLayer",
+    className: `stopLayer fx-${f.fx}`,
     ref: stopRef,
     key: stop,
     role: "dialog",
     "aria-live": "polite",
     "aria-label": f.name
-  }, /*#__PURE__*/React.createElement("div", {
+  }, f.fx === "smoke" && /*#__PURE__*/React.createElement(Smoke, null), f.fx === "fireworks" && /*#__PURE__*/React.createElement(Fireworks, null), /*#__PURE__*/React.createElement("div", {
     className: "stopInner"
   }, /*#__PURE__*/React.createElement("p", {
     className: "stopTag",

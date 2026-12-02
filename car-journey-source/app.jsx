@@ -29,17 +29,17 @@ const LOOKS = [
 
 /* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra); venue not given yet. Baraat: assumed at the wedding venue. */
 const FUNCS = [
-  { name: "Ganesh Pujan", layers: [["img/c3-bells.jpg", "bells l"], ["img/c3-bells.jpg", "bells r"], ["img/c3-lotus.jpg", "lotus"]], cls: "f5", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 AM onwards", t: "8:00 AM", venue: null,
+  { name: "Ganesh Pujan", medal: "img/m-ganesh.jpg", fx: "petals", layers: [["img/c3-bells.jpg", "bells l"], ["img/c3-bells.jpg", "bells r"], ["img/c3-lotus.jpg", "lotus"]], cls: "f5", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 AM onwards", t: "8:00 AM", venue: null,
     dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 470 }, pin: { x: 226, y: 460 }, side: 1 },
-  { name: "Maayra", art: "img/fn3.jpg", cls: "f1", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "10:00 AM onwards", t: "10:00 AM", venue: "The Golden Royal Hall",
+  { name: "Maayra", medal: "img/m-maayra.jpg", fx: "maayra", art: "img/fn3.jpg", cls: "f1", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "10:00 AM onwards", t: "10:00 AM", venue: "The Golden Royal Hall",
     dot: "#b3202e", tint: "morning", anchor: { x: 290, y: 750 }, pin: { x: 200, y: 740 }, side: -1 },
-  { name: "Raas Leela", feathers: true, cls: "f2", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "2:00 PM onwards", t: "2:00 PM", venue: "Outside Courtyard",
+  { name: "Raas Leela", medal: "img/m-raas.jpg", fx: "smoke", feathers: true, cls: "f2", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "2:00 PM onwards", t: "2:00 PM", venue: "Outside Courtyard",
     dot: "#c2185b", tint: "afternoon", anchor: { x: 110, y: 1030 }, pin: { x: 226, y: 1020 }, side: 1 },
-  { name: "Reception", art: "img/fn2.jpg", cls: "f3", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 PM onwards", t: "8:00 PM", venue: "The Grand Lawn",
+  { name: "Reception", medal: "img/m-reception.jpg", fx: "fireworks", art: "img/fn2.jpg", cls: "f3", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 PM onwards", t: "8:00 PM", venue: "The Grand Lawn",
     dot: "#1f2a52", tint: "night", anchor: { x: 290, y: 1310 }, pin: { x: 200, y: 1300 }, side: -1 },
-  { name: "Baraat", art: "img/fn1.jpg", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", venue: "Heaven Space Resort",
+  { name: "Baraat", medal: "img/m-baraat.jpg", fx: "petals", art: "img/fn1.jpg", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", venue: "Heaven Space Resort",
     dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 1590 }, pin: { x: 226, y: 1580 }, side: 1 },
-  { name: "Varmaala & Phere", art: "img/fn4.jpg", cls: "f4", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venue: "The Lotus",
+  { name: "Varmaala & Phere", medal: "img/m-phere.jpg", fx: "petals", art: "img/fn4.jpg", cls: "f4", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venue: "The Lotus",
     dot: "#a5122a", tint: "midday", anchor: { x: 290, y: 1870 }, pin: { x: 212, y: 1860 }, side: -1 },
 ];
 const NUM_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
@@ -48,28 +48,39 @@ const NUM_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "e
 const MAP_ART = [
   { src: "img/c2-tl.jpg", x: 0, y: 0, w: 200, h: 108 },
   { src: "img/c3-bells.jpg", x: 330, y: 0, w: 50, h: 154 },
-  { src: "img/c8-tr.jpg", x: 310, y: 470, w: 90, h: 196 },
-  { src: "img/c4-tl.jpg", x: 0, y: 750, w: 80, h: 158 },
-  { src: "img/c2-br.jpg", x: 260, y: 1020, w: 140, h: 150 },
-  { src: "img/c7-bl.jpg", x: 0, y: 1320, w: 120, h: 162 },
-  { src: "img/c4-br.jpg", x: 300, y: 1590, w: 100, h: 119 },
-  { src: "img/c9-tl.jpg", x: 0, y: 1880, w: 150, h: 81 },
+  { src: "img/c8-tr.jpg", x: 310, y: 530, w: 90, h: 196 },
+  { src: "img/c4-tl.jpg", x: 0, y: 810, w: 80, h: 158 },
+  { src: "img/c2-br.jpg", x: 260, y: 1090, w: 140, h: 150 },
+  { src: "img/c7-bl.jpg", x: 0, y: 1370, w: 120, h: 162 },
+  { src: "img/c4-br.jpg", x: 300, y: 1650, w: 100, h: 119 },
+  { src: "img/c9-tl.jpg", x: 0, y: 1930, w: 150, h: 81 },
   { src: "img/c8-bot.jpg", x: 0, y: 2250, w: 400, h: 256 },
 ];
 
 const TINTS = ["morning", "afternoon", "night", "midday"];
 const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
+// Stop marker: pin, the function's medallion beside it (away from the road), title card underneath.
+const MEDAL_DX = 60, MEDAL_DY = -37, MEDAL_R = 34;
 function labelBox(f) {
   // Sized for 14px bold labels; widths are checked against the real text in testing.
   const sub = `${f.short} · ${f.t}`;
   const w = Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
-  const x = f.side > 0 ? f.pin.x + 18 : Math.max(6, f.pin.x - 18 - w);
-  return { x, y: f.pin.y - 52, w, h: 46 };
+  const x = f.side > 0 ? f.pin.x - 22 : f.pin.x + 22 - w;
+  return { x, y: f.pin.y + 10, w, h: 46 };
 }
 
-/* Rose and lotus petals, as on the invite's scroll. */
-function petals(count) {
+/* Flowers for the Maayra shower: marigold heads and mogra (jasmine), drawn once as SVG. */
+const svgUrl = (body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'>${body}</svg>`)}")`;
+const ring = (n, cy, rx, ry, fill, turn) => Array.from({ length: n }, (_, k) =>
+  `<ellipse cx='20' cy='${cy}' rx='${rx}' ry='${ry}' fill='${fill}' transform='rotate(${(k * 360) / n + turn} 20 20)'/>`).join("");
+const FLOWERS = {
+  marigold: svgUrl(ring(14, 8, 4.4, 7.2, "#d9700f", 0) + ring(12, 11, 3.8, 5.8, "#ee8f18", 13) + ring(10, 14, 3, 4.4, "#f6ac25", 6) + "<circle cx='20' cy='20' r='3.4' fill='#f8c445'/>"),
+  mogra: svgUrl(ring(5, 10.5, 4.8, 8, "#fffdf6", 0).replace(/\/>/g, " stroke='#e6dcc2' stroke-width='.7'/>") + "<circle cx='20' cy='20' r='2.6' fill='#f1df9a'/>"),
+};
+
+/* Rose and lotus petals, as on the invite's scroll; kind "maayra" drops marigolds and mogra instead. */
+function petals(count, kind) {
   if (reduceMotion) return;
   let sky = document.querySelector(".petal-sky");
   if (!sky) {
@@ -80,12 +91,13 @@ function petals(count) {
   }
   const Wd = window.innerWidth || 390;
   for (let p = 0; p < count; p++) {
-    const lotus = p % 3 === 0;
+    const type = kind === "maayra" ? (p % 5 < 3 ? "marigold" : "mogra") : p % 3 === 0 ? "lotus" : "rose";
     const el = document.createElement("i");
-    el.className = "petal " + (lotus ? "lotus" : "rose");
+    el.className = "petal " + type;
     const s = 0.75 + Math.random() * 0.6;
-    el.style.width = (lotus ? 11 : 14) * s + "px";
-    el.style.height = (lotus ? 22 : 13) * s + "px";
+    const [pw, ph] = { lotus: [11, 22], rose: [14, 13], marigold: [24, 24], mogra: [17, 17] }[type];
+    el.style.width = pw * s + "px";
+    el.style.height = ph * s + "px";
     el.style.left = Math.random() * 100 + "%";
     el.style.setProperty("--t", (5.6 + Math.random() * 1.4).toFixed(2) + "s");
     el.style.setProperty("--d", (Math.random() * 0.8).toFixed(2) + "s");
@@ -95,6 +107,7 @@ function petals(count) {
     el.style.setProperty("--sx", Math.round(8 + Math.random() * 16) + "px");
     el.style.setProperty("--sw", (1.6 + Math.random() * 1.4).toFixed(2) + "s");
     el.innerHTML = "<b></b>";
+    if (FLOWERS[type]) el.firstChild.style.backgroundImage = FLOWERS[type];
     el.addEventListener("animationend", function (e) { if (e.animationName === "fall") this.remove(); });
     sky.appendChild(el);
   }
@@ -233,6 +246,86 @@ function Car({ look, refs }) {
       </g>
     </g>
   );
+}
+
+/* ---------- Card-opening effects: Raas Leela colour smoke, Reception fireworks ---------- */
+const GULAL = ["rgba(232,69,123,.68)", "rgba(243,156,18,.66)", "rgba(31,181,165,.58)", "rgba(247,208,56,.66)", "rgba(92,184,92,.52)", "rgba(59,130,246,.5)", "rgba(214,72,160,.56)"];
+const PUFFS = [[8, 12], [88, 10], [50, 2], [4, 58], [96, 52], [22, 96], [80, 94]];
+function Smoke() {
+  return (
+    <>
+      <div className="fx fx-back" aria-hidden="true">
+        {PUFFS.map(([x, y], k) => (
+          <i key={k} className="puff" style={{ left: x + "%", top: y + "%", "--c": GULAL[k], "--d": (k * 0.18).toFixed(2) + "s", "--t": 7 + (k % 3) * 2 + "s", "--s": 66 + (k % 3) * 12 + "vmin" }} />
+        ))}
+      </div>
+      <div className="fx fx-front" aria-hidden="true">
+        {[3, 11, 89, 97, 6, 94].map((x, k) => (
+          <i key={k} className="wisp" style={{ left: x + "%", "--c": GULAL[(k * 3) % GULAL.length], "--d": (k * 1.1).toFixed(1) + "s", "--t": 6 + (k % 2) * 1.5 + "s", "--dx": (x < 50 ? 1 : -1) * 18 + "%" }} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+const SPARK = ["#ffd36b", "#ff7aa8", "#7fe3d6", "#fff4d6", "#ff9f43", "#c9a7ff"];
+function Fireworks() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (reduceMotion) return;
+    const cv = ref.current, ctx = cv.getContext("2d");
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let w = 0, h = 0, raf = 0, last = 0, next = 0;
+    const fit = () => { w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    fit();
+    window.addEventListener("resize", fit);
+    const rockets = [], sparks = [];
+    const burst = (x, y) => {
+      const c1 = SPARK[(Math.random() * SPARK.length) | 0], c2 = SPARK[(Math.random() * SPARK.length) | 0];
+      const n = 60 + ((Math.random() * 24) | 0), sp = 2.6 + Math.random() * 1.6;
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2 + Math.random() * 0.2, v = sp * (0.55 + Math.random() * 0.45);
+        sparks.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: k % 3 ? c1 : c2, decay: 0.011 + Math.random() * 0.01 });
+      }
+    };
+    // Phones show little sky around the full-screen card, so most bursts go to the band above it.
+    const skyY = () => h * (w < 600 && Math.random() < 0.85 ? 0.02 + Math.random() * 0.06 : 0.08 + Math.random() * 0.3);
+    burst(w * 0.25, skyY());
+    burst(w * 0.72, skyY());
+    const tick = (t) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(2.5, (t - last) / 16.7) : 1;
+      last = t;
+      if (t > next) {
+        const ty = skyY();
+        rockets.push({ x: w * (0.08 + Math.random() * 0.84), y: h + 8, ty, vy: -(h + 8 - ty) / 52 });
+        next = t + 600 + Math.random() * 700;
+      }
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+      for (let k = rockets.length - 1; k >= 0; k--) {
+        const r = rockets[k];
+        r.y += r.vy * dt;
+        ctx.globalAlpha = 0.9; ctx.strokeStyle = "#ffe7a8"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x, r.y - r.vy * 2.4); ctx.stroke();
+        if (r.y <= r.ty) { burst(r.x, r.y); rockets.splice(k, 1); }
+      }
+      for (let k = sparks.length - 1; k >= 0; k--) {
+        const p = sparks[k];
+        p.px = p.x; p.py = p.y;
+        p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.035 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.life -= p.decay * dt;
+        if (p.life <= 0) { sparks.splice(k, 1); continue; }
+        ctx.globalAlpha = Math.min(1, p.life * 1.3); ctx.strokeStyle = p.c; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(p.px - p.vx * 2, p.py - p.vy * 2); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", fit); };
+  }, []);
+  return <canvas ref={ref} className="fx fx-back" aria-hidden="true" />;
 }
 
 /* ---------- Function card (same layout as the invite) ---------- */
@@ -561,7 +654,8 @@ function App() {
       tl.fromTo(card, { x: dx, y: dy, scale: 0.4, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0);
       tl.fromTo(card.querySelectorAll("[data-in]"), { y: 8, opacity: 0, filter: "blur(2px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, stagger: 0.06, ease: "expo.out", clearProps: "filter" }, 0.25);
       tl.fromTo(el.querySelectorAll("[data-after]"), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "expo.out" }, 0.3);
-      petals(14);
+      const fx = FUNCS[stop].fx;
+      if (fx === "petals" || fx === "maayra") petals(fx === "maayra" ? 20 : 14, fx);
     }
     if (phase === "finale" && finaleRef.current) {
       gsap.fromTo(finaleRef.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" });
@@ -676,6 +770,7 @@ function App() {
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Map of the journey to the ${NUM_WORDS[FUNCS.length]} celebrations`}>
           <defs>
             <clipPath id="seatClip"><rect x={-70} y={-150} width={140} height={113} /></clipPath>
+            <clipPath id="medalClip"><circle r={MEDAL_R - 4} /></clipPath>
           </defs>
           {MAP_ART.map((a) => <image key={a.src} href={a.src} x={a.x} y={a.y} width={a.w} height={a.h} preserveAspectRatio="xMidYMid slice" />)}
 
@@ -694,14 +789,21 @@ function App() {
             const b = labelBox(fn);
             const done = visited.includes(i);
             const active = stop === i && phase === "arrived";
+            const mx = fn.pin.x + fn.side * MEDAL_DX;
+            const hitL = Math.min(b.x, mx - MEDAL_R, fn.pin.x - 16), hitR = Math.max(b.x + b.w, mx + MEDAL_R, fn.pin.x + 16);
             return (
               <g key={fn.name} className="pin" role="button" tabIndex={phase === "cover" ? -1 : 0} aria-label={`Go to ${fn.name}, ${fn.short}, ${fn.t}`} onClick={() => goTo(i)} onKeyDown={onPinKey(i)}>
-                <rect x={Math.min(b.x, fn.pin.x - 18)} y={b.y - 6} width={b.w + 40} height={b.h + 52} fill="transparent" />
+                <rect x={hitL - 4} y={fn.pin.y + MEDAL_DY - MEDAL_R - 4} width={hitR - hitL + 8} height={b.y + b.h + 4 - (fn.pin.y + MEDAL_DY - MEDAL_R - 4)} fill="transparent" />
                 <rect className="plabel" x={b.x} y={b.y} width={b.w} height={b.h} rx={10} fill="#fffaf0" stroke={active ? "#3b3920" : "#d9c49a"} strokeWidth={active ? 1.6 : 1.2} />
                 <text x={b.x + 12} y={b.y + 19} className="svgLabel">{fn.name}</text>
                 <text x={b.x + 12} y={b.y + 37} className="svgSub">{fn.short} · {fn.t}</text>
                 <g ref={(el) => (pinRefs.current[i] = el)} transform={`translate(${fn.pin.x},${fn.pin.y})`}>
                   <ellipse cx={0} cy={0} rx={7} ry={2.2} fill="#3b3920" opacity={0.18} />
+                  <g transform={`translate(${fn.side * MEDAL_DX},${MEDAL_DY})`}>
+                    <circle r={MEDAL_R} fill="#fffaf0" stroke={done ? fn.dot : "#d9c49a"} strokeWidth={1.4} />
+                    <image href={fn.medal} x={4 - MEDAL_R} y={4 - MEDAL_R} width={(MEDAL_R - 4) * 2} height={(MEDAL_R - 4) * 2} clipPath="url(#medalClip)" preserveAspectRatio="xMidYMid slice" />
+                    <circle r={MEDAL_R - 4} fill="none" stroke="#a6824f" strokeWidth={1.2} />
+                  </g>
                   {active && <circle cx={0} cy={-29} r={18} className="pulse" fill="none" stroke="#a6824f" strokeWidth={1.6} />}
                   <path d="M0,0 C-9,-13 -15,-19 -15,-29 A15,15 0 1 1 15,-29 C15,-19 9,-13 0,0 Z" fill={done ? fn.dot : "#a6824f"} stroke="#fefaee" strokeWidth={2} />
                   <circle cx={0} cy={-29} r={9} fill="#fefaee" />
@@ -739,7 +841,9 @@ function App() {
       )}
 
       {phase === "arrived" && f && (
-        <div className="stopLayer" ref={stopRef} key={stop} role="dialog" aria-live="polite" aria-label={f.name}>
+        <div className={`stopLayer fx-${f.fx}`} ref={stopRef} key={stop} role="dialog" aria-live="polite" aria-label={f.name}>
+          {f.fx === "smoke" && <Smoke />}
+          {f.fx === "fireworks" && <Fireworks />}
           <div className="stopInner">
             <p className="stopTag" data-after>Celebration {stop + 1} of {FUNCS.length}</p>
             <div className="fnWrap"><FnCard f={f} /></div>
