@@ -51,17 +51,32 @@ button{font-family:var(--f-text)}
 .pinNum{fill:var(--ink);font:700 13px var(--f-display)}
 .pin{cursor:pointer;outline:none}
 .pin:focus-visible .plabel{stroke:var(--ink);stroke-width:2}
+.vig .flame,.cardArt .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(.92,.9) skewX(-4deg)}to{transform:scale(1.04,1.08) skewX(4deg)}}
+.pin .rv{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .55s var(--ease-out)}
+.pin .rv-scene{transition-delay:.12s}
+.pin .rv-label{transition-delay:.24s}
+.pin.unseen{pointer-events:none}
+.pin.unseen .rv{opacity:0;transition:none}
+.pin.unseen .rv-pin{transform:translateY(-16px)}
+.pin.unseen .rv-scene{transform:scale(.6)}
+.pin.unseen .rv-label{transform:translateY(10px)}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.8);opacity:0}}
 
 /* HUD */
-.hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+.hud{position:fixed;top:0;left:0;right:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:linear-gradient(180deg,rgba(251,245,229,.96),rgba(251,245,229,.75) 65%,rgba(251,245,229,0));pointer-events:none}
 .mono{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
 .mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:18px}
 .dots{display:flex;gap:6px}
+.hud.bare{background:none;justify-content:flex-end}
+.hudR{display:flex;align-items:center;gap:12px}
+.skip{pointer-events:auto;font-weight:700;font-size:16px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;
+  transition:transform 160ms var(--ease-out)}
+.skip:active{transform:scale(.97)}
 .dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background-color .25s ease,transform .35s var(--ease-out)}
 .dots .d.on{background:var(--gold)}
 .dots .d.cur{transform:scale(1.35)}
@@ -73,7 +88,6 @@ button{font-family:var(--f-text)}
 .name.couple{font-weight:700;font-size:clamp(25px,7.6vw,30px)}
 .name.sm{font-weight:700;font-size:17px}
 .and{font-family:var(--f-text);font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;font-size:13px;font-weight:700;color:var(--gold-ink);margin:4px 0}
-.hint{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16.5px}
 button.primary{flex:1;font-weight:700;font-size:18px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.ghost{font-weight:600;font-size:17px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.primary,button.ghost,.rs-opt,.rs-step,.rs-all,.wa-btn,.rs-send,.mapbtn{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
@@ -98,9 +112,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .c1 .w{display:inline-block;animation:word 1s ease both;white-space:pre}
 @keyframes word{from{opacity:0;filter:blur(2px);transform:translateY(1.5cqw)}to{opacity:1;filter:none;transform:none}}
 .tapcue{bottom:4%;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-text);font-style:italic;font-weight:700;color:var(--ink);font-size:max(16px,4.6cqw);
-  background:rgba(254,250,238,.92);border:1px solid var(--gold-light);border-radius:999px;padding:.35em 1.1em .45em;box-shadow:0 4px 14px -6px var(--shadow)}
+  padding:.35em 1.1em .45em}
 .tapcue i{display:inline-block;vertical-align:middle;width:7px;height:7px;border-radius:50%;background:var(--gold);margin:0 .55em .12em 0;animation:dot 1.8s ease-in-out infinite}
-.tapcue{text-shadow:0 0 6px #fefaee,0 0 12px #fefaee}
+.tapcue{text-shadow:0 0 3px #fefaee,0 0 8px #fefaee,0 0 14px #fefaee,0 0 22px #fefaee}
 @keyframes dot{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.5);opacity:.45}}
 
 /* invitation sheet */
@@ -141,38 +155,38 @@ canvas.fx{width:100%;height:100%}
   animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
 @keyframes puffIn{to{opacity:1}}
 @keyframes drift{from{transform:translate3d(-7%,5%,0) scale(.9)}to{transform:translate3d(7%,-6%,0) scale(1.15)}}
-.wisp{position:absolute;bottom:-14vmin;width:44vmin;height:44vmin;margin-left:-22vmin;border-radius:50%;
-  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;animation:rise var(--t) ease-out var(--d) infinite}
-@keyframes rise{0%{transform:translate3d(0,10%,0) scale(.7);opacity:0}30%{opacity:.85}100%{transform:translate3d(var(--dx),-150%,0) scale(1.4);opacity:0}}
+.plume{position:absolute;bottom:calc(var(--s) / -2);width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;animation:billow var(--t) linear var(--d) infinite}
+.fx-front .plume{--o:.6}
+@keyframes billow{0%{transform:translate3d(0,0,0) scale(.35);opacity:0}10%{opacity:var(--o,.95)}100%{transform:translate3d(var(--dx),var(--dy),0) scale(var(--g));opacity:0}}
 .stopTag{margin:0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:17px;font-variant-numeric:tabular-nums}
 
 /* function card, from the invite */
 .fn{position:relative;width:100%;aspect-ratio:9/16;border-radius:3.2cqw;overflow:hidden;background:var(--page);
   container-type:inline-size;box-shadow:0 1px 2px var(--shadow),0 18px 36px -14px rgba(78,66,30,.35);text-align:center}
 .fn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.fn .col{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
+.fn .col{position:absolute;left:10%;width:80%;top:47%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
 .fn .fname{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:max(22px,9.4cqw);line-height:1.05;text-wrap:balance;margin:1cqw 0}
 .fn .fdate{font-family:var(--f-display);font-weight:700;color:var(--gold-ink);font-size:max(22px,9cqw);line-height:1}
 .fn .fdate sup{font-size:.55em;vertical-align:.55em;margin-left:.05em}
 .fn .fday{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;font-size:max(11.5px,4.2cqw);margin-top:-1cqw}
 .fn .ftime{font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:max(15px,5.8cqw);line-height:1.15}
 .fn .fvenue{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--ink-soft);font-size:max(14.5px,5.4cqw);line-height:1.25;text-wrap:balance}
-.f1 .col{left:3%;width:55%;top:20%}
-.f2 .col{left:8%;width:84%;top:34%}
-.f3 .col{left:37%;width:57%;top:16%}
-.f4 .col{left:37%;width:60%;top:16%}
-.f6 .col{left:5%;width:60%;top:24%}
-.f5 .col{left:14%;width:72%;top:30%}
-.fn .layer{position:absolute;inset:auto;height:auto;object-fit:contain;max-width:none}
-.fn .layer.bells{top:0;width:13%}
-.fn .layer.bells.l{left:6%}
-.fn .layer.bells.r{right:6%}
-.fn .layer.lotus{left:0;bottom:0;width:100%}
+.f2 .col{left:8%;width:84%;top:34%;transform:none}
+.f3{background:radial-gradient(130% 70% at 50% 0%,#2e3c72,#1b2449 60%,#141a38)}
+.fn.f3 .col{text-shadow:none}
+.f3 .fname{color:#fbf5e5}
+.f3 .fdate,.f3 .fday{color:#e3c46b}
+.f3 .ftime{color:#f3ead2}
+.f3 .fvenue{color:#d9cdb0}
 .f5 .fname{font-size:max(24px,11cqw)}
 .f5 .fday{font-size:max(12px,4.4cqw)}
-.f3 .fname{font-size:max(20px,8.4cqw)}
 .fn .col{text-shadow:0 0 8px rgba(254,250,238,.9),0 0 2px rgba(254,250,238,.9)}
 .fn img.feather{inset:auto;height:auto;object-fit:contain}
+.fn .cardArt{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cardArt text{font-family:var(--f-deva);font-weight:600}
+.cardArt .tw{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
 .fn img.feather.tl{top:0;left:0;width:40%}
 .fn img.feather.br{right:0;bottom:0;width:36%}
 
@@ -246,16 +260,21 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .petal{position:absolute;top:-40px;left:0;pointer-events:none;will-change:transform;animation:fall var(--t,7s) cubic-bezier(.35,.1,.6,1) var(--d,0s) forwards}
 .petal b{display:block;width:100%;height:100%;animation:sway var(--sw,2.2s) ease-in-out infinite alternate}
 .petal.rose b{border-radius:60% 60% 55% 55% / 70% 70% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#f39aa8 0%,#d9536d 55%,#a8304b 100%)}
-.petal.marigold b,.petal.mogra b{background-position:center;background-size:contain;background-repeat:no-repeat}
+.petal.marigold b,.petal.mogra b,.petal.hibiscus b{background-position:center;background-size:contain;background-repeat:no-repeat}
+.petal.confetti b{border-radius:1px;background:linear-gradient(90deg,#b08a3a,#f6dd8a 50%,#b08a3a)}
+.petal.confetti:nth-child(4n) b{background:linear-gradient(90deg,#b3123f,#e86a8a 50%,#b3123f)}
+.petal.rice b{border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe8,#f0cf5c)}
 .petal.lotus b{border-radius:50% 50% 50% 50% / 85% 85% 15% 15%;background:linear-gradient(180deg,#f7b9c8 0%,#fbd9e1 55%,#fff3ea 100%)}
 @keyframes fall{0%{transform:translate3d(0,0,0) rotate(var(--r0,0deg));opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx,0px),calc(100vh + 80px),0) rotate(var(--r1,360deg));opacity:0}}
 @keyframes sway{from{transform:translateX(calc(var(--sx,14px) * -1)) rotateX(0deg)}to{transform:translateX(var(--sx,14px)) rotateX(60deg)}}
 
 @media (prefers-reduced-motion:reduce){
-  .pulse,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
+  .pulse,.vig .flame,.cardArt .flame,.cardArt .tw,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
   .petal-sky{display:none}
   .puff{animation:puffIn .4s forwards}
-  .wisp{display:none}
+  .plume{display:none}
+  .pin .rv{transition:opacity .2s ease}
+  .pin.unseen .rv{transform:none}
 }
 </style>
 <div id="root"></div>
@@ -283,7 +302,7 @@ const VENUE = "Heaven Space Resort";
 const ADDRESS = "Mhow-Manpur Road, Indore";
 const MAPS_URL = "https://www.google.com/maps/place/Heaven+sppace+resort/data=!4m2!3m1!1s0x0:0x61ed38f0ca569a2c?sa=X&ved=1t:2428&ictx=111";
 const RSVP_NUM = "917354513427";
-const VARMAALA_AT = "2027-02-02T13:00:00+05:30"; // time still to confirm (12 PM on the other invite)
+const VARMAALA_AT = "2027-02-02T13:00:00+05:30"; // Varmaala at 1 PM, confirmed
 
 /* Outfit colours per stop (placeholders until real couple art). */
 const LOOKS = [{
@@ -357,9 +376,8 @@ const LOOKS = [{
 /* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra); venue not given yet. Baraat: assumed at the wedding venue. */
 const FUNCS = [{
   name: "Ganesh Pujan",
-  medal: "img/m-ganesh.jpg",
+  scene: "ganesh",
   fx: "petals",
-  layers: [["img/c3-bells.jpg", "bells l"], ["img/c3-bells.jpg", "bells r"], ["img/c3-lotus.jpg", "lotus"]],
   cls: "f5",
   d: "1",
   sfx: "st",
@@ -381,9 +399,8 @@ const FUNCS = [{
   side: 1
 }, {
   name: "Maayra",
-  medal: "img/m-maayra.jpg",
+  scene: "maayra",
   fx: "maayra",
-  art: "img/fn3.jpg",
   cls: "f1",
   d: "1",
   sfx: "st",
@@ -405,7 +422,7 @@ const FUNCS = [{
   side: -1
 }, {
   name: "Raas Leela",
-  medal: "img/m-raas.jpg",
+  scene: "raas",
   fx: "smoke",
   feathers: true,
   cls: "f2",
@@ -429,9 +446,8 @@ const FUNCS = [{
   side: 1
 }, {
   name: "Reception",
-  medal: "img/m-reception.jpg",
+  scene: "reception",
   fx: "fireworks",
-  art: "img/fn2.jpg",
   cls: "f3",
   d: "1",
   sfx: "st",
@@ -453,9 +469,8 @@ const FUNCS = [{
   side: -1
 }, {
   name: "Baraat",
-  medal: "img/m-baraat.jpg",
+  scene: "baraat",
   fx: "petals",
-  art: "img/fn1.jpg",
   cls: "f6",
   d: "2",
   sfx: "nd",
@@ -477,9 +492,8 @@ const FUNCS = [{
   side: 1
 }, {
   name: "Varmaala & Phere",
-  medal: "img/m-phere.jpg",
+  scene: "phere",
   fx: "petals",
-  art: "img/fn4.jpg",
   cls: "f4",
   d: "2",
   sfx: "nd",
@@ -561,10 +575,303 @@ const MAP_ART = [{
 const TINTS = ["morning", "afternoon", "night", "midday"];
 const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-// Stop marker: pin, the function's medallion beside it (away from the road), title card underneath.
-const MEDAL_DX = 60,
-  MEDAL_DY = -37,
-  MEDAL_R = 34;
+// Stop marker: pin, the function's little scene beside it (away from the road), title card underneath.
+const VIG_DX = 62,
+  VIG_DY = -4,
+  VIG_HW = 44,
+  VIG_H = 82;
+/* Stop scenes: small hand-drawn vignettes on a grass patch, one per celebration, drawn in code (no images).
+   Local box: origin at the middle of the grass, x -44..44, y -80..4. */
+const VO = "stroke='#5b3b1e' stroke-width='1.2' stroke-linejoin='round'";
+const VO_THIN = "stroke='#5b3b1e' stroke-width='.9' stroke-linejoin='round'";
+const GRASS = `<ellipse cx='0' cy='2' rx='42' ry='7.4' fill='#5f8a33'/>
+<ellipse cx='0' cy='-.6' rx='42' ry='7.4' fill='#8fbd58' stroke='#4e7529' stroke-width='1.1'/>
+<ellipse cx='-6' cy='-2.4' rx='26' ry='3.6' fill='#a6cf6c' opacity='.7'/>
+<path d='M-39,-1 l1.4,-5 l1,4 l1.5,-6 l1,6.4 M34,-1 l1.4,-6 l1,5 l1.4,-4.5 l1,5' fill='none' stroke='#4e7529' stroke-width='1.1' stroke-linecap='round'/>
+<circle cx='-31' cy='2' r='1.7' fill='#f6c341'/><circle cx='-26' cy='4' r='1.4' fill='#e86a8a'/><circle cx='29' cy='3' r='1.7' fill='#fff7e6'/><circle cx='33' cy='1' r='1.4' fill='#f6c341'/>`;
+const flame = (x, y, s = 1) => `<g transform='translate(${x},${y}) scale(${s})'><circle cx='0' cy='-4.5' r='5.4' fill='#ffd36b' opacity='.38'/>
+<path class='flame' d='M0,0 Q-2.8,-3.6 0,-8.6 Q2.8,-3.6 0,0 Z' fill='#f6a723' stroke='#d9700f' stroke-width='.7'/>
+<path class='flame' d='M0,-1 Q-1.1,-3.4 0,-5.4 Q1.1,-3.4 0,-1 Z' fill='#fff1b0'/></g>`;
+const bananaPlant = x => `<g transform='translate(${x},0)'>
+<path d='M0,-2 L0,-30' stroke='#5f8f35' stroke-width='3.2' stroke-linecap='round'/>
+<path d='M0,-27 Q-13,-38 -10,-56 Q-2,-44 0,-27 Z' fill='#79b04a' ${VO_THIN}/>
+<path d='M0,-30 Q9,-46 3,-64 Q-5,-50 0,-30 Z' fill='#8cc256' ${VO_THIN}/>
+<path d='M0,-22 Q-12,-23 -14,-34 Q-6,-32 0,-22 Z' fill='#6aa13f' ${VO_THIN}/>
+<path d='M0,-25 Q11,-28 12,-40 Q4,-36 0,-25 Z' fill='#6aa13f' ${VO_THIN}/>
+<path d='M0,-27 Q-6,-40 -10,-56 M0,-30 Q3,-48 3,-64' fill='none' stroke='#4e7529' stroke-width='.6'/></g>`;
+const box = (x, y, w, h, c, lid, rib) => `<rect x='${x}' y='${y}' width='${w}' height='${h}' fill='${c}' ${VO}/>
+<rect x='${x + w / 2 - 1.6}' y='${y}' width='3.2' height='${h}' fill='${rib}'/>
+<rect x='${x - 1.6}' y='${y - 3.6}' width='${w + 3.2}' height='4' rx='1' fill='${lid}' ${VO}/>`;
+const VIGNETTES = {
+  /* Ganesh Pujan: kalash with mango leaves and coconut on a draped chowki, two diyas, banana plants either side */
+  ganesh: GRASS + bananaPlant(-32) + bananaPlant(32) + `
+<rect x='-23' y='-15' width='4' height='12' fill='#9a6332' ${VO}/><rect x='19' y='-15' width='4' height='12' fill='#9a6332' ${VO}/>
+<path d='M-24,-23 L24,-23 L27,-14 L-27,-14 Z' fill='#d23b2e' ${VO}/>
+<path d='M-26.2,-16.4 L26.2,-16.4' stroke='#f2c14e' stroke-width='1.8'/>
+${[-60, -30, 0, 30, 60].map(a => `<ellipse cx='0' cy='-47.5' rx='2.4' ry='6.4' fill='#4f8f32' stroke='#2f5d1c' stroke-width='.7' transform='rotate(${a} 0 -42)'/>`).join("")}
+<circle cx='0' cy='-31.5' r='8.8' fill='#d4893a' ${VO}/>
+<path d='M-7.6,-27.4 Q0,-25 7.6,-27.4' stroke='#f6e7c0' stroke-width='1.3' fill='none'/>
+<path d='M-2.6,-33 h5.2 M0,-35.6 v5.2' stroke='#b3202e' stroke-width='1.3' stroke-linecap='round'/>
+<rect x='-4.6' y='-42.5' width='9.2' height='4' fill='#c07a30' ${VO}/>
+<path d='M-4.6,-40.2 h9.2' stroke='#c0392b' stroke-width='1.3'/>
+<rect x='-6.4' y='-44' width='12.8' height='2.4' rx='1.1' fill='#e7a74b' ${VO}/>
+<ellipse cx='0' cy='-50' rx='5.4' ry='6.2' fill='#8a5a2b' ${VO}/>
+<path d='M-1.6,-55.6 Q0,-60 1.6,-55.6 Z' fill='#6b4420'/>
+<path d='M-21.5,-26 Q-16,-21 -10.5,-26 Z' fill='#e0a73c' ${VO}/><path d='M10.5,-26 Q16,-21 21.5,-26 Z' fill='#e0a73c' ${VO}/>
+${flame(-16, -26)}${flame(16, -26)}
+<circle cx='-7' cy='-6' r='2.3' fill='#f08a24'/><circle cx='0' cy='-5' r='2.3' fill='#f6c341'/><circle cx='7' cy='-6' r='2.3' fill='#f08a24'/>`,
+  /* Maayra: a thaal of ribboned gift boxes and a thaal of folded sarees with a coconut */
+  maayra: GRASS + `
+<ellipse cx='-15' cy='-4.6' rx='18' ry='4.4' fill='#e0a73c' ${VO}/><ellipse cx='-15' cy='-5.6' rx='13.5' ry='2.6' fill='#f2c14e'/>
+${box(-28, -24, 26, 18, "#c2185b", "#a3124a", "#f2c14e")}
+${box(-24, -39, 18, 12, "#1a9aa0", "#137a80", "#f2c14e")}
+${box(-20.5, -50, 11, 8, "#f2b705", "#e3a531", "#c2185b")}
+<path d='M-15,-53.6 q-6,-6 -7,-1 q2,2.4 7,1 q6,-6 7,-1 q-2,2.4 -7,1 Z' fill='#c2185b' ${VO_THIN}/>
+<ellipse cx='19' cy='-4.6' rx='18' ry='4.4' fill='#e0a73c' ${VO}/><ellipse cx='19' cy='-5.6' rx='13.5' ry='2.6' fill='#f2c14e'/>
+<rect x='6' y='-14' width='26' height='7' rx='2.4' fill='#e86a1c' ${VO}/><path d='M7,-9 h24' stroke='#f2c14e' stroke-width='1.4'/>
+<rect x='7.6' y='-20.5' width='22.8' height='6.6' rx='2.4' fill='#8e1b3a' ${VO}/><path d='M8.6,-15.6 h20.8' stroke='#f2c14e' stroke-width='1.4'/>
+<rect x='9.4' y='-26.5' width='19.2' height='6' rx='2.2' fill='#1f6b4f' ${VO}/><path d='M10.4,-22 h17.2' stroke='#f2c14e' stroke-width='1.3'/>
+<ellipse cx='19' cy='-32' rx='5.2' ry='5.8' fill='#8a5a2b' ${VO}/>
+<path d='M14,-30 Q19,-28 24,-30' stroke='#c0392b' stroke-width='1.5' fill='none'/>
+<path d='M17.6,-37.4 Q19,-41.4 20.4,-37.4 Z' fill='#6b4420'/>
+${Array.from({
+    length: 9
+  }, (_, k) => {
+    const x = -27 + k * 3,
+      y = -21.4 + Math.sin(Math.PI * k / 8) * 4.6;
+    return `<circle cx='${x}' cy='${y.toFixed(1)}' r='1.9' fill='${k % 2 ? "#f6c341" : "#f08a24"}' ${VO_THIN}/>`;
+  }).join("")}`,
+  /* Raas Leela: a painted matki with butter, peacock feather, crossed dandiyas and a bansuri */
+  raas: GRASS + `
+<g transform='rotate(14 -2 -12)'>
+<path d='M-2,-12 Q-3,-40 -1,-64' stroke='#3e6b2a' stroke-width='1.2' fill='none'/>
+<ellipse cx='-1' cy='-55' rx='7.4' ry='14' fill='#2f8f5b' ${VO_THIN}/>
+<path d='M-1,-42 L-7,-50 M-1,-46 L-7.6,-55 M-1,-46 L5.6,-55 M-1,-42 L5,-50' stroke='#5fbf7a' stroke-width='.7'/>
+<ellipse cx='-1' cy='-59' rx='5.2' ry='6.4' fill='#d4b13a'/>
+<ellipse cx='-1' cy='-59' rx='4' ry='5.1' fill='#1f6fb2'/>
+<ellipse cx='-1' cy='-58.6' rx='2.5' ry='3.2' fill='#0f2f6b'/>
+<ellipse cx='-1' cy='-59.4' rx='1.2' ry='1.6' fill='#29b6c8'/></g>
+<path d='M-34,-4 L-17,-46' stroke='#5b3b1e' stroke-width='4.6' stroke-linecap='round'/>
+<path d='M-34,-4 L-17,-46' stroke='#e0a73c' stroke-width='3' stroke-linecap='round'/>
+<path d='M-34,-4 L-17,-46' stroke='#c2185b' stroke-width='3' stroke-dasharray='3 3.4'/>
+<path d='M-13,-4 L-30,-46' stroke='#5b3b1e' stroke-width='4.6' stroke-linecap='round'/>
+<path d='M-13,-4 L-30,-46' stroke='#f2c14e' stroke-width='3' stroke-linecap='round'/>
+<path d='M-13,-4 L-30,-46' stroke='#1a9aa0' stroke-width='3' stroke-dasharray='3 3.4'/>
+<path d='M-17,-46 l-2.4,-5 M-17,-46 l0,-6 M-17,-46 l2.4,-5 M-30,-46 l-2.4,-5 M-30,-46 l0,-6 M-30,-46 l2.4,-5' stroke='#e86a1c' stroke-width='1.2' stroke-linecap='round'/>
+<ellipse cx='8' cy='-6' rx='9' ry='2.6' fill='#8a5a2b' ${VO}/>
+<ellipse cx='8' cy='-17' rx='13' ry='11' fill='#c4622d' ${VO}/>
+<path d='M-3.6,-21 Q8,-16.6 19.6,-21' stroke='#fff3dc' stroke-width='1.4' fill='none'/>
+${[-1, 3.6, 8, 12.4, 17].map(x => `<circle cx='${x}' cy='-13.4' r='1.1' fill='#fff3dc'/>`).join("")}
+<path d='M-2.4,-9.6 Q8,-6.6 18.4,-9.6' stroke='#f2c14e' stroke-width='1.1' fill='none'/>
+<rect x='2' y='-31' width='12' height='4' fill='#b0542a' ${VO}/>
+<rect x='.4' y='-33' width='15.2' height='2.6' rx='1.2' fill='#d97a3e' ${VO}/>
+<path d='M2,-33 Q8,-41 14,-33 Z' fill='#fffaf0' ${VO}/>
+<path d='M14,-3 L41,-10' stroke='#5b3b1e' stroke-width='4.2' stroke-linecap='round'/>
+<path d='M14,-3 L41,-10' stroke='#b8814a' stroke-width='2.8' stroke-linecap='round'/>
+${[22, 26, 30, 34].map(x => `<circle cx='${x}' cy='${-3 - (x - 14) * 0.26}' r='.7' fill='#3b2a20'/>`).join("")}
+<path d='M15.5,-3.4 L17.5,-4' stroke='#c0392b' stroke-width='2.8'/>
+<path d='M16.4,-3.6 q-3,5 -6,6 M16.4,-3.6 q-1,5 -2,7' stroke='#c0392b' stroke-width='1' fill='none' stroke-linecap='round'/>`,
+  /* Reception: a maroon and gold stage sofa before a backdrop of flower strands, with two flower stands */
+  reception: GRASS + `
+<path d='M-33,-5 L-33,-50 Q-33,-70 0,-72 Q33,-70 33,-50 L33,-5 Z' fill='#fbe9d0' stroke='#c8a04a' stroke-width='2.2'/>
+${[-26, -19.5, -13, -6.5, 0, 6.5, 13, 19.5, 26].map(x => {
+    const top = -64 + Math.abs(x) * 0.36;
+    return `<path d='M${x},${top} V-28' stroke='#e2d2ae' stroke-width='.6'/>` + Array.from({
+      length: 7
+    }, (_, k) => `<circle cx='${x}' cy='${top + 2 + k * 5.4}' r='1.35' fill='#fffdf6' stroke='#d9c49a' stroke-width='.5'/>`).join("");
+  }).join("")}
+${Array.from({
+    length: 11
+  }, (_, k) => {
+    const a = Math.PI * (k / 10);
+    const x = -31 * Math.cos(a),
+      y = -50 - 20 * Math.sin(a);
+    return `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='2.6' fill='${k % 2 ? "#e86a8a" : "#f6c341"}' ${VO_THIN}/>`;
+  }).join("")}
+<path d='M-23,-22 Q-23,-40 -11,-40 Q0,-46 11,-40 Q23,-40 23,-22 Z' fill='#8e1b3a' stroke='#c8a04a' stroke-width='1.8'/>
+${[-11, 0, 11].map(x => `<circle cx='${x}' cy='-31' r='1' fill='#f2c14e'/>`).join("")}
+<rect x='-25' y='-23' width='50' height='9' rx='3' fill='#a3243f' ${VO}/>
+<path d='M-30,-13 L-30,-26 Q-30,-31 -25.4,-31 Q-21,-31 -21,-26 L-21,-13 Z' fill='#8e1b3a' stroke='#c8a04a' stroke-width='1.4'/>
+<path d='M30,-13 L30,-26 Q30,-31 25.4,-31 Q21,-31 21,-26 L21,-13 Z' fill='#8e1b3a' stroke='#c8a04a' stroke-width='1.4'/>
+<rect x='-29' y='-14' width='58' height='4' rx='1' fill='#c8a04a' ${VO}/>
+<path d='M-25,-10 L-26,-3 M25,-10 L26,-3' stroke='#c8a04a' stroke-width='2.4' stroke-linecap='round'/>
+${[-38, 38].map(x => `<path d='M${x},-2 L${x},-30' stroke='#c8a04a' stroke-width='2'/><path d='M${x - 4},-2 h8' stroke='#c8a04a' stroke-width='2' stroke-linecap='round'/>
+<path d='M${x - 4.6},-31 Q${x},-27 ${x + 4.6},-31 Z' fill='#e0a73c' ${VO_THIN}/>
+<circle cx='${x - 3}' cy='-34' r='2.6' fill='#e86a8a' ${VO_THIN}/><circle cx='${x + 3}' cy='-34' r='2.6' fill='#fffaf0' ${VO_THIN}/><circle cx='${x}' cy='-37.4' r='2.6' fill='#d9536d' ${VO_THIN}/>
+<path d='M${x - 5},-32 l-2.6,-1.6 M${x + 5},-32 l2.6,-1.6' stroke='#4f8f32' stroke-width='1.4' stroke-linecap='round'/>`).join("")}`,
+  /* Baraat: the groom's white ghodi in red and gold, with a chhatri over the saddle */
+  baraat: GRASS + `
+<path d='M-25,-36 Q-37,-34 -35,-16 Q-31,-26 -24.6,-30 Z' fill='#e8dcc6' ${VO}/>
+<path d='M-22.4,-24 L-23.4,-3 M-15.4,-24 L-15,-3' stroke='#5b3b1e' stroke-width='6.4' stroke-linecap='round'/>
+<path d='M-22.4,-24 L-23.4,-3 M-15.4,-24 L-15,-3' stroke='#fbf6ec' stroke-width='4.4' stroke-linecap='round'/>
+<path d='M4,-24 L3,-3 M10.4,-24 L13,-13 L10,-6' stroke='#5b3b1e' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/>
+<path d='M4,-24 L3,-3 M10.4,-24 L13,-13 L10,-6' stroke='#fbf6ec' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/>
+<path d='M-23.6,-5 L-23.4,-2.6 M-15.2,-5 L-15,-2.6 M3.2,-5 L3,-2.6 M10.8,-7.6 L9.4,-5.4' stroke='#6b4a2a' stroke-width='4.4' stroke-linecap='round'/>
+<path d='M-26,-31 Q-28,-41 -16,-42 L6,-42 Q17,-42 17,-32 Q17,-22 6,-22 L-18,-22 Q-26.6,-22 -26,-31 Z' fill='#fbf6ec' ${VO}/>
+<path d='M5,-40 Q7,-53 13.4,-59 L21.6,-53.4 Q15.6,-47 15.6,-33 Z' fill='#fbf6ec' ${VO}/>
+<path d='M12,-58.4 Q14,-64.6 20,-63.6 L30.4,-55.6 Q33.6,-52.4 30.4,-49.8 Q26.6,-48.4 22.4,-50.2 L15.6,-52 Z' fill='#fbf6ec' ${VO}/>
+<path d='M14.2,-61.6 L14.4,-68 L18.4,-62.6 Z' fill='#fbf6ec' ${VO}/>
+<path d='M6.4,-41 Q8.6,-53 13.6,-59.4 Q10.6,-50 11,-42 Z' fill='#e8dcc6' ${VO_THIN}/>
+<circle cx='20.6' cy='-58.4' r='1' fill='#3b2a20'/><circle cx='29.6' cy='-52.6' r='.7' fill='#3b2a20'/>
+<path d='M17.6,-62.6 Q22.6,-57 21.4,-51 M24.6,-60 L23,-50.6' stroke='#c0392b' stroke-width='1.3' fill='none'/>
+<path d='M15.6,-63 Q12.6,-72 17.4,-76.4 Q19.8,-70 15.6,-63 Z' fill='#f2b705' ${VO_THIN}/><circle cx='15.8' cy='-63' r='1.5' fill='#c0392b'/>
+${[[7.6, -41], [10.4, -43.4], [13.4, -45], [16.4, -45.6], [19, -45]].map(([x, y], k) => `<circle cx='${x}' cy='${y}' r='1.7' fill='${k % 2 ? "#f6c341" : "#f08a24"}' ${VO_THIN}/>`).join("")}
+<path d='M-15,-42 L6.6,-42 L8.4,-24.6 L-17,-24.6 Z' fill='#c0392b' stroke='#f2c14e' stroke-width='1.5'/>
+${[-12, -6.6, -1.2, 4.2].map(x => `<circle cx='${x}' cy='-26.6' r='1' fill='#f2c14e'/>`).join("")}
+<path d='M-10,-42 Q-3.4,-47.4 3,-42 Z' fill='#8e1b3a' ${VO}/>
+<path d='M-3.6,-45 L-3.6,-64' stroke='#9a6332' stroke-width='1.8'/>
+<path d='M-20.6,-62.4 Q-3.6,-79 13.4,-62.4 Z' fill='#c0392b' stroke='#f2c14e' stroke-width='1.4'/>
+${[-17, -11, -5, 1, 7, 12].map(x => `<path d='M${x - 3},-62.4 a3,3 0 0 0 6,0 Z' fill='#f2c14e'/>`).join("")}
+<circle cx='-3.6' cy='-73.6' r='1.8' fill='#f2c14e' ${VO_THIN}/>`,
+  /* Varmaala and Phere: a red and gold mandap over the havan, with marigold swags */
+  phere: GRASS + `
+<rect x='-35' y='-11' width='70' height='7' rx='1.5' fill='#e9d3a6' ${VO}/>
+<path d='M-34,-6.4 h68' stroke='#c0392b' stroke-width='1.4'/>
+<rect x='-20.4' y='-50' width='3.2' height='39' fill='#d8b25a' ${VO}/><rect x='17.2' y='-50' width='3.2' height='39' fill='#d8b25a' ${VO}/>
+<path d='M-8.4,-11 L8.4,-11 L6.4,-17.6 L-6.4,-17.6 Z' fill='#b0542a' ${VO}/>
+<path d='M-6.4,-17.6 L6.4,-17.6' stroke='#f2c14e' stroke-width='1.2'/>
+<g class='flame'><path d='M-5,-18 Q-6.6,-24 -2.6,-28.6 Q-1.6,-23.4 0,-31 Q2.4,-24 3.4,-27.4 Q6.6,-22.6 5,-18 Z' fill='#f08a24' stroke='#d9700f' stroke-width='.8'/>
+<path d='M-2.6,-18.4 Q-3,-22 -.6,-24.6 Q0,-21.6 1,-24 Q3,-21.4 2.6,-18.4 Z' fill='#ffd36b'/></g>
+<rect x='-30' y='-52' width='3.8' height='41' fill='#e7c46a' ${VO}/><rect x='26.2' y='-52' width='3.8' height='41' fill='#e7c46a' ${VO}/>
+<path d='M-28,-48 Q-14,-36 0,-48 Q14,-36 28,-48' stroke='#5b3b1e' stroke-width='3.6' fill='none'/>
+<path d='M-28,-48 Q-14,-36 0,-48 Q14,-36 28,-48' stroke='#f6a723' stroke-width='2.4' fill='none' stroke-dasharray='2 1.4'/>
+<path d='M-34,-52.4 L34,-52.4 L30,-58 Q16,-74 0,-76 Q-16,-74 -30,-58 Z' fill='#c0392b' ${VO}/>
+<path d='M-22,-59 Q0,-70 22,-59' stroke='#e05a48' stroke-width='1.2' fill='none'/>
+<rect x='-35.6' y='-55.4' width='71.2' height='4.2' rx='1' fill='#f2c14e' ${VO}/>
+<circle cx='0' cy='-78' r='2.6' fill='#f2c14e' ${VO_THIN}/>
+${[-28, 28].map(x => `<path d='M${x},-51 V-36' stroke='#f08a24' stroke-width='2.2' stroke-dasharray='2 1'/>`).join("")}`
+};
+/* Card designs: finer line-and-colour art filling each 9:16 card (viewBox 0 0 90 160), a different set from the map scenes.
+   .ca-t is the top motif and .ca-b the bottom one, animated in before the text. */
+const GOLD = "#c8a04a";
+const FRAME = `<rect x='3.5' y='3.5' width='83' height='153' rx='2.4' fill='none' stroke='${GOLD}' stroke-width='.45'/>
+<rect x='5' y='5' width='80' height='150' rx='1.6' fill='none' stroke='#d9c49a' stroke-width='.25'/>`;
+const qpt = (a, c, b, t) => [0, 1].map(i => (1 - t) ** 2 * a[i] + 2 * (1 - t) * t * c[i] + t * t * b[i]); // point on a quadratic curve
+const swag = (a, c, b) => `M${a} Q${c} ${b}`;
+const petalRing = (cx, cy, n, dist, rx, ry, fill, turn = 0) => Array.from({
+  length: n
+}, (_, k) => `<ellipse cx='${cx}' cy='${cy - dist}' rx='${rx}' ry='${ry}' fill='${fill}' transform='rotate(${k * 360 / n + turn} ${cx} ${cy})'/>`).join("");
+const bloom = (x, y, r, a = "#e8771c", b = "#f6a723") => `<circle cx='${x}' cy='${y}' r='${r}' fill='${a}'/><circle cx='${x}' cy='${y}' r='${(r * 0.62).toFixed(2)}' fill='${b}'/><circle cx='${x}' cy='${y}' r='${(r * 0.26).toFixed(2)}' fill='#f8d05a'/>`;
+const rose = (x, y, r) => `<circle cx='${x}' cy='${y}' r='${r}' fill='#d9536d'/><path d='M${x - r * 0.2},${y} a${r * 0.2},${r * 0.2} 0 1 1 ${r * 0.4},0 a${r * 0.45},${r * 0.45} 0 1 1 ${-r * 0.9},0 a${r * 0.7},${r * 0.7} 0 1 1 ${r * 1.4},0' fill='none' stroke='#a8304b' stroke-width='.45'/>`;
+const leaf = (x, y, a, l = 7, c = "#4f8f32") => `<g transform='translate(${x},${y}) rotate(${a})'><path d='M0,0 Q${l * 0.34},${l * 0.5} 0,${l} Q${-l * 0.34},${l * 0.5} 0,0 Z' fill='${c}'/><path d='M0,.6 V${l - 0.8}' stroke='#2f5d1c' stroke-width='.25'/></g>`;
+const diya = (x, y, s = 1) => `<g transform='translate(${x},${y}) scale(${s})'><path d='M-5.4,-1 Q0,4.6 5.4,-1 Z' fill='#c4622d' stroke='#8a3d1a' stroke-width='.4'/><path d='M-5.4,-1 Q0,.6 5.4,-1' fill='none' stroke='#f2c14e' stroke-width='.5'/></g>${flame(x, y - s, s * 0.62)}`;
+const sparkle = (x, y, s, c = GOLD) => `<path d='M${x},${y - 2.6 * s} Q${x},${y} ${x + 2.6 * s},${y} Q${x},${y} ${x},${y + 2.6 * s} Q${x},${y} ${x - 2.6 * s},${y} Q${x},${y} ${x},${y - 2.6 * s} Z' fill='${c}'/>`;
+const CARD_ART = {
+  /* Ganesh Pujan: a mango-leaf and marigold toran, Shubh and Labh, a rangoli with diyas */
+  ganesh: FRAME + `<g class='ca-t'><path d='M5,7.2 H85' stroke='${GOLD}' stroke-width='.8'/>
+${Array.from({
+    length: 13
+  }, (_, k) => {
+    const x = 9 + k * 6;
+    if (k % 2 === 0) return leaf(x, 7.6, 0, 9.5);
+    const n = k === 5 || k === 7 ? 5 : k === 3 || k === 9 ? 4 : 3;
+    return `<path d='M${x},7.6 V${8 + n * 3.1}' stroke='#8a5a2b' stroke-width='.3'/>` + Array.from({
+      length: n
+    }, (_, j) => bloom(x, 10 + j * 3.1, 1.55, j % 2 ? "#f2b705" : "#e8771c", j % 2 ? "#f8d05a" : "#f6a723")).join("");
+  }).join("")}
+<text x='17' y='33' text-anchor='middle' font-size='6' fill='#b3202e'>शुभ</text><text x='73' y='33' text-anchor='middle' font-size='6' fill='#b3202e'>लाभ</text></g>
+<g class='ca-b'>${petalRing(45, 136, 16, 13.5, 2.6, 4.6, "#e86a8a")}${petalRing(45, 136, 12, 9, 2.2, 3.8, "#f08a24", 15)}${petalRing(45, 136, 8, 5, 1.6, 2.8, "#f6c341")}
+<circle cx='45' cy='136' r='2.6' fill='#b3202e'/>${Array.from({
+    length: 16
+  }, (_, k) => {
+    const a = k / 16 * Math.PI * 2;
+    return `<circle cx='${(45 + Math.cos(a) * 19.5).toFixed(1)}' cy='${(136 + Math.sin(a) * 19.5).toFixed(1)}' r='.7' fill='${GOLD}'/>`;
+  }).join("")}
+${diya(15, 146)}${diya(75, 146)}${bloom(24, 151, 2.2)}${bloom(66, 151, 2.2)}${leaf(20.5, 151, -110, 4)}${leaf(69.5, 151, 110, 4)}</g>`,
+  /* Maayra: a Rajasthani jharokha in bandhani red, mirror-work along the sill */
+  maayra: `<g class='ca-t'><path d='M5,5 H85 V155 H80 V46 A7,7 0 0 0 74,34 A9,9 0 0 0 64,24.5 A9,9 0 0 0 53,17.6 Q48,16 45,11 Q42,16 37,17.6 A9,9 0 0 0 26,24.5 A9,9 0 0 0 16,34 A7,7 0 0 0 10,46 V155 H5 Z' fill='#a5122a'/>
+<path d='M10,155 V46 A7,7 0 0 1 16,34 A9,9 0 0 1 26,24.5 A9,9 0 0 1 37,17.6 Q42,16 45,11 Q48,16 53,17.6 A9,9 0 0 1 64,24.5 A9,9 0 0 1 74,34 A7,7 0 0 1 80,46 V155' fill='none' stroke='${GOLD}' stroke-width='.9'/>
+${[[9, 10], [17, 9], [27, 9], [36, 10], [54, 10], [63, 9], [73, 9], [81, 10], [9, 19], [20, 17], [70, 17], [81, 19], [8, 29], [82, 29], [7.5, 40], [82.5, 40]].concat(Array.from({
+    length: 11
+  }, (_, k) => [7.5, 52 + k * 9.6]), Array.from({
+    length: 11
+  }, (_, k) => [82.5, 52 + k * 9.6])).map(([x, y]) => `<g fill='#fff3dc'><circle cx='${x}' cy='${y}' r='.55'/><circle cx='${x - 1.3}' cy='${y}' r='.4'/><circle cx='${x + 1.3}' cy='${y}' r='.4'/><circle cx='${x}' cy='${y - 1.3}' r='.4'/><circle cx='${x}' cy='${y + 1.3}' r='.4'/></g>`).join("")}
+<path d='M45,11 V16' stroke='${GOLD}' stroke-width='.5'/>${bloom(45, 17.4, 1.6, "#f2b705", "#f8d05a")}<path d='M44.2,19 l-.6,5 M45,19 v5.6 M45.8,19 l.6,5' stroke='#c2185b' stroke-width='.5'/></g>
+<g class='ca-b'><g fill='none' stroke='#a5122a' stroke-width='.5'><rect x='36.5' y='113.5' width='17' height='17' transform='rotate(45 45 122)'/><rect x='38' y='115' width='14' height='14'/><circle cx='45' cy='122' r='4.4'/></g>
+${petalRing(45, 122, 8, 8.6, 1.3, 2.6, "#f2b705")}<circle cx='45' cy='122' r='1.6' fill='#a5122a'/>${[0, 90, 180, 270].map(a => `<circle cx='45' cy='108.6' r='.8' fill='#a5122a' transform='rotate(${a} 45 122)'/>`).join("")}
+<path d='M10,141 H80' stroke='${GOLD}' stroke-width='.6'/>${Array.from({
+    length: 9
+  }, (_, k) => {
+    const x = 14 + k * 7.75;
+    return `<path d='M${x - 3.9},141 Q${x},146 ${x + 3.9},141' fill='none' stroke='${GOLD}' stroke-width='.5'/><circle cx='${x}' cy='147.4' r='2' fill='#cfe3e8' stroke='${GOLD}' stroke-width='.6'/><circle cx='${x - 0.6}' cy='146.8' r='.55' fill='#fff'/>
+<path d='M${x},149.4 v3' stroke='${["#c2185b", "#1a9aa0", "#f2b705"][k % 3]}' stroke-width='1.1' stroke-linecap='round'/>`;
+  }).join("")}</g>`,
+  /* Raas Leela: the feathers stay; a sharad-purnima moon and a string of ghungroo join them */
+  raas: `<g class='ca-t'><circle cx='73' cy='21' r='13' fill='#f6e7b0' opacity='.35'/><circle cx='73' cy='21' r='8.4' fill='#f8e6a6' stroke='#e3c46b' stroke-width='.4'/>
+<circle cx='70' cy='19' r='1.6' fill='#efd68a'/><circle cx='76' cy='24' r='1.1' fill='#efd68a'/>
+${[[56, 11, 1.4], [84, 38, 1.1], [60, 33, 0.9], [85, 9, 0.9]].map(([x, y, s]) => sparkle(x, y, s)).join("")}</g>
+<g class='ca-b'><path d='${swag([5, 136], [24, 160], [52, 150])}' fill='none' stroke='#b3202e' stroke-width='1.1'/>
+${Array.from({
+    length: 11
+  }, (_, k) => {
+    const [x, y] = qpt([5, 136], [24, 160], [52, 150], 0.08 + k * 0.084);
+    const c = y + 2;
+    return `<circle cx='${x.toFixed(1)}' cy='${c.toFixed(1)}' r='1.9' fill='#e0b44c' stroke='#8a6420' stroke-width='.35'/><path d='M${(x - 0.75).toFixed(1)},${(c + 0.85).toFixed(1)} h1.5' stroke='#4a3013' stroke-width='.45' stroke-linecap='round'/><circle cx='${(x - 0.6).toFixed(1)}' cy='${(c - 0.7).toFixed(1)}' r='.5' fill='#fff3c4'/>`;
+  }).join("")}
+${bloom(5.5, 135, 2.2, "#c2185b", "#e86a8a")}${bloom(52, 149.5, 2.2, "#c2185b", "#e86a8a")}</g>`,
+  /* Reception: strands of fairy lights and a small chandelier, roses at the foot */
+  reception: FRAME + `<g class='ca-t'>${[[[5, 7], [25, 24], [45, 9]], [[45, 9], [65, 24], [85, 7]], [[5, 15], [45, 38], [85, 15]]].map(([a, c, b], s) => `<path d='${swag(a, c, b)}' fill='none' stroke='${GOLD}' stroke-width='.3'/>` + Array.from({
+    length: s === 2 ? 13 : 7
+  }, (_, k, arr) => {
+    const [x, y] = qpt(a, c, b, (k + 0.5) / (s === 2 ? 13 : 7));
+    return `<g class='tw' style='animation-delay:${((k * 0.37 + s * 0.5) % 2.4).toFixed(2)}s'><circle cx='${x.toFixed(1)}' cy='${(y + 1.2).toFixed(1)}' r='2' fill='#ffd36b' opacity='.28'/><circle cx='${x.toFixed(1)}' cy='${(y + 1.2).toFixed(1)}' r='.9' fill='#ffe9a8'/></g>`;
+  }).join("")).join("")}
+<path d='M45,5 V14' stroke='${GOLD}' stroke-width='.5'/><path d='M40,14 H50 L48,16.4 H42 Z' fill='${GOLD}'/>
+<path d='M36,19 Q45,25 54,19' fill='none' stroke='${GOLD}' stroke-width='.8'/><path d='M45,16.4 V24' stroke='${GOLD}' stroke-width='.8'/>
+${[36, 40.5, 45, 49.5, 54].map((x, k) => `<path d='M${x},${19 + (k === 2 ? 5 : k % 2 ? 3 : 0)} l-.9,2 l.9,2.6 l.9,-2.6 Z' fill='#e9f2f5' stroke='#a9c3cc' stroke-width='.25'/>`).join("")}
+${flame(36, 18.6, 0.36)}${flame(54, 18.6, 0.36)}${flame(45, 15.6, 0.36)}</g>
+<g class='ca-b'>${[[18, 112, 1.1], [71, 104, 1.3], [27, 128, 0.8], [62, 125, 0.9], [45, 136, 0.7], [80, 122, 0.7], [10, 100, 0.7]].map(([x, y, s]) => sparkle(x, y, s, "#e3c46b")).join("")}
+${[1, -1].map(d => {
+    const X = v => d > 0 ? v : 90 - v;
+    return `${leaf(X(10), 139, -150 * d, 8)}${leaf(X(25), 151, -75 * d, 7)}${leaf(X(17), 141, -115 * d, 6)}
+${rose(X(10), 149, 5.8)}${rose(X(20.5), 152.5, 4.4)}${rose(X(9), 136.5, 4)}${bloom(X(16), 143.5, 2, "#fffdf6", "#f1df9a")}${bloom(X(28.5), 154, 1.6, "#fffdf6", "#f1df9a")}`;
+  }).join("")}</g>`,
+  /* Baraat: bunting overhead, a dhol and a shehnai striking up below */
+  baraat: FRAME + `<g class='ca-t'>${[[[5, 6.5], [45, 30], [85, 6.5], 13, 5], [[5, 17], [45, 40], [85, 17], 11, 3.8]].map(([a, c, b, n, z], s) => `<path d='${swag(a, c, b)}' fill='none' stroke='#8a5a2b' stroke-width='.35'/>` + Array.from({
+    length: n
+  }, (_, k) => {
+    const t = (k + 0.5) / n,
+      [x, y] = qpt(a, c, b, t);
+    return `<path d='M${(x - z / 2).toFixed(1)},${y.toFixed(1)} H${(x + z / 2).toFixed(1)} L${x.toFixed(1)},${(y + z * 1.25).toFixed(1)} Z' fill='${["#c2185b", "#f2b705", "#1a9aa0", "#e86a1c", "#7b2d8e"][(k + s * 2) % 5]}'/>`;
+  }).join("")).join("")}</g>
+<g class='ca-b'><g transform='translate(25,143) rotate(-8)'><path d='M-9,-7.4 Q0,-19 9,-7.4' fill='none' stroke='#8e1b3a' stroke-width='1'/>
+<path d='M-12,-7 Q0,-9.4 12,-7 V7 Q0,9.4 -12,7 Z' fill='#c0392b' stroke='#7a1f16' stroke-width='.4'/>
+<path d='${Array.from({
+    length: 9
+  }, (_, k) => `${k ? "L" : "M"}${-10.5 + k * 2.625},${k % 2 ? 6 : -6}`).join(" ")}' fill='none' stroke='#f2c14e' stroke-width='.55'/>
+<ellipse cx='-12' cy='0' rx='2.6' ry='7.2' fill='#f3e3c0' stroke='${GOLD}' stroke-width='.6'/><ellipse cx='12' cy='0' rx='2.6' ry='7.2' fill='#f3e3c0' stroke='${GOLD}' stroke-width='.6'/></g>
+<g transform='translate(52,131) rotate(38)'><rect x='-2.4' y='-.9' width='3' height='1.8' rx='.5' fill='#5b3b1e'/><path d='M0,-1.1 L22,-2.3 L22,2.3 L0,1.1 Z' fill='#8a5a2b' stroke='#5b3b1e' stroke-width='.3'/>
+${[5, 10, 15].map(x => `<path d='M${x},-1.6 V1.6' stroke='${GOLD}' stroke-width='.7'/>`).join("")}${[7.5, 12.5, 17.5].map(x => `<circle cx='${x}' cy='0' r='.42' fill='#2b1a10'/>`).join("")}
+<path d='M22,-2.3 Q26,-3.4 28.4,-7 V7 Q26,3.4 22,2.3 Z' fill='${GOLD}' stroke='#8a6420' stroke-width='.35'/></g>
+${[[67, 122, 0], [76, 129, 1]].map(([x, y, d]) => `<g fill='${GOLD}' stroke='${GOLD}'><ellipse cx='${x}' cy='${y}' rx='1.3' ry='.95' transform='rotate(-20 ${x} ${y})' stroke='none'/><path d='M${x + 1.1},${y - 0.3} V${y - 5.4}${d ? ` H${x + 4.4} V${y - 1.3}` : ` q1.6,1 2.2,2.8`}' fill='none' stroke-width='.45'/>${d ? `<ellipse cx='${x + 3.3}' cy='${y - 1}' rx='1.3' ry='.95' transform='rotate(-20 ${x + 3.3} ${y - 1})' stroke='none'/>` : ""}</g>`).join("")}</g>`,
+  /* Varmaala & Phere: two garlands, rose and marigold, and the seven diyas of the seven vows */
+  phere: FRAME + `<g class='ca-t'><path d='M8,6.6 H82' stroke='${GOLD}' stroke-width='.8'/>
+${[[13, 41, ["#c0263f", "#fffdf6"]], [49, 77, ["#e8771c", "#f2b705"]]].map(([l, r, cs]) => {
+    const P = t => [0, 1].map(i => {
+      const p = [[l, 6.6], [l, 40], [r, 40], [r, 6.6]];
+      return (1 - t) ** 3 * p[0][i] + 3 * (1 - t) ** 2 * t * p[1][i] + 3 * (1 - t) * t * t * p[2][i] + t ** 3 * p[3][i];
+    });
+    const m = (l + r) / 2;
+    return Array.from({
+      length: 23
+    }, (_, k) => {
+      const [x, y] = P(k / 22);
+      return k % 2 ? bloom(x.toFixed(1), y.toFixed(1), 1.5, cs[1], cs[1] === "#fffdf6" ? "#f1df9a" : "#f8d05a") : `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='1.75' fill='${cs[0]}'/>`;
+    }).join("") + `<path d='M${m - 1},33 l-1.4,7 M${m},33 v7.6 M${m + 1},33 l1.4,7' stroke='${cs[0]}' stroke-width='.55'/>${bloom(m, 32.6, 1.9, cs[0], cs[1])}`;
+  }).join("")}</g>
+<g class='ca-b'><path d='${Array.from({
+    length: 31
+  }, (_, k) => {
+    const a = Math.PI * (30 + k * 4) / 180;
+    return `${k ? "L" : "M"}${(45 + Math.cos(a) * 31).toFixed(1)},${(117 + Math.sin(a) * 31 + 4).toFixed(1)}`;
+  }).join(" ")}' fill='none' stroke='${GOLD}' stroke-width='.45' stroke-dasharray='.8 1.2'/>
+${Array.from({
+    length: 7
+  }, (_, k) => {
+    const a = Math.PI * (30 + k * 20) / 180;
+    return diya((45 + Math.cos(a) * 31).toFixed(1), (117 + Math.sin(a) * 31).toFixed(1), 0.72);
+  }).join("")}</g>`
+};
 function labelBox(f) {
   // Sized for 14px bold labels; widths are checked against the real text in testing.
   const sub = `${f.short} · ${f.t}`;
@@ -585,10 +892,18 @@ const ring = (n, cy, rx, ry, fill, turn) => Array.from({
 }, (_, k) => `<ellipse cx='20' cy='${cy}' rx='${rx}' ry='${ry}' fill='${fill}' transform='rotate(${k * 360 / n + turn} 20 20)'/>`).join("");
 const FLOWERS = {
   marigold: svgUrl(ring(14, 8, 4.4, 7.2, "#d9700f", 0) + ring(12, 11, 3.8, 5.8, "#ee8f18", 13) + ring(10, 14, 3, 4.4, "#f6ac25", 6) + "<circle cx='20' cy='20' r='3.4' fill='#f8c445'/>"),
+  hibiscus: svgUrl(ring(5, 9.5, 7.4, 9.6, "#d8253f", 0) + ring(5, 13, 3.4, 5, "#a90f2a", 36) + "<path d='M20,20 L28,9' stroke='#f6c341' stroke-width='1.3'/><circle cx='28' cy='9' r='1.8' fill='#f8c445'/>"),
   mogra: svgUrl(ring(5, 10.5, 4.8, 8, "#fffdf6", 0).replace(/\/>/g, " stroke='#e6dcc2' stroke-width='.7'/>") + "<circle cx='20' cy='20' r='2.6' fill='#f1df9a'/>")
 };
 
-/* Rose and lotus petals, as on the invite's scroll; kind "maayra" drops marigolds and mogra instead. */
+/* What each stop showers: hibiscus and marigold for Ganesh, marigold and mogra for Maayra, gold confetti for the Baraat,
+   roses and haldi akshat for the Phere; otherwise the invite's rose and lotus petals. */
+const SHOWER = {
+  ganesh: ["hibiscus", "marigold", "hibiscus"],
+  maayra: ["marigold", "marigold", "marigold", "mogra", "mogra"],
+  baraat: ["confetti", "confetti", "rose"],
+  phere: ["rose", "rice", "rose", "rice"]
+};
 function petals(count, kind) {
   if (reduceMotion) return;
   let sky = document.querySelector(".petal-sky");
@@ -600,7 +915,8 @@ function petals(count, kind) {
   }
   const Wd = window.innerWidth || 390;
   for (let p = 0; p < count; p++) {
-    const type = kind === "maayra" ? p % 5 < 3 ? "marigold" : "mogra" : p % 3 === 0 ? "lotus" : "rose";
+    const mix = SHOWER[kind] || ["lotus", "rose", "rose"],
+      type = mix[p % mix.length];
     const el = document.createElement("i");
     el.className = "petal " + type;
     const s = 0.75 + Math.random() * 0.6;
@@ -608,7 +924,10 @@ function petals(count, kind) {
       lotus: [11, 22],
       rose: [14, 13],
       marigold: [24, 24],
-      mogra: [17, 17]
+      mogra: [17, 17],
+      hibiscus: [26, 26],
+      confetti: [6, 12],
+      rice: [4, 8]
     }[type];
     el.style.width = pw * s + "px";
     el.style.height = ph * s + "px";
@@ -1055,6 +1374,26 @@ function Car({
 /* ---------- Card-opening effects: Raas Leela colour smoke, Reception fireworks ---------- */
 const GULAL = ["rgba(232,69,123,.68)", "rgba(243,156,18,.66)", "rgba(31,181,165,.58)", "rgba(247,208,56,.66)", "rgba(92,184,92,.52)", "rgba(59,130,246,.5)", "rgba(214,72,160,.56)"];
 const PUFFS = [[8, 12], [88, 10], [50, 2], [4, 58], [96, 52], [22, 96], [80, 94]];
+// Each source emits n puffs in a loop; each starts small, rises, swells and fades. Delays spread them so the stream never gaps.
+const plumes = (sources, n, size) => sources.flatMap(([x, dir], e) => Array.from({
+  length: n
+}, (_, k) => {
+  const t = 5.2 + (k * 7 + e * 3) % 5 * 0.45;
+  return /*#__PURE__*/React.createElement("i", {
+    key: e + "-" + k,
+    className: "plume",
+    style: {
+      left: x + "%",
+      "--s": size + "vmin",
+      "--c": GULAL[(k + e * 3) % GULAL.length],
+      "--t": t.toFixed(2) + "s",
+      "--d": (k * t / n).toFixed(2) + "s",
+      "--dx": dir * (6 + k % 4 * 6) + (dir ? 0 : k % 2 ? 10 : -10) + "vw",
+      "--dy": -(62 + k % 3 * 14) + "vh",
+      "--g": (2.4 + k % 3 * 0.5).toFixed(1)
+    }
+  });
+}));
 function Smoke() {
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "fx fx-back",
@@ -1071,19 +1410,12 @@ function Smoke() {
       "--s": 66 + k % 3 * 12 + "vmin"
     }
   }))), /*#__PURE__*/React.createElement("div", {
+    className: "fx fx-back",
+    "aria-hidden": "true"
+  }, plumes([[6, 1], [94, -1], [50, 0]], 7, 34)), /*#__PURE__*/React.createElement("div", {
     className: "fx fx-front",
     "aria-hidden": "true"
-  }, [3, 11, 89, 97, 6, 94].map((x, k) => /*#__PURE__*/React.createElement("i", {
-    key: k,
-    className: "wisp",
-    style: {
-      left: x + "%",
-      "--c": GULAL[k * 3 % GULAL.length],
-      "--d": (k * 1.1).toFixed(1) + "s",
-      "--t": 6 + k % 2 * 1.5 + "s",
-      "--dx": (x < 50 ? 1 : -1) * 18 + "%"
-    }
-  }))));
+  }, plumes([[0, 1], [100, -1]], 5, 24)));
 }
 const SPARK = ["#ffd36b", "#ff7aa8", "#7fe3d6", "#fff4d6", "#ff9f43", "#c9a7ff"];
 function Fireworks() {
@@ -1207,12 +1539,7 @@ function FnCard({
 }) {
   return /*#__PURE__*/React.createElement("div", {
     className: `fn ${f.cls}`
-  }, f.layers ? f.layers.map(([src, c], k) => /*#__PURE__*/React.createElement("img", {
-    key: k,
-    className: `layer ${c}`,
-    src: src,
-    alt: ""
-  })) : f.feathers ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
+  }, f.feathers && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
     className: "feather tl",
     src: "img/feather-tl.webp",
     alt: "",
@@ -1224,11 +1551,13 @@ function FnCard({
     alt: "",
     width: "211",
     height: "316"
-  })) : /*#__PURE__*/React.createElement("img", {
-    src: f.art,
-    alt: "",
-    width: "780",
-    height: "1388"
+  })), /*#__PURE__*/React.createElement("svg", {
+    className: "cardArt",
+    viewBox: "0 0 90 160",
+    "aria-hidden": "true",
+    dangerouslySetInnerHTML: {
+      __html: CARD_ART[f.scene]
+    }
   }), /*#__PURE__*/React.createElement("span", {
     className: "col"
   }, /*#__PURE__*/React.createElement("span", {
@@ -1352,9 +1681,7 @@ function IntroSheet({
     id: "start",
     className: "primary",
     onClick: onStart
-  }, "Ride to the celebrations"), /*#__PURE__*/React.createElement("p", {
-    className: "hint"
-  }, "Tap any pin on the map to jump to it")));
+  }, "Ride to the celebrations")));
 }
 
 /* ---------- Finale: venue, wishes, RSVP ---------- */
@@ -1642,6 +1969,9 @@ function App() {
   const facingRef = useRef(1);
   const busy = useRef(false);
   const bobTween = useRef(null);
+  const driveTween = useRef(null);
+  const arriveTimer = useRef(0);
+  const skipped = useRef(false);
   const cam = useRef({
     r: 0.3
   });
@@ -1783,19 +2113,53 @@ function App() {
         duration: 0.6,
         ease: "expo.out"
       }, 0);
-      tl.fromTo(card.querySelectorAll("[data-in]"), {
-        y: 8,
-        opacity: 0,
-        filter: "blur(2px)"
+      tl.fromTo(card.querySelectorAll(".ca-t"), {
+        y: -5,
+        opacity: 0
       }, {
         y: 0,
         opacity: 1,
-        filter: "blur(0px)",
-        duration: 0.45,
-        stagger: 0.06,
-        ease: "expo.out",
-        clearProps: "filter"
+        duration: 0.5,
+        ease: "expo.out"
       }, 0.25);
+      tl.fromTo(card.querySelectorAll(".ca-b"), {
+        y: 6,
+        opacity: 0
+      }, {
+        y: 0,
+        opacity: 1,
+        duration: 0.5,
+        ease: "expo.out"
+      }, 0.32);
+      const [date, day, name, time, venue] = card.querySelectorAll("[data-in]");
+      tl.fromTo([date, day], {
+        x: -16,
+        opacity: 0
+      }, {
+        x: 0,
+        opacity: 1,
+        duration: 0.4,
+        ease: "expo.out"
+      }, 0.55);
+      tl.fromTo(name, {
+        x: -28,
+        opacity: 0
+      }, {
+        x: 0,
+        opacity: 1,
+        duration: 0.5,
+        ease: "expo.out"
+      }, 0.6);
+      tl.fromTo([time, venue], {
+        x: -12,
+        opacity: 0
+      }, {
+        x: 0,
+        opacity: 1,
+        duration: 0.4,
+        stagger: 0.05,
+        ease: "expo.out"
+      }, 0.68);
       tl.fromTo(el.querySelectorAll("[data-after]"), {
         y: 10,
         opacity: 0
@@ -1807,7 +2171,7 @@ function App() {
         ease: "expo.out"
       }, 0.3);
       const fx = FUNCS[stop].fx;
-      if (fx === "petals" || fx === "maayra") petals(fx === "maayra" ? 20 : 14, fx);
+      if (fx === "petals" || fx === "maayra") petals(fx === "maayra" ? 20 : 16, FUNCS[stop].scene);
     }
     if (phase === "finale" && finaleRef.current) {
       gsap.fromTo(finaleRef.current, {
@@ -1884,6 +2248,7 @@ function App() {
     });
   }
   function drive(to, cb) {
+    if (skipped.current) return;
     const from = lenRef.current;
     const dur = Math.min(3.6, Math.max(1.3, Math.abs(to - from) / 170));
     bobTween.current = gsap.to(refs.bob.current, {
@@ -1896,7 +2261,7 @@ function App() {
     const o = {
       len: from
     };
-    gsap.to(o, {
+    driveTween.current = gsap.to(o, {
       len: to,
       duration: dur,
       ease: "power2.inOut",
@@ -1911,6 +2276,7 @@ function App() {
     });
   }
   function arrive(i) {
+    if (skipped.current) return;
     const f = FUNCS[i];
     gsap.fromTo(refs.squash.current, {
       scaleY: 0.92,
@@ -1922,23 +2288,14 @@ function App() {
       duration: 0.6,
       ease: "elastic.out(1,0.5)"
     });
-    const pin = pinRefs.current[i];
-    if (pin) gsap.fromTo(pin, {
-      scale: 0.6,
-      transformOrigin: "50% 100%"
-    }, {
-      scale: 1,
-      duration: 0.7,
-      ease: "elastic.out(1,0.45)"
-    });
+    setVisited(v => v.includes(i) ? v : [...v, i]);
     burstAt(f.pin.x, f.pin.y - 28, f.dot);
     setCam(0.11);
-    setTimeout(() => {
-      setVisited(v => v.includes(i) ? v : [...v, i]);
+    arriveTimer.current = setTimeout(() => {
       setStop(i);
       setPhase("arrived");
       busy.current = false;
-    }, reduceMotion ? 0 : 450);
+    }, reduceMotion ? 0 : 850);
   }
   function goTo(i) {
     if (busy.current || !geo || phase === "cover") return;
@@ -1999,8 +2356,24 @@ function App() {
     });
   }
   function replay() {
+    skipped.current = false;
     setVisited([]);
     goTo(0);
+  }
+  function skip() {
+    if (!geo || skipped.current) return;
+    skipped.current = true; // in-flight timelines check this and stop before driving or opening a card
+    if (driveTween.current) driveTween.current.kill();
+    if (bobTween.current) bobTween.current.kill();
+    clearTimeout(arriveTimer.current);
+    hidePanels(() => {
+      setCam(0.3, true);
+      placeCar(geo.total);
+      setVisited(FUNCS.map((_, i) => i));
+      setStop(-2);
+      setPhase("finale");
+      busy.current = false;
+    });
   }
   const onPinKey = i => e => {
     if (e.key === "Enter" || e.key === " ") {
@@ -2027,10 +2400,6 @@ function App() {
     y: -150,
     width: 140,
     height: 113
-  })), /*#__PURE__*/React.createElement("clipPath", {
-    id: "medalClip"
-  }, /*#__PURE__*/React.createElement("circle", {
-    r: MEDAL_R - 4
   }))), MAP_ART.map(a => /*#__PURE__*/React.createElement("image", {
     key: a.src,
     href: a.src,
@@ -2090,24 +2459,28 @@ function App() {
     const b = labelBox(fn);
     const done = visited.includes(i);
     const active = stop === i && phase === "arrived";
-    const mx = fn.pin.x + fn.side * MEDAL_DX;
-    const hitL = Math.min(b.x, mx - MEDAL_R, fn.pin.x - 16),
-      hitR = Math.max(b.x + b.w, mx + MEDAL_R, fn.pin.x + 16);
+    const mx = fn.pin.x + fn.side * VIG_DX;
+    const hitL = Math.min(b.x, mx - VIG_HW, fn.pin.x - 16),
+      hitR = Math.max(b.x + b.w, mx + VIG_HW, fn.pin.x + 16),
+      hitT = fn.pin.y + VIG_DY - VIG_H;
     return /*#__PURE__*/React.createElement("g", {
       key: fn.name,
-      className: "pin",
+      className: `pin${done ? "" : " unseen"}`,
       role: "button",
-      tabIndex: phase === "cover" ? -1 : 0,
+      tabIndex: phase === "cover" || !done ? -1 : 0,
+      "aria-hidden": !done,
       "aria-label": `Go to ${fn.name}, ${fn.short}, ${fn.t}`,
       onClick: () => goTo(i),
       onKeyDown: onPinKey(i)
     }, /*#__PURE__*/React.createElement("rect", {
       x: hitL - 4,
-      y: fn.pin.y + MEDAL_DY - MEDAL_R - 4,
+      y: hitT,
       width: hitR - hitL + 8,
-      height: b.y + b.h + 4 - (fn.pin.y + MEDAL_DY - MEDAL_R - 4),
+      height: b.y + b.h + 4 - hitT,
       fill: "transparent"
-    }), /*#__PURE__*/React.createElement("rect", {
+    }), /*#__PURE__*/React.createElement("g", {
+      className: "rv rv-label"
+    }, /*#__PURE__*/React.createElement("rect", {
       className: "plabel",
       x: b.x,
       y: b.y,
@@ -2125,9 +2498,20 @@ function App() {
       x: b.x + 12,
       y: b.y + 37,
       className: "svgSub"
-    }, fn.short, " \xB7 ", fn.t), /*#__PURE__*/React.createElement("g", {
+    }, fn.short, " \xB7 ", fn.t)), /*#__PURE__*/React.createElement("g", {
       ref: el => pinRefs.current[i] = el,
       transform: `translate(${fn.pin.x},${fn.pin.y})`
+    }, /*#__PURE__*/React.createElement("g", {
+      className: "rv rv-scene"
+    }, /*#__PURE__*/React.createElement("g", {
+      className: "vig",
+      "aria-hidden": "true",
+      transform: `translate(${fn.side * VIG_DX},${VIG_DY})`,
+      dangerouslySetInnerHTML: {
+        __html: VIGNETTES[fn.scene]
+      }
+    })), /*#__PURE__*/React.createElement("g", {
+      className: "rv rv-pin"
     }, /*#__PURE__*/React.createElement("ellipse", {
       cx: 0,
       cy: 0,
@@ -2135,27 +2519,7 @@ function App() {
       ry: 2.2,
       fill: "#3b3920",
       opacity: 0.18
-    }), /*#__PURE__*/React.createElement("g", {
-      transform: `translate(${fn.side * MEDAL_DX},${MEDAL_DY})`
-    }, /*#__PURE__*/React.createElement("circle", {
-      r: MEDAL_R,
-      fill: "#fffaf0",
-      stroke: done ? fn.dot : "#d9c49a",
-      strokeWidth: 1.4
-    }), /*#__PURE__*/React.createElement("image", {
-      href: fn.medal,
-      x: 4 - MEDAL_R,
-      y: 4 - MEDAL_R,
-      width: (MEDAL_R - 4) * 2,
-      height: (MEDAL_R - 4) * 2,
-      clipPath: "url(#medalClip)",
-      preserveAspectRatio: "xMidYMid slice"
-    }), /*#__PURE__*/React.createElement("circle", {
-      r: MEDAL_R - 4,
-      fill: "none",
-      stroke: "#a6824f",
-      strokeWidth: 1.2
-    })), active && /*#__PURE__*/React.createElement("circle", {
+    }), active && /*#__PURE__*/React.createElement("circle", {
       cx: 0,
       cy: -29,
       r: 18,
@@ -2178,7 +2542,7 @@ function App() {
       y: -24.5,
       textAnchor: "middle",
       className: "pinNum"
-    }, i + 1)));
+    }, i + 1))));
   }), /*#__PURE__*/React.createElement("g", {
     ref: burstRef,
     pointerEvents: "none"
@@ -2204,16 +2568,22 @@ function App() {
       opacity: t === "morning" ? 1 : 0
     }
   })), phase !== "cover" && phase !== "finale" && /*#__PURE__*/React.createElement("header", {
-    className: "hud"
-  }, /*#__PURE__*/React.createElement("span", {
+    className: `hud${phase === "arrived" ? " bare" : ""}`
+  }, phase !== "arrived" && /*#__PURE__*/React.createElement("span", {
     className: "mono"
   }, /*#__PURE__*/React.createElement("b", null, "Vinamra"), " ", /*#__PURE__*/React.createElement("i", null, "&"), " ", /*#__PURE__*/React.createElement("b", null, "Shreya")), /*#__PURE__*/React.createElement("span", {
+    className: "hudR"
+  }, phase !== "arrived" && /*#__PURE__*/React.createElement("span", {
     className: "dots",
     "aria-label": `${visited.length} of ${FUNCS.length} celebrations visited`
   }, FUNCS.map((fn, i) => /*#__PURE__*/React.createElement("span", {
     key: i,
     className: `d ${visited.includes(i) ? "on" : ""} ${stop === i ? "cur" : ""}`
-  })))), phase === "intro" && /*#__PURE__*/React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("button", {
+    className: "skip",
+    onClick: skip,
+    "aria-label": "Skip to the venue and RSVP"
+  }, "Skip"))), phase === "intro" && /*#__PURE__*/React.createElement("div", {
     className: "sheetWrap"
   }, /*#__PURE__*/React.createElement("div", {
     ref: sheetRef,

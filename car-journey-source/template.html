@@ -46,17 +46,32 @@ button{font-family:var(--f-text)}
 .pinNum{fill:var(--ink);font:700 13px var(--f-display)}
 .pin{cursor:pointer;outline:none}
 .pin:focus-visible .plabel{stroke:var(--ink);stroke-width:2}
+.vig .flame,.cardArt .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(.92,.9) skewX(-4deg)}to{transform:scale(1.04,1.08) skewX(4deg)}}
+.pin .rv{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .55s var(--ease-out)}
+.pin .rv-scene{transition-delay:.12s}
+.pin .rv-label{transition-delay:.24s}
+.pin.unseen{pointer-events:none}
+.pin.unseen .rv{opacity:0;transition:none}
+.pin.unseen .rv-pin{transform:translateY(-16px)}
+.pin.unseen .rv-scene{transform:scale(.6)}
+.pin.unseen .rv-label{transform:translateY(10px)}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.8);opacity:0}}
 
 /* HUD */
-.hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+.hud{position:fixed;top:0;left:0;right:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:linear-gradient(180deg,rgba(251,245,229,.96),rgba(251,245,229,.75) 65%,rgba(251,245,229,0));pointer-events:none}
 .mono{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
 .mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:18px}
 .dots{display:flex;gap:6px}
+.hud.bare{background:none;justify-content:flex-end}
+.hudR{display:flex;align-items:center;gap:12px}
+.skip{pointer-events:auto;font-weight:700;font-size:16px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;
+  transition:transform 160ms var(--ease-out)}
+.skip:active{transform:scale(.97)}
 .dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background-color .25s ease,transform .35s var(--ease-out)}
 .dots .d.on{background:var(--gold)}
 .dots .d.cur{transform:scale(1.35)}
@@ -68,7 +83,6 @@ button{font-family:var(--f-text)}
 .name.couple{font-weight:700;font-size:clamp(25px,7.6vw,30px)}
 .name.sm{font-weight:700;font-size:17px}
 .and{font-family:var(--f-text);font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;font-size:13px;font-weight:700;color:var(--gold-ink);margin:4px 0}
-.hint{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16.5px}
 button.primary{flex:1;font-weight:700;font-size:18px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.ghost{font-weight:600;font-size:17px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.primary,button.ghost,.rs-opt,.rs-step,.rs-all,.wa-btn,.rs-send,.mapbtn{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
@@ -93,9 +107,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .c1 .w{display:inline-block;animation:word 1s ease both;white-space:pre}
 @keyframes word{from{opacity:0;filter:blur(2px);transform:translateY(1.5cqw)}to{opacity:1;filter:none;transform:none}}
 .tapcue{bottom:4%;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-text);font-style:italic;font-weight:700;color:var(--ink);font-size:max(16px,4.6cqw);
-  background:rgba(254,250,238,.92);border:1px solid var(--gold-light);border-radius:999px;padding:.35em 1.1em .45em;box-shadow:0 4px 14px -6px var(--shadow)}
+  padding:.35em 1.1em .45em}
 .tapcue i{display:inline-block;vertical-align:middle;width:7px;height:7px;border-radius:50%;background:var(--gold);margin:0 .55em .12em 0;animation:dot 1.8s ease-in-out infinite}
-.tapcue{text-shadow:0 0 6px #fefaee,0 0 12px #fefaee}
+.tapcue{text-shadow:0 0 3px #fefaee,0 0 8px #fefaee,0 0 14px #fefaee,0 0 22px #fefaee}
 @keyframes dot{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.5);opacity:.45}}
 
 /* invitation sheet */
@@ -136,38 +150,38 @@ canvas.fx{width:100%;height:100%}
   animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
 @keyframes puffIn{to{opacity:1}}
 @keyframes drift{from{transform:translate3d(-7%,5%,0) scale(.9)}to{transform:translate3d(7%,-6%,0) scale(1.15)}}
-.wisp{position:absolute;bottom:-14vmin;width:44vmin;height:44vmin;margin-left:-22vmin;border-radius:50%;
-  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;animation:rise var(--t) ease-out var(--d) infinite}
-@keyframes rise{0%{transform:translate3d(0,10%,0) scale(.7);opacity:0}30%{opacity:.85}100%{transform:translate3d(var(--dx),-150%,0) scale(1.4);opacity:0}}
+.plume{position:absolute;bottom:calc(var(--s) / -2);width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;animation:billow var(--t) linear var(--d) infinite}
+.fx-front .plume{--o:.6}
+@keyframes billow{0%{transform:translate3d(0,0,0) scale(.35);opacity:0}10%{opacity:var(--o,.95)}100%{transform:translate3d(var(--dx),var(--dy),0) scale(var(--g));opacity:0}}
 .stopTag{margin:0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:17px;font-variant-numeric:tabular-nums}
 
 /* function card, from the invite */
 .fn{position:relative;width:100%;aspect-ratio:9/16;border-radius:3.2cqw;overflow:hidden;background:var(--page);
   container-type:inline-size;box-shadow:0 1px 2px var(--shadow),0 18px 36px -14px rgba(78,66,30,.35);text-align:center}
 .fn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.fn .col{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
+.fn .col{position:absolute;left:10%;width:80%;top:47%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
 .fn .fname{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:max(22px,9.4cqw);line-height:1.05;text-wrap:balance;margin:1cqw 0}
 .fn .fdate{font-family:var(--f-display);font-weight:700;color:var(--gold-ink);font-size:max(22px,9cqw);line-height:1}
 .fn .fdate sup{font-size:.55em;vertical-align:.55em;margin-left:.05em}
 .fn .fday{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;font-size:max(11.5px,4.2cqw);margin-top:-1cqw}
 .fn .ftime{font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:max(15px,5.8cqw);line-height:1.15}
 .fn .fvenue{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--ink-soft);font-size:max(14.5px,5.4cqw);line-height:1.25;text-wrap:balance}
-.f1 .col{left:3%;width:55%;top:20%}
-.f2 .col{left:8%;width:84%;top:34%}
-.f3 .col{left:37%;width:57%;top:16%}
-.f4 .col{left:37%;width:60%;top:16%}
-.f6 .col{left:5%;width:60%;top:24%}
-.f5 .col{left:14%;width:72%;top:30%}
-.fn .layer{position:absolute;inset:auto;height:auto;object-fit:contain;max-width:none}
-.fn .layer.bells{top:0;width:13%}
-.fn .layer.bells.l{left:6%}
-.fn .layer.bells.r{right:6%}
-.fn .layer.lotus{left:0;bottom:0;width:100%}
+.f2 .col{left:8%;width:84%;top:34%;transform:none}
+.f3{background:radial-gradient(130% 70% at 50% 0%,#2e3c72,#1b2449 60%,#141a38)}
+.fn.f3 .col{text-shadow:none}
+.f3 .fname{color:#fbf5e5}
+.f3 .fdate,.f3 .fday{color:#e3c46b}
+.f3 .ftime{color:#f3ead2}
+.f3 .fvenue{color:#d9cdb0}
 .f5 .fname{font-size:max(24px,11cqw)}
 .f5 .fday{font-size:max(12px,4.4cqw)}
-.f3 .fname{font-size:max(20px,8.4cqw)}
 .fn .col{text-shadow:0 0 8px rgba(254,250,238,.9),0 0 2px rgba(254,250,238,.9)}
 .fn img.feather{inset:auto;height:auto;object-fit:contain}
+.fn .cardArt{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cardArt text{font-family:var(--f-deva);font-weight:600}
+.cardArt .tw{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
 .fn img.feather.tl{top:0;left:0;width:40%}
 .fn img.feather.br{right:0;bottom:0;width:36%}
 
@@ -241,16 +255,21 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .petal{position:absolute;top:-40px;left:0;pointer-events:none;will-change:transform;animation:fall var(--t,7s) cubic-bezier(.35,.1,.6,1) var(--d,0s) forwards}
 .petal b{display:block;width:100%;height:100%;animation:sway var(--sw,2.2s) ease-in-out infinite alternate}
 .petal.rose b{border-radius:60% 60% 55% 55% / 70% 70% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#f39aa8 0%,#d9536d 55%,#a8304b 100%)}
-.petal.marigold b,.petal.mogra b{background-position:center;background-size:contain;background-repeat:no-repeat}
+.petal.marigold b,.petal.mogra b,.petal.hibiscus b{background-position:center;background-size:contain;background-repeat:no-repeat}
+.petal.confetti b{border-radius:1px;background:linear-gradient(90deg,#b08a3a,#f6dd8a 50%,#b08a3a)}
+.petal.confetti:nth-child(4n) b{background:linear-gradient(90deg,#b3123f,#e86a8a 50%,#b3123f)}
+.petal.rice b{border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe8,#f0cf5c)}
 .petal.lotus b{border-radius:50% 50% 50% 50% / 85% 85% 15% 15%;background:linear-gradient(180deg,#f7b9c8 0%,#fbd9e1 55%,#fff3ea 100%)}
 @keyframes fall{0%{transform:translate3d(0,0,0) rotate(var(--r0,0deg));opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx,0px),calc(100vh + 80px),0) rotate(var(--r1,360deg));opacity:0}}
 @keyframes sway{from{transform:translateX(calc(var(--sx,14px) * -1)) rotateX(0deg)}to{transform:translateX(var(--sx,14px)) rotateX(60deg)}}
 
 @media (prefers-reduced-motion:reduce){
-  .pulse,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
+  .pulse,.vig .flame,.cardArt .flame,.cardArt .tw,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
   .petal-sky{display:none}
   .puff{animation:puffIn .4s forwards}
-  .wisp{display:none}
+  .plume{display:none}
+  .pin .rv{transition:opacity .2s ease}
+  .pin.unseen .rv{transform:none}
 }
 </style>
 <div id="root"></div>
