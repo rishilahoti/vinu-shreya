@@ -424,6 +424,8 @@ html[lang="hi"] .name{line-height:1.32}
 html[lang="hi"] .fn .fname{line-height:1.25}
 html[lang="hi"] .fn .fdate{font-family:var(--f-deva);font-weight:600}
 html[lang="hi"] .cd .lbl{font-size:12px}
+html[lang="hi"] *{font-feature-settings:"lnum"!important} /* Cormorant's old-style 1 reads as a danda (।) beside Devanagari; forced because font: shorthands reset it */
+.shutHint{text-wrap:balance}
 .calwrap{display:flex;flex-direction:column;align-items:center;width:100%}
 button.datepill{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--f-text);line-height:1.3;min-height:40px;
   box-shadow:0 0 0 0 rgba(127,96,50,.3);transition:transform 160ms var(--ease-out)}
@@ -2213,7 +2215,10 @@ const HI = {
   "Back to Top": "ऊपर जाएँ",
   "Heaven Space Resort, Mhow‑Manpur Road, Indore": "हेवन स्पेस रिसॉर्ट, महू‑मानपुर रोड, इंदौर",
   "1–2 February 2027": "1–2 फ़रवरी 2027",
-  "Crafted with love for Vinamra & Shreya": "विनम्र एवं श्रेया के लिए प्रेम से रचा गया"
+  "Crafted with love for Vinamra & Shreya": "विनम्र एवं श्रेया के लिए प्रेम से रचा गया",
+  "Open in Google Maps": "गूगल मैप्स में खोलें",
+  "The drawing isn't to scale. Use Google Maps for live directions.": "यह नक्शा पैमाने पर नहीं है। लाइव रास्ते के लिए गूगल मैप्स देखें।",
+  "Share on WhatsApp": "व्हाट्सऐप पर शेयर करें"
 };
 const RM_STEPS_HI = ["<b>इंदौर</b> से राष्ट्रीय राजमार्ग&nbsp;52 पर आते हुए <b>यूपी बिहार रेस्टोरेंट</b> पार करें, फिर <b>परशुराम जन्मस्थली, 4&nbsp;कि.मी.</b> का हरा बोर्ड आएगा।", "हसलपुर रोड की ओर <b>बाईं ओर का निकास</b> लें और लेन बदलें।", "<b>हरि ओम किराना भंडार</b> पर दाएँ मुड़कर हसलपुर रोड पर आएँ।<small>यह रास्ता हाईवे के नीचे से जाता है।</small>", "अंडरपास के बाद बाएँ मुड़ें। <b>चौधरी आयरन वर्क</b> और फिर <b>इंडियन ऑयल पंप</b> आएगा, दोनों आपके दाईं ओर।", "पंप के ठीक बाद दाएँ मुड़कर <b>हेवन स्पेस रिसॉर्ट</b> में आएँ।"];
 const tnorm = s => s.replace(/\s+/g, " ").trim();
