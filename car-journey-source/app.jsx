@@ -3,7 +3,7 @@
    Placeholders: the couple and the car are drawn in code. To swap the couple
    per outfit, set `img` in LOOKS to a transparent waist-up PNG. */
 
-const { useState, useRef, useEffect, useLayoutEffect, useCallback } = React;
+const { useState, useRef, useEffect, useLayoutEffect, useCallback, useMemo } = React;
 
 const W = 400;
 const H = 2510;
@@ -21,6 +21,7 @@ const TEAMS = [
   ["bride", [["Madhav Ji Ladha", "87188 04645"], ["BalKrishna Ji Ladha", "98672 40136"]]]
 ];
 const VARMAALA_AT = "2027-02-02T13:00:00+05:30"; // Varmaala at 1 PM, confirmed
+const WEDDING_AT = "2027-02-02T00:00:00+05:30"; // the countdown ends at 12 AM on 2 Feb, as the user asked (Dec 4)
 
 /* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra). Venues from the user, Dec 2: Ganesh Pujan in two halls (bride side, groom side);
    Maayra on the groom side only; the Baraat goes from The Elegant Hall to The Golden Royal Hall. Baraat time and day still assumed. */
@@ -43,7 +44,6 @@ const NUM_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "e
 /* Invite art placed on the map (checked clear of the road and pin labels). */
 const MAP_ART = [
   { src: "img/c2-tl.jpg", x: 0, y: 0, w: 200, h: 108 },
-  { src: "img/c3-bells.jpg", x: 330, y: 0, w: 50, h: 154 },
   { src: "img/c8-tr.jpg", m: "T", x: 310, y: 530, w: 90, h: 196 },
   { src: "img/c4-tl.jpg", m: "T", x: 0, y: 810, w: 80, h: 158 },
   { src: "img/c2-br.jpg", m: "B", x: 260, y: 1090, w: 140, h: 150 },
@@ -295,6 +295,32 @@ const burst = (x, y, r, c1, c2, n, d) => `<g class='fw' style='animation-delay:$
 }).join("")}<circle cx='${x}' cy='${y}' r='.95' fill='#fff3c4'/></g>`;
 const flute = (x, y, a) => `<g transform='translate(${x},${y}) rotate(${a})'><path d='M-1.7,-12 H1.7 L1.15,-5 Q0,-3.9 -1.15,-5 Z' fill='#f6d98a' fill-opacity='.85' stroke='${GOLD}' stroke-width='.3'/><path d='M-1.45,-9.4 H1.45' stroke='#fff3c4' stroke-width='.3'/><path d='M0,-4.3 V0' stroke='${GOLD}' stroke-width='.45'/><ellipse cx='0' cy='0' rx='1.7' ry='.42' fill='${GOLD}'/><circle cx='-.4' cy='-7' r='.25' fill='#fff'/><circle cx='.5' cy='-8.4' r='.2' fill='#fff'/></g>`;
 const confetti = (pts, cs) => pts.map(([x, y, r], k) => `<rect x='${x}' y='${y}' width='1.5' height='.8' rx='.2' fill='${cs[k % cs.length]}' transform='rotate(${r} ${x} ${y})'/>`).join("");
+
+/* v13: the couple standing with hands folded in namaste, for the Reception stage. Reception looks: navy bandhgala, deep maroon lehenga. */
+const groomNamaste = (x, y, s) => `<g transform='translate(${x},${y}) scale(${s})'>
+<ellipse cx='-1.1' cy='-.35' rx='1.1' ry='.45' fill='#5b3b1e'/><ellipse cx='1.3' cy='-.35' rx='1.1' ry='.45' fill='#5b3b1e'/>
+<path d='M-1.9,-7 L-1.7,-.6 L-.4,-.6 L-.2,-7 Z M.2,-7 L.5,-.6 L1.9,-.6 L1.9,-7 Z' fill='#f3e3c0' stroke='#d9c49a' stroke-width='.2'/>
+<path d='M-2.5,-15.6 Q0,-16.6 2.5,-15.6 L3.1,-6.4 Q0,-5.6 -3.1,-6.4 Z' fill='#24306a' stroke='#e3c46b' stroke-width='.3'/>
+<path d='M0,-15.9 V-6' stroke='#e3c46b' stroke-width='.3'/>${[-14.2, -12.6, -11, -9.4, -7.8].map(v => `<circle cx='.45' cy='${v}' r='.24' fill='#f2c14e'/>`).join("")}
+<path d='M-1,-16.2 L0,-15.2 L1,-16.2' fill='none' stroke='#e3c46b' stroke-width='.35'/>
+<circle cx='0' cy='-17.8' r='1.75' fill='${SKIN}'/>
+<path d='M-1.95,-18.3 Q-2.1,-21.5 0,-21.4 Q2.2,-21.3 1.95,-18.3 Q0,-19.1 -1.95,-18.3 Z' fill='#8e1b3a'/><path d='M-1.9,-18.9 Q0,-19.7 1.9,-18.9' fill='none' stroke='#f2c14e' stroke-width='.3'/>
+<path d='M.7,-21.2 Q1.6,-23 .5,-24.1' fill='none' stroke='#fff3dc' stroke-width='.55' stroke-linecap='round'/><circle cx='.8' cy='-20.6' r='.38' fill='#f2c14e'/>
+<path d='M-1.6,-16.1 Q0,-12.8 1.6,-16.1' fill='none' stroke='#fff3dc' stroke-width='.5' stroke-dasharray='.45 .35'/>
+<path d='M2.3,-15.2 L3.1,-12.2 L.75,-12.9 M-2.3,-15.2 L-3.1,-12.2 L-.75,-12.9' fill='none' stroke='#2f3d80' stroke-width='1.05' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M0,-15.6 Q.85,-14.3 .62,-12.9 L-.62,-12.9 Q-.85,-14.3 0,-15.6 Z' fill='${SKIN}' stroke='#a8704a' stroke-width='.12'/></g>`;
+const brideNamaste = (x, y, s) => `<g transform='translate(${x},${y}) scale(${s})'>
+<path d='M-1.7,-10.2 Q-5.8,-4 -6.8,-.3 Q0,.8 6.8,-.3 Q5.8,-4 1.7,-10.2 Z' fill='#7a1e2c'/><path d='M-6.8,-.3 Q0,.8 6.8,-.3' fill='none' stroke='#f2c14e' stroke-width='.7'/>
+<path d='M-5.6,-2.6 Q0,-1.6 5.6,-2.6' fill='none' stroke='#e3c46b' stroke-width='.3'/>
+${[[-3.4, -3.6], [0, -4.4], [3.4, -3.6], [-1.6, -7], [1.6, -7]].map(([a, b]) => `<circle cx='${a}' cy='${b}' r='.3' fill='#f2c14e'/>`).join("")}
+<path d='M-1.5,-10.2 L-1.4,-15.4 Q0,-16.2 1.4,-15.4 L1.5,-10.2 Z' fill='#7a1e2c'/><path d='M-1.6,-10.3 H1.6' stroke='#f2c14e' stroke-width='.4'/>
+<circle cx='-1.35' cy='-17.3' r='.9' fill='#2b1a10'/><circle cx='0' cy='-17.6' r='1.65' fill='${SKIN}'/><circle cx='.75' cy='-18.9' r='.3' fill='#f2c14e'/>
+<path d='M-.9,-16.2 Q0,-14.8 .9,-16.2' fill='none' stroke='#f2c14e' stroke-width='.35'/>
+<path d='M.5,-19.15 Q-1,-20.2 -2.1,-18.4 Q-3.8,-14 -5,-7.6 Q-3,-8.6 -1.5,-12 Q-1,-15.2 -.7,-17 Q-.4,-18.4 .5,-19.15 Z' fill='#c9a24a' opacity='.95'/>
+<path d='M.5,-19.15 Q-1,-20.2 -2.1,-18.4 Q-3.8,-14 -5,-7.6' fill='none' stroke='#8e1b3a' stroke-width='.35'/>
+<path d='M1.4,-15 L2.3,-12.4 L.7,-12.9 M-1.4,-15 L-2.2,-12.4 L-.7,-12.9' fill='none' stroke='#7a1e2c' stroke-width='.95' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M0,-15.5 Q.8,-14.2 .58,-12.9 L-.58,-12.9 Q-.8,-14.2 0,-15.5 Z' fill='${SKIN}' stroke='#a8704a' stroke-width='.12'/></g>`;
+const coupleNamaste = (x, y, s) => brideNamaste(x - 6, y, s) + groomNamaste(x + 6, y, s);
 const CARD_ART = {
   /* Ganesh Pujan: a mango-leaf and marigold toran, Shubh and Labh, a rangoli with diyas */
   ganesh: FRAME + `<g class='ca-t'><path d='M5,7.2 H85' stroke='${GOLD}' stroke-width='.8'/>
@@ -356,7 +382,7 @@ ${gopi(13, 137, 0.9, "#7b2d8e", 1)}${gopi(24, 131.5, 0.8, "#1a9aa0", 1)}${gopi(5
 ${krishna(34, 141, 1.3)}${gopi(45, 141, 1.25, "#b3202e", -1, "#b3202e", "down")}
 ${gopi(17, 151.5, 1.05, "#d9536d", 1)}${gopi(58.5, 151.5, 1.05, "#2e8b57", -1)}</g>
 ${[[8, 112, 0.8], [30, 104, 0.6], [50, 108, 0.7]].map(([x, y, s]) => `<g class='tw'>${sparkle(x, y, s, "#e3c46b")}</g>`).join("")}</g>`,
-  /* Reception: fairy lights and a chandelier above; fireworks, glitter and a champagne toast below */
+  /* Reception: fairy lights and a chandelier above; below, the couple on a flower-arched stage with hands folded (v13, replaces the fireworks) */
   reception: FRAME + `<g class='ca-t'>${[[[5, 7], [25, 24], [45, 9]], [[45, 9], [65, 24], [85, 7]], [[5, 15], [45, 38], [85, 15]]].map(([a, c, b], s) => `<path d='${swag(a, c, b)}' fill='none' stroke='${GOLD}' stroke-width='.3'/>` + Array.from({
     length: s === 2 ? 13 : 7
   }, (_, k, arr) => {
@@ -367,17 +393,20 @@ ${[[8, 112, 0.8], [30, 104, 0.6], [50, 108, 0.7]].map(([x, y, s]) => `<g class='
 <path d='M36,19 Q45,25 54,19' fill='none' stroke='${GOLD}' stroke-width='.8'/><path d='M45,16.4 V24' stroke='${GOLD}' stroke-width='.8'/>
 ${[36, 40.5, 45, 49.5, 54].map((x, k) => `<path d='M${x},${19 + (k === 2 ? 5 : k % 2 ? 3 : 0)} l-.9,2 l.9,2.6 l.9,-2.6 Z' fill='#e9f2f5' stroke='#a9c3cc' stroke-width='.25'/>`).join("")}
 ${flame(36, 18.6, 0.36)}${flame(54, 18.6, 0.36)}${flame(45, 15.6, 0.36)}</g>
-<g class='ca-b'>${[[22, 158, 21, 118], [68, 158, 67, 115], [46, 158, 46, 131]].map(([a, b, c, d]) => `<path d='M${a},${b} Q${(a + c) / 2 + 3},${(b + d) / 2} ${c},${d + 3}' fill='none' stroke='#e3c46b' stroke-width='.35' stroke-dasharray='.6 1' opacity='.55'/>`).join("")}
-${burst(21, 115, 10.5, "#e3c46b", "#fff3c4", 14, 0)}${burst(67, 112, 12, "#e86a8a", "#ffd1dc", 16, 0.9)}${burst(46, 130, 8.5, "#7fd6d1", "#e9fbf9", 12, 1.7)}${burst(12, 133, 5.5, "#e3c46b", "#fff3c4", 10, 0.5)}${burst(79, 128, 6, "#f2c14e", "#ffe9a8", 10, 1.3)}
-${[[34, 103, 1], [57, 128, 0.8], [81, 101, 0.8], [9, 101, 0.7], [35, 138, 0.7], [62, 142, 0.6]].map(([x, y, s], k) => `<g class='tw' style='animation-delay:${(k * 0.4).toFixed(1)}s'>${sparkle(x, y, s, "#f1df9a")}</g>`).join("")}
-${Array.from({
-    length: 34
-  }, (_, k) => {
-    const x = 8 + (k * 37 % 74),
-      y = 138 + (k * 23 % 15);
-    return `<circle cx='${x}' cy='${y}' r='${(0.22 + (k % 3) * 0.12).toFixed(2)}' fill='${["#e3c46b", "#ffd1dc", "#fff3c4"][k % 3]}'/>`;
-  }).join("")}
-${flute(43.2, 153.4, -14)}${flute(46.8, 153.4, 14)}<g class='tw'>${sparkle(45, 139.6, 1.2, "#fff3c4")}</g></g>`,
+<g class='ca-b'><defs><radialGradient id='rcpGlow' cx='50%' cy='60%' r='50%'><stop offset='0' stop-color='#fff1c2' stop-opacity='.55'/><stop offset='.6' stop-color='#f3c96b' stop-opacity='.16'/><stop offset='1' stop-color='#f3c96b' stop-opacity='0'/></radialGradient></defs>
+<ellipse cx='45' cy='130' rx='28' ry='25' fill='url(#rcpGlow)'/>
+<path d='M24,147 V125 A21,21 0 0 1 66,125 V147' fill='none' stroke='#8e1b3a' stroke-width='3.2'/>
+<path d='M24,147 V125 A21,21 0 0 1 66,125 V147' fill='none' stroke='${GOLD}' stroke-width='.5'/>
+${Array.from({ length: 21 }, (_, k) => { const a = Math.PI * (1 - k / 20), x = 45 + Math.cos(a) * 21, y = 125 - Math.sin(a) * 21; return bloom(+x.toFixed(1), +y.toFixed(1), k % 2 ? 1.2 : 1.5, k % 3 === 1 ? "#d9536d" : "#e8771c", k % 3 === 1 ? "#f3a3b5" : "#f6a723"); }).join("")}
+${[126, 131, 136, 141].map(y => bloom(24, y, 1.4, "#e8771c", "#f6a723") + bloom(66, y, 1.4, "#e8771c", "#f6a723")).join("")}
+${[33, 39, 45, 51, 57].map((x, k) => `<path d='M${x},${(104.6 + Math.abs(k - 2) * 1.4).toFixed(1)} V${(110 + Math.abs(k - 2) * 2).toFixed(1)}' stroke='${GOLD}' stroke-width='.25' opacity='.8'/><g class='tw' style='animation-delay:${(k * .45).toFixed(2)}s'><circle cx='${x}' cy='${(110.8 + Math.abs(k - 2) * 2).toFixed(1)}' r='1.6' fill='#ffd36b' opacity='.3'/><circle cx='${x}' cy='${(110.8 + Math.abs(k - 2) * 2).toFixed(1)}' r='.75' fill='#ffe9a8'/></g>`).join("")}
+${coupleNamaste(45, 146.4, 1.58)}
+<path d='M13,146.2 H77 L81,149.6 H9 Z' fill='#8e1b3a'/><path d='M13,146.2 H77' stroke='#f2c14e' stroke-width='.5'/>
+<rect x='9' y='149.6' width='72' height='5.6' fill='#6e1424'/><path d='M9,149.6 H81' stroke='${GOLD}' stroke-width='.6'/>
+${Array.from({ length: 12 }, (_, k) => `<path d='M${(9 + k * 6).toFixed(1)},149.9 q3,3.2 6,0' fill='none' stroke='#f2c14e' stroke-width='.45'/><circle cx='${(12 + k * 6).toFixed(1)}' cy='152.9' r='.45' fill='#f2c14e'/>`).join("")}
+${[[17, 147.6], [24, 148.2], [31.5, 147.4], [58, 147.6], [65.5, 148.3], [73, 147.5]].map(([x, y], k) => `<ellipse cx='${x}' cy='${y}' rx='.9' ry='.45' fill='${k % 2 ? "#f3a3b5" : "#e8771c"}'/>`).join("")}
+${[[14.5, 146], [75.5, 146]].map(([x, y]) => `<path d='M${x - 2.4},${y} L${x - 1.6},${y - 6} H${x + 1.6} L${x + 2.4},${y} Z' fill='${GOLD}'/><path d='M${x - 2},${y - 6} Q${x},${y - 7.4} ${x + 2},${y - 6}' fill='#a8812f'/>` + bloom(x - 1.6, y - 8.2, 1.5, "#d9536d", "#f3a3b5") + bloom(x + 1.6, y - 8.4, 1.5, "#e8771c", "#f6a723") + bloom(x, y - 10.4, 1.7, "#fff3dc", "#f8e6c0") + `<path d='M${x - 3},${y - 9} q-1.4,-1 -1.2,-2.8 M${x + 3},${y - 9} q1.4,-1 1.2,-2.8' fill='none' stroke='#5f8a33' stroke-width='.6'/>`).join("")}
+${[[10, 104, .9], [80, 106, .8], [24, 104, .7], [66, 104, .7], [8, 128, .6], [82, 126, .6]].map(([x, y, s], k) => `<g class='tw' style='animation-delay:${(k * 0.4).toFixed(1)}s'>${sparkle(x, y, s, "#f1df9a")}</g>`).join("")}</g>`,
   /* Baraat: no bunting now; confetti overhead, and the dholi, the dancing guests and the decorated #VinamraKiBaraat car below */
   baraat: FRAME + `<g class='ca-t'>${confetti([[14, 12, 20], [24, 20, -30], [33, 9, 60], [41, 17, 10], [52, 11, -40], [61, 19, 35], [70, 10, -15], [78, 18, 50], [19, 28, -55], [47, 26, 25], [66, 29, -20], [10, 21, 70], [83, 27, 15], [29, 33, 40], [57, 34, -60]], ["#c2185b", "#f2b705", "#1a9aa0", "#e86a1c", "#7b2d8e"])}
 <g fill='${GOLD}'><ellipse cx='16' cy='40' rx='1.3' ry='.95' transform='rotate(-20 16 40)'/><path d='M17.1,39.7 V34.6 q1.6,1 2.2,2.8' fill='none' stroke='${GOLD}' stroke-width='.45'/><ellipse cx='72' cy='38' rx='1.3' ry='.95' transform='rotate(-20 72 38)'/><ellipse cx='75.3' cy='37' rx='1.3' ry='.95' transform='rotate(-20 75.3 37)'/><path d='M73.1,37.7 V32.6 H76.4 V36.7' fill='none' stroke='${GOLD}' stroke-width='.45'/></g></g>
@@ -441,7 +470,8 @@ ${[[28, 111, -20], [62, 112, 30], [25, 117, 60], [58, 117, -40], [24, 128, 10], 
 function labelBox(f) {
   // Sized for 14px bold labels; widths are checked against the real text in testing.
   const sub = `${f.short} · ${f.t}`;
-  const w = Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
+  const hs = `${tx(f.short)} · ${tx(f.t)}`;
+  const w = LANG === "hi" ? Math.round(Math.max(textW(tx(f.name), 9 * f.name.length), textW(hs, 7 * hs.length))) + 28 : Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
   const x = f.side > 0 ? f.pin.x - 22 : f.pin.x + 22 - w;
   return { x, y: f.pin.y + 10, w, h: 46 };
 }
@@ -505,6 +535,7 @@ const LOOKS = [{
   bride: { dress: "#f6c636", border: "#e0561f", drape: "shoulder", dupatta: "#ee7a2b", edge: "#c8a04a", hair: "bun", gajra: true, jewel: "light" }
 }, {
   img: null,
+  groomOnly: true, // Maayra is on the groom's side only, so the bride steps out from Ganesh Pujan to Maayra (Dec 4)
   groom: { top: "#1f6b4f", kind: "sherwani", trim: "#e3a531", head: "safa", safa: "#b3202e", stripes: "#f2b705" },
   bride: { dress: "#b3202e", border: "#e3a531", pattern: "bandhani", drape: "veil", dupatta: "#e3a531", edge: "#b3202e", veilDots: "#b3202e", hair: "bun", jewel: "borla" }
 }, {
@@ -801,6 +832,184 @@ const RM_STEPS = [
   "Turn left after the underpass. Pass <b>Chaudhary Iron Work</b>, then the <b>Indian Oil pump</b>, both on your right.",
   "Turn right into <b>Heaven Space Resort</b>, just after the pump."
 ];
+
+/* ---------- Hindi / English (v13). English is the default. Hindi swaps each piece of copy in place from this list,
+   so the React tree stays in English and switching back restores every line. Names are in Devanagari transliteration. ---------- */
+let LANG = "en";
+const HI = {"Heaven Space Resort": "हेवन स्पेस रिसॉर्ट", "Ganesh Pujan": "गणेश पूजन", "Maayra": "मायरा", "Raas Leela": "रास लीला", "Reception": "रिसेप्शन", "Baraat": "बारात", "Varmaala & Phere": "वरमाला एवं फेरे", "Mon 1 Feb": "सोम, 1 फ़रवरी", "Tue 2 Feb": "मंगल, 2 फ़रवरी", "8:00 AM": "सुबह 8 बजे", "10:00 AM": "सुबह 10 बजे", "2:00 PM": "दोपहर 2 बजे", "8:00 PM": "रात 8 बजे", "1:00 PM": "दोपहर 1 बजे", "8:00 AM onwards": "सुबह 8 बजे से", "10:00 AM onwards": "सुबह 10 बजे से", "2:00 PM onwards": "दोपहर 2 बजे से", "8:00 PM onwards": "रात 8 बजे से", "1:00 PM onwards": "दोपहर 1 बजे से", "st": "", "nd": "", "Feb 2027, Monday": "फ़रवरी 2027, सोमवार", "Feb 2027, Tuesday": "फ़रवरी 2027, मंगलवार", "at": "स्थल:", "from": "प्रस्थान:", "to": "आगमन:", "The Golden Royal": "द गोल्डन रॉयल", "The Elegant": "द एलिगेंट", "Hall": "हॉल", "The Golden Royal Hall": "द गोल्डन रॉयल हॉल", "The Elegant Hall": "द एलिगेंट हॉल", "The Heritage Lawn": "द हेरिटेज लॉन", "The Party Lawn": "द पार्टी लॉन", "The Lotus": "द लोटस", "(Bride)": "(वधू)", "(Groom)": "(वर)", "Venue to be shared soon": "स्थल जल्द बताया जाएगा", "Tap to begin the journey": "यात्रा शुरू करने के लिए टैप करें", "Vinamra": "विनम्र", "Shreya": "श्रेया", "Skip": "छोड़ें", "Wedding Invitation": "विवाह निमंत्रण", "Shri Nilesh Rathi & Smt. Krishna Rathi": "श्री नीलेश राठी एवं श्रीमती कृष्णा राठी", "request your presence at the wedding of": "सादर आमंत्रित करते हैं शुभ विवाह में", "Vinamra Rathi": "विनम्र राठी", "and": "एवं", "Shreya Ladha": "श्रेया लड्ढा", "Shri Madhav Ladha & Smt. Meena Ladha": "श्री माधव लड्ढा एवं श्रीमती मीना लड्ढा", "1st & 2nd Feb 2027, Mon & Tue": "1 एवं 2 फ़रवरी 2027, सोम एवं मंगल", "Mhow-Manpur Road, Indore": "महू-मानपुर रोड, इंदौर", "Mhow-Manpur Road,": "महू-मानपुर रोड,", "Indore": "इंदौर", "With the blessings of": "शुभ आशीर्वाद", "Lt. Shri Govind Narayan Rathi": "स्व. श्री गोविंद नारायण राठी", "Smt. Shashi Bala Rathi": "श्रीमती शशि बाला राठी", "Shri Gopal Ji Ladha": "श्री गोपाल जी लड्ढा", "Smt. Sarla Devi Ladha": "श्रीमती सरला देवी लड्ढा", "Scroll up to read more": "और पढ़ने के लिए ऊपर स्क्रॉल करें", "Ride to the celebrations": "उत्सवों की ओर चलें", "Tap to add to your calendar": "कैलेंडर में जोड़ने के लिए टैप करें", "Adds all six celebrations with their times.": "सभी छह उत्सव समय के साथ जुड़ जाएँगे।", "Next:": "आगे:", "Back": "पीछे", "Drive to the venue": "विवाह स्थल की ओर चलें", "You have arrived": "आप पहुँच गए हैं", "tap here to open": "खोलने के लिए यहाँ टैप करें", "How to reach": "कैसे पहुँचें", "Finding Heaven Space": "हेवन स्पेस तक का रास्ता", "Coming from Indore on NH 52, follow the little car.": "इंदौर से राष्ट्रीय राजमार्ग 52 पर आते हुए, छोटी कार के पीछे चलें।", "Hasalpur Rd": "हसलपुर रोड", "underpass": "अंडरपास", "exit left,": "बाएँ निकलें,", "change lanes": "लेन बदलें", "Janapav Kuti": "जानापाव कुटी", "From Indore": "इंदौर से", "towards Manpur": "मानपुर की ओर", "Parshuram Janmasthali": "परशुराम जन्मस्थली", "4 km": "4 कि.मी.", "not to scale": "पैमाने पर नहीं", "UP Bihar": "यूपी बिहार", "restaurant": "रेस्टोरेंट", "Hari Om Kirana": "हरि ओम किराना", "turn right here": "यहाँ दाएँ मुड़ें", "Chaudhary Iron Work": "चौधरी आयरन वर्क", "on your right": "आपके दाईं ओर", "Indian Oil pump": "इंडियन ऑयल पंप", "you've arrived": "आप पहुँच गए", "Hi we need to change": "हमें यहाँ से", "lane from here": "लेन बदलनी है", "Turn by turn": "रास्ते के निर्देश", "Scroll for more": "और देखने के लिए स्क्रॉल करें", "Counting down": "उलटी गिनती", "D": "दिन", "H": "घंटे", "M": "मिनट", "S": "सेकंड", "The wedding day is here": "शादी का दिन आ गया", "Pre-wedding Shoot": "प्री-वेडिंग शूट", "A few moments from before the big day": "बड़े दिन से पहले के कुछ पल", "Photo": "फ़ोटो", "to be added": "जल्द जोड़ी जाएगी", "Pre-wedding photo to be added": "प्री-वेडिंग फ़ोटो जल्द जोड़ी जाएगी", "Swipe sideways · tap a photo to open it": "बगल में स्वाइप करें · खोलने के लिए फ़ोटो पर टैप करें", "For": "प्रिय", "Send Your Wishes": "अपनी शुभकामनाएँ भेजें", "Your name": "आपका नाम", "Your message": "आपका संदेश", "Write a message for the couple": "नव-दंपति के लिए संदेश लिखें", "Send to": "भेजें:", "Add your name and a message to send it.": "भेजने के लिए अपना नाम और संदेश लिखें।", "Your gracious presence will make our celebration truly special": "आपकी गरिमामयी उपस्थिति हमारे उत्सव को और भी ख़ास बना देगी", "RSVP": "कृपया सूचित करें", "Full name": "पूरा नाम", "Will you be there?": "क्या आप आएँगे?", "Joyfully attending": "ज़रूर आएँगे", "Regretfully declining": "खेद है, नहीं आ पाएँगे", "Guests, including you": "मेहमान, आपको मिलाकर", "Just you": "केवल आप", "Which ceremonies?": "किन रस्मों में आएँगे?", "All": "सभी", "six": "छह", "Mon": "सोम", "Tue": "मंगल", "A note for us (optional)": "हमारे लिए संदेश (वैकल्पिक)", "Food preferences, travel plans, anything at all": "खान-पान की पसंद, यात्रा योजना, कुछ भी", "Submit": "भेजें", "Sending…": "भेजा जा रहा है…", "That didn't go through.": "यह नहीं जा सका।", "Your reply goes straight to the family.": "आपका जवाब सीधे परिवार तक पहुँचेगा।", "Add your name and pick a ceremony to reply.": "जवाब देने के लिए अपना नाम लिखें और कोई रस्म चुनें।", "Add your name to reply.": "जवाब देने के लिए अपना नाम लिखें।", "Or call us": "या हमें फ़ोन करें", "Team": "", "Groom": "वर पक्ष", "Bride": "वधू पक्ष", "Nilesh Ji Rathi": "नीलेश जी राठी", "Nitin Ji Rathi": "नितिन जी राठी", "Madhav Ji Ladha": "माधव जी लड्ढा", "BalKrishna Ji Ladha": "बालकृष्ण जी लड्ढा", "Replay the journey": "यात्रा दोबारा देखें", "We can't wait to celebrate love, laughter and memories to keep with our dear family and friends.": "अपने प्रिय परिवार और मित्रों के साथ प्रेम, हँसी और यादगार पलों का उत्सव मनाने की हमें प्रतीक्षा है।", "With warm regards from the Rathi & Ladha families": "राठी एवं लड्ढा परिवार की ओर से सप्रेम अभिवादन", "Copy Invitation Link": "निमंत्रण लिंक कॉपी करें", "Link copied": "लिंक कॉपी हो गया", "Back to Top": "ऊपर जाएँ", "Heaven Space Resort, Mhow‑Manpur Road, Indore": "हेवन स्पेस रिसॉर्ट, महू‑मानपुर रोड, इंदौर", "1–2 February 2027": "1–2 फ़रवरी 2027", "Crafted with love for Vinamra & Shreya": "विनम्र एवं श्रेया के लिए प्रेम से रचा गया"};
+const RM_STEPS_HI = ["<b>इंदौर</b> से राष्ट्रीय राजमार्ग&nbsp;52 पर आते हुए <b>यूपी बिहार रेस्टोरेंट</b> पार करें, फिर <b>परशुराम जन्मस्थली, 4&nbsp;कि.मी.</b> का हरा बोर्ड आएगा।", "हसलपुर रोड की ओर <b>बाईं ओर का निकास</b> लें और लेन बदलें।", "<b>हरि ओम किराना भंडार</b> पर दाएँ मुड़कर हसलपुर रोड पर आएँ।<small>यह रास्ता हाईवे के नीचे से जाता है।</small>", "अंडरपास के बाद बाएँ मुड़ें। <b>चौधरी आयरन वर्क</b> और फिर <b>इंडियन ऑयल पंप</b> आएगा, दोनों आपके दाईं ओर।", "पंप के ठीक बाद दाएँ मुड़कर <b>हेवन स्पेस रिसॉर्ट</b> में आएँ।"];
+const tnorm = s => s.replace(/\s+/g, " ").trim();
+const tx = s => LANG === "hi" && HI[tnorm(s)] != null ? HI[tnorm(s)] : s;
+const i18n = { map: new WeakMap(), live: new Set(), ph: new Set(), keep: new WeakMap() };
+const DEVA = /[\u0900-\u097F]/, LATIN = /[A-Za-z]/;
+function trText(n) {
+  const v = n.nodeValue, rec = i18n.map.get(n);
+  if (rec && v === rec.hi) return;
+  if (i18n.keep.has(n) && v === i18n.keep.get(n)) return;
+  if (n.parentNode && n.parentNode.closest && n.parentNode.closest("[data-noi18n]")) return;
+  const k = tnorm(v);
+  const hi = k ? HI[k] : null;
+  if (hi == null) { if (rec) i18n.map.delete(n); return; }
+  const lead = v.match(/^\s*/)[0], trail = v.match(/\s*$/)[0];
+  const out = hi === "" ? (lead || trail ? " " : "") : lead + hi + trail;
+  i18n.map.set(n, { en: v, hi: out });
+  i18n.live.add(n);
+  if (v !== out) n.nodeValue = out;
+}
+function trPh(el) {
+  const cur = el.getAttribute("placeholder");
+  if (el.__phHi && cur === el.__phHi) return;
+  const hi = HI[tnorm(cur || "")];
+  if (hi == null) return;
+  el.__phEn = cur; el.__phHi = hi; i18n.ph.add(el);
+  el.setAttribute("placeholder", hi);
+}
+function trTree(node) {
+  if (node.nodeType === 3) return trText(node);
+  if (node.nodeType !== 1) return;
+  if (node.hasAttribute && node.hasAttribute("placeholder")) trPh(node);
+  const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  let t;
+  while (t = w.nextNode()) trText(t);
+  node.querySelectorAll("[placeholder]").forEach(trPh);
+}
+/* the line a text node sits on: its nearest block (or SVG text) ancestor */
+function lineOf(n) {
+  let e = n.parentNode;
+  while (e && e.nodeType === 1) {
+    if (e.namespaceURI === "http://www.w3.org/2000/svg") { if (e.tagName === "text") return e; }
+    else if (getComputedStyle(e).display !== "inline") return e;
+    e = e.parentNode;
+  }
+  return null;
+}
+function unmix(scope) {
+  if (LANG !== "hi" || !scope) return;
+  const lines = new Set();
+  const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  let t;
+  while (t = w.nextNode()) if (i18n.map.has(t)) { const l = lineOf(t); if (l && !l.closest("[data-noi18n]")) lines.add(l); }
+  lines.forEach(l => {
+    const s = l.textContent;
+    if (!DEVA.test(s) || !LATIN.test(s)) return;
+    const w2 = document.createTreeWalker(l, NodeFilter.SHOW_TEXT);
+    let u;
+    while (u = w2.nextNode()) {
+      const r = i18n.map.get(u);
+      if (!r) continue;
+      i18n.map.delete(u); i18n.live.delete(u);
+      i18n.keep.set(u, r.en);
+      if (u.nodeValue !== r.en) u.nodeValue = r.en;
+    }
+  });
+}
+let unmixQ = false;
+function unmixSoon() {
+  if (unmixQ) return;
+  unmixQ = true;
+  Promise.resolve().then(() => { unmixQ = false; unmix(document.getElementById("root")); });
+}
+function applyLang(lang) {
+  LANG = lang;
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
+  const root = document.getElementById("root");
+  i18n.keep = new WeakMap();
+  if (lang === "hi") { trTree(root); unmix(root); return; }
+  i18n.live.forEach(n => { const r = i18n.map.get(n); if (r && n.isConnected && n.nodeValue === r.hi) n.nodeValue = r.en; i18n.map.delete(n); });
+  i18n.live.clear();
+  i18n.ph.forEach(el => { if (el.getAttribute("placeholder") === el.__phHi) el.setAttribute("placeholder", el.__phEn); el.__phHi = null; });
+  i18n.ph.clear();
+}
+// copy that React (or a drawing) adds while Hindi is on gets swapped before it paints
+new MutationObserver(recs => {
+  if (LANG !== "hi") return;
+  for (const r of recs) {
+    if (r.type === "characterData") trText(r.target);
+    else if (r.type === "attributes") trPh(r.target);
+    else r.addedNodes.forEach(trTree);
+  }
+  unmixSoon();
+}).observe(document.getElementById("root"), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder"] });
+let measureCtx = null;
+function textW(s, fallback) {
+  try {
+    measureCtx = measureCtx || document.createElement("canvas").getContext("2d");
+    measureCtx.font = "700 14px 'Noto Serif Devanagari', 'Cinzel Decorative', serif";
+    return measureCtx.measureText(s).width;
+  } catch (e) {
+    return fallback;
+  }
+}
+function LangSwitch({ lang, setLang, float }) {
+  return h("div", { className: "lang" + (float ? " float" : ""), role: "group", "aria-label": "Language / भाषा", "data-noi18n": true },
+    h("svg", { className: "globe", viewBox: "0 0 24 24", "aria-hidden": "true" },
+      h("circle", { cx: 12, cy: 12, r: 9, fill: "none", stroke: "currentColor", strokeWidth: 1.6 }),
+      h("path", { d: "M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinejoin: "round" })),
+    h("button", { type: "button", "aria-pressed": lang === "en", lang: "en", onClick: () => setLang("en") }, "English"),
+    h("button", { type: "button", className: "hi", "aria-pressed": lang === "hi", lang: "hi", onClick: () => setLang("hi") }, "हिंदी"));
+}
+
+/* ---------- Add to calendar from the date pill (v13) ---------- */
+const CAL_PAD = n => String(n).padStart(2, "0");
+const calStamp = ms => { const d = new Date(ms); return "" + d.getUTCFullYear() + CAL_PAD(d.getUTCMonth() + 1) + CAL_PAD(d.getUTCDate()) + "T" + CAL_PAD(d.getUTCHours()) + CAL_PAD(d.getUTCMinutes()) + "00Z"; };
+const CAL_HOURS = [2, 2, 3, 3, 3, 4]; // the invite gives start times only, so each entry gets a set length
+function fnStart(f) {
+  const m = f.t.match(/(\d+):(\d+)\s*(AM|PM)/);
+  const hh = +m[1] % 12 + (m[3] === "PM" ? 12 : 0);
+  return Date.parse(`2027-02-${CAL_PAD(+f.d)}T${CAL_PAD(hh)}:${m[2]}:00+05:30`);
+}
+function icsText() {
+  const esc = s => s.replace(/[\\;,]/g, c => "\\" + c);
+  const ev = FUNCS.map((f, k) => {
+    const s = fnStart(f);
+    const where = (f.venues || []).map(v => v.n).join(" / ");
+    return ["BEGIN:VEVENT", "UID:vinamra-shreya-" + k + "@wedding-invite", "DTSTAMP:" + calStamp(Date.UTC(2026, 11, 1)), "DTSTART:" + calStamp(s),
+      "DTEND:" + calStamp(s + (CAL_HOURS[k] || 2) * 36e5), "SUMMARY:" + esc(f.name + " · Vinamra & Shreya"),
+      "LOCATION:" + esc((where ? where + ", " : "") + VENUE + ", " + ADDRESS), "END:VEVENT"].join("\r\n");
+  });
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vinamra and Shreya//Wedding invite//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...ev, "END:VCALENDAR"].join("\r\n");
+}
+function gcalUrl() {
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Vinamra & Shreya's Wedding") +
+    "&dates=20270201/20270203&ctz=Asia/Kolkata&location=" + encodeURIComponent(VENUE + ", " + ADDRESS) +
+    "&details=" + encodeURIComponent(FUNCS.map(f => f.short + ", " + f.t + ": " + f.name).join("\n"));
+}
+function CalAdd() {
+  const [open, setOpen] = useState(false);
+  const icsUrl = useMemo(() => {
+    try { return URL.createObjectURL(new Blob([icsText()], { type: "text/calendar;charset=utf-8" })); }
+    catch (e) { return "data:text/calendar;charset=utf-8," + encodeURIComponent(icsText()); }
+  }, []);
+  const ico = h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" },
+    h("rect", { x: 3.5, y: 5, width: 17, height: 15.5, rx: 2.5, fill: "none", stroke: "currentColor", strokeWidth: 1.8 }),
+    h("path", { d: "M3.5 10h17M8 3v4M16 3v4", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" }),
+    h("circle", { cx: 12, cy: 15, r: 1.6, fill: "currentColor" }));
+  return h("div", { className: "calwrap", "data-reveal": true },
+    h("button", { type: "button", className: "datepill", "aria-expanded": open, "aria-controls": "calmenu", onClick: () => setOpen(o => !o) }, ico, "1st & 2nd Feb 2027, Mon & Tue"),
+    !open && h("span", { className: "calhint" }, "Tap to add to your calendar"),
+    open && h("div", { className: "calmenu", id: "calmenu" },
+      h("a", { href: gcalUrl(), target: "_blank", rel: "noopener" }, "Google Calendar"),
+      h("a", { href: icsUrl, download: "vinamra-shreya-wedding.ics" }, "Apple or Outlook calendar"),
+      h("small", null, "Adds all six celebrations with their times.")));
+}
+
+/* ---------- Scroll-for-more cue on How to reach (v13): shows while more of the card is below the screen ---------- */
+function ScrollMore({ panel }) {
+  const [more, setMore] = useState(true);
+  useEffect(() => {
+    const el = panel.current, sc = el && el.closest(".finale");
+    if (!el || !sc) return;
+    const chk = () => setMore(el.getBoundingClientRect().bottom - sc.getBoundingClientRect().bottom > 40);
+    chk();
+    sc.addEventListener("scroll", chk, { passive: true });
+    window.addEventListener("resize", chk);
+    return () => { sc.removeEventListener("scroll", chk); window.removeEventListener("resize", chk); };
+  }, []);
+  const go = () => { const sc = panel.current && panel.current.closest(".finale"); if (sc) sc.scrollBy({ top: sc.clientHeight * 0.7, behavior: reduceMotion ? "auto" : "smooth" }); };
+  return h("button", { type: "button", className: "scrollcue" + (more ? "" : " gone"), "aria-hidden": !more, tabIndex: more ? 0 : -1, onClick: go },
+    h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, h("path", { d: "M6 10l6 6 6-6", fill: "none", stroke: "currentColor", strokeWidth: "2.6", strokeLinecap: "round", strokeLinejoin: "round" })),
+    "Scroll for more");
+}
 function buildRouteMap(svg){
 
 const NS = "http://www.w3.org/2000/svg";
@@ -1181,6 +1390,7 @@ return () => { alive = false; io.disconnect(); document.removeEventListener("vis
 }
 function HowToReach(){
   const ref = useRef(null);
+  const pref = useRef(null);
   useEffect(() => {
     const svg = ref.current;
     svg.innerHTML = RM_SVG;
@@ -1188,16 +1398,17 @@ function HowToReach(){
     try { undo = buildRouteMap(svg) || undo; } catch (e) { console.error(e); }
     return () => undo();
   }, []);
-  return h("section", { className: "panel reach-panel" },
+  return h("section", { className: "panel reach-panel", ref: pref },
     h("p", { className: "eyebrow" }, "How to reach"),
     h("h2", { className: "name title" }, "Finding Heaven Space"),
     h("p", { className: "italic" }, "Coming from Indore on NH\xA052, follow the little car."),
     h("div", { className: "rmap" }, h("svg", { ref, viewBox: "0 0 400 1000", role: "img", "aria-label": RM_LABEL })),
     h("h3", null, "Turn by turn"),
-    h("ol", { className: "rsteps" }, RM_STEPS.map((s, k) => h("li", { key: k },
+    h("ol", { className: "rsteps" }, (LANG === "hi" ? RM_STEPS_HI : RM_STEPS).map((s, k) => h("li", { key: k },
       h("span", { className: "n", "aria-hidden": "true" }, k + 1),
       h("p", { className: "t", dangerouslySetInnerHTML: { __html: s } })))),
-    h("p", { className: "fine" }, "The drawing isn't to scale. Use Google Maps for live directions."));
+    h("p", { className: "fine" }, "The drawing isn't to scale. Use Google Maps for live directions."),
+    h(ScrollMore, { panel: pref }));
 }
 
 /* Google Maps button on the venue card, with a bobbing pointer and "tap here to open" under it */
@@ -1440,7 +1651,7 @@ function IntroSheet({ onStart }) {
         <p className="and" data-reveal>and</p>
         <h1 className="name couple" data-reveal>Shreya Ladha</h1>
         <p className="italic" data-reveal>Shri Madhav Ladha &amp; Smt. Meena Ladha</p>
-        <p className="datepill" data-reveal>1st &amp; 2nd Feb 2027, Mon &amp; Tue</p>
+        <CalAdd />
         <p className="venue" data-reveal>{VENUE},<br />{ADDRESS}</p>
         <div className="blessings" data-reveal>
           <p className="italic">With the blessings of</p>
@@ -1452,13 +1663,13 @@ function IntroSheet({ onStart }) {
           <p className="and">and</p>
           <p className="name sm">Smt. Sarla Devi Ladha</p>
         </div>
+      </div>
+      <div className="sheetActions">
         <button type="button" className={`scrollcue${more ? "" : " gone"}`} aria-hidden={!more} tabIndex={more ? 0 : -1}
           onClick={() => sref.current && sref.current.scrollBy({ top: sref.current.clientHeight * 0.8, behavior: reduceMotion ? "auto" : "smooth" })}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          Scroll up to read the invitation
+          Scroll up to read more
         </button>
-      </div>
-      <div className="sheetActions">
         <button id="start" className="primary" onClick={onStart}>Ride to the celebrations</button>
       </div>
     </div>
@@ -1549,7 +1760,7 @@ function Rsvp() {
             <span className="rs-q">Guests, including you</span>
             <div className="rs-stepper">
               <button type="button" className="rs-step" aria-label="One fewer guest" disabled={count <= 1} onClick={() => setCount(count - 1)}>−</button>
-              <span className="rs-count" aria-live="polite">{count === 1 ? "Just you" : count + " guests"}</span>
+              <span className="rs-count" aria-live="polite">{count === 1 ? "Just you" : count + (LANG === "hi" ? " मेहमान" : " guests")}</span>
               <button type="button" className="rs-step" aria-label="One more guest" disabled={count >= 10} onClick={() => setCount(count + 1)}>+</button>
             </div>
           </div>
@@ -1574,7 +1785,7 @@ function Rsvp() {
           <textarea id="rsNote" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Food preferences, travel plans, anything at all" maxLength={600} />
         </div>
         {sent === "done" ? (
-          <p className="rs-done" role="status">Thank you, {name.trim().split(" ")[0]}! Your reply has reached us.</p>
+          <p className="rs-done" role="status">{LANG === "hi" ? "धन्यवाद, " + name.trim().split(" ")[0] + "! आपका जवाब हमें मिल गया है।" : "Thank you, " + name.trim().split(" ")[0] + "! Your reply has reached us."}</p>
         ) : (
           <button type="submit" className="rs-send" disabled={!ready || sent === "sending"}>{sent === "sending" ? "Sending…" : "Submit"}</button>
         )}
@@ -1596,12 +1807,13 @@ function Rsvp() {
   );
 }
 
-function Finale({ onReplay, finaleRef }) {
-  const cd = useCountdown(VARMAALA_AT);
+function Finale({ onReplay, finaleRef, lang, setLang }) {
+  const cd = useCountdown(WEDDING_AT);
   const pad = (v) => String(v).padStart(2, "0");
   return (
     <div className="finale" ref={finaleRef} role="dialog" aria-label="Venue, directions, countdown, wishes and RSVP">
       <div className="finaleInner">
+        <div className="finaleTop"><LangSwitch lang={lang} setLang={setLang} /></div>
         <section className="panel venue-panel">
           <img className="corner tr" src="img/c8-tr.jpg" alt="" />
           <p className="eyebrow">You have arrived</p>
@@ -1615,7 +1827,7 @@ function Finale({ onReplay, finaleRef }) {
           {cd.done ? (
             <p className="name cd-done">The wedding day is here</p>
           ) : (
-            <div className="cd" role="timer" aria-label="Time left until the Varmaala">
+            <div className="cd" role="timer" aria-label="Time left until 2 February">
               {[["d", "D"], ["h", "H"], ["m", "M"], ["s", "S"]].map(([k, l]) => (
                 <div className="unit" key={k}><span className="num">{k === "d" ? cd[k] : pad(cd[k])}</span><span className="lbl">{l}</span></div>
               ))}
@@ -1637,14 +1849,87 @@ function Finale({ onReplay, finaleRef }) {
         <div className="endActions">
           <button id="replay" className="primary" onClick={onReplay}>Replay the journey</button>
         </div>
+        <Closing finaleRef={finaleRef} />
       </div>
     </div>
   );
 }
 
+/* ---------- Closing section (v14): a closing note, share / copy / back to top, and the footer ---------- */
+const INVITE_FALLBACK_URL = "https://claude.ai/artifact/Jiv34wxcG8gW3684qLkt43"; // used only while the page runs inside a preview frame
+function inviteUrl() {
+  try {
+    if (window.top === window && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) return location.origin + location.pathname;
+  } catch (e) {}
+  return INVITE_FALLBACK_URL;
+}
+function shareText() {
+  return LANG === "hi"
+    ? "विनम्र एवं श्रेया के विवाह में आप सादर आमंत्रित हैं। 1–2 फ़रवरी 2027, हेवन स्पेस रिसॉर्ट, इंदौर। निमंत्रण यहाँ देखें: " + inviteUrl()
+    : "You're invited to Vinamra & Shreya's wedding, 1–2 February 2027 at Heaven Space Resort, Indore. Open the invitation: " + inviteUrl();
+}
+function copyText(s) {
+  const legacy = () => {
+    const ta = document.createElement("textarea");
+    ta.value = s; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    return ok;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(s).then(() => true, legacy);
+  return Promise.resolve(legacy());
+}
+function Closing({ finaleRef }) {
+  const [copied, setCopied] = useState(false);
+  const tRef = useRef(0);
+  useEffect(() => () => clearTimeout(tRef.current), []);
+  const copy = () => copyText(inviteUrl()).then(ok => {
+    if (!ok) { window.prompt("Copy this link", inviteUrl()); return; }
+    setCopied(true); clearTimeout(tRef.current); tRef.current = setTimeout(() => setCopied(false), 2200);
+  });
+  const top = () => { const sc = finaleRef.current; if (sc) sc.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); };
+  const ico = d => h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, h("path", { d, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }));
+  const spark = (x, y, s) => h("path", { d: `M${x},${y - s} Q${x + s * .18},${y - s * .18} ${x + s},${y} Q${x + s * .18},${y + s * .18} ${x},${y + s} Q${x - s * .18},${y + s * .18} ${x - s},${y} Q${x - s * .18},${y - s * .18} ${x},${y - s} Z`, fill: "#c9a96a" });
+  return h("section", { className: "closing" },
+    h("svg", { className: "orn", viewBox: "0 0 400 64", "aria-hidden": "true" },
+      h("defs", null, h("linearGradient", { id: "ornG", x1: 0, x2: 0, y1: 0, y2: 1 }, h("stop", { offset: 0, stopColor: "#e3c98f" }), h("stop", { offset: 1, stopColor: "#a6824f" })),
+        h("linearGradient", { id: "ornL", x1: 0, x2: 1 }, h("stop", { offset: 0, stopColor: "#a6824f", stopOpacity: 0 }), h("stop", { offset: 1, stopColor: "#a6824f" })),
+        h("linearGradient", { id: "ornR", x1: 1, x2: 0 }, h("stop", { offset: 0, stopColor: "#a6824f", stopOpacity: 0 }), h("stop", { offset: 1, stopColor: "#a6824f" }))),
+      h("path", { d: "M14,36 H138 q10,0 14,-5 q4,-6 -2,-8 q-5,-1 -4,4", fill: "none", stroke: "url(#ornL)", strokeWidth: 1.3 }),
+      h("path", { d: "M386,36 H262 q-10,0 -14,-5 q-4,-6 2,-8 q5,-1 4,4", fill: "none", stroke: "url(#ornR)", strokeWidth: 1.3 }),
+      h("path", { d: "M160,44 Q200,8 240,44", fill: "none", stroke: "#a6824f", strokeWidth: 1.2 }),
+      h("path", { d: "M166,46 Q200,52 234,46", fill: "none", stroke: "#a6824f", strokeWidth: 1.6, strokeLinecap: "round" }),
+      h("circle", { cx: 166, cy: 46, r: 1.8, fill: "#7f6032" }), h("circle", { cx: 234, cy: 46, r: 1.8, fill: "#7f6032" }),
+      h("path", { d: "M200,44 C188,40 178,30 180,22 C190,24 198,34 200,44 Z", fill: "url(#ornG)", stroke: "#7f6032", strokeWidth: .8 }),
+      h("path", { d: "M200,44 C212,40 222,30 220,22 C210,24 202,34 200,44 Z", fill: "url(#ornG)", stroke: "#7f6032", strokeWidth: .8 }),
+      h("path", { d: "M200,44 C192,34 192,20 200,10 C208,20 208,34 200,44 Z", fill: "url(#ornG)", stroke: "#7f6032", strokeWidth: .9 }),
+      h("circle", { cx: 200, cy: 41, r: 2.2, fill: "#fffaf0" }),
+      spark(30, 24, 4.5), spark(370, 24, 4.5), spark(64, 12, 3), spark(338, 12, 3)),
+    h("p", { className: "closing-msg" }, "We can't wait to celebrate love, laughter and memories to keep with our dear family and friends."),
+    h("p", { className: "closing-from" }, "With warm regards from the Rathi & Ladha families"),
+    h("div", { className: "closing-btns" },
+      h("a", { className: "cbtn wa", href: "https://wa.me/?text=" + encodeURIComponent(shareText()), target: "_blank", rel: "noopener" },
+        ico("M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 10.5l6.8-4M8.6 13.5l6.8 4"), "Share on WhatsApp"),
+      h("button", { type: "button", className: "cbtn" + (copied ? " done" : ""), onClick: copy },
+        copied ? ico("M5 12.5l4.5 4.5L19 7.5") : ico("M9 9h10v11H9zM5 15V4h10"), h("span", { key: copied ? "c" : "n" }, copied ? "Link copied" : "Copy Invitation Link")),
+      h("button", { type: "button", className: "cbtn gold", onClick: top }, ico("M12 19V5M6 11l6-6 6 6"), "Back to Top")),
+    h("footer", { className: "closing-foot" },
+      h("p", { className: "cf-where" },
+        h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, h("path", { d: "M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z", fill: "none", stroke: "currentColor", strokeWidth: 1.7 }), h("circle", { cx: 12, cy: 10, r: 2.3, fill: "none", stroke: "currentColor", strokeWidth: 1.7 })),
+        h("span", null, "Heaven Space Resort, Mhow‑Manpur Road, Indore")),
+      h("p", { className: "cf-when" }, "1–2 February 2027"),
+      h("p", { className: "cf-love" }, h("span", null, "Crafted with love for Vinamra & Shreya"),
+        h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, h("path", { d: "M12 20.5S3.5 15 3.5 9.2A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.6C20.5 15 12 20.5 12 20.5z", fill: "#8e1b3a" })))));
+}
+
 /* ---------- App ---------- */
 function App() {
   const [phase, setPhase] = useState("cover"); // cover, intro, driving, arrived, finale
+  const [lang, setLang] = useState("en"); // English by default; the switcher sits top right on every screen
+  LANG = lang;
+  useLayoutEffect(() => applyLang(lang), [lang]);
   const [stop, setStop] = useState(-1);
   const [cardShut, setCardShut] = useState(false); // the card was closed with its cross; Back and Next stay
   const wasShut = useRef(false);
@@ -2002,6 +2287,7 @@ function App() {
             )}
             {phase !== "arrived" && <MusicBtn className="inhud" />}
             <button className="skip" onClick={skip} aria-label="Skip to the venue and RSVP">Skip</button>
+            <LangSwitch lang={lang} setLang={setLang} />
           </span>
         </header>
       )}
@@ -2016,14 +2302,14 @@ function App() {
           {f.fx === "smoke" && <Smoke />}
           {f.fx === "fireworks" && <Fireworks />}
           <div className="stopInner">
-            <p className="stopTag" data-after>Celebration {stop + 1} of {FUNCS.length}</p>
+            <p className="stopTag" data-after>{LANG === "hi" ? "उत्सव " + (stop + 1) + " / " + FUNCS.length : "Celebration " + (stop + 1) + " of " + FUNCS.length}</p>
             <div className="fnWrap">
               <FnCard f={f} />
               <button type="button" className="cardX" onClick={closeCard} aria-label={`Close the ${f.name} card`}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
               </button>
             </div>
-            {cardShut && <p className="shutHint">Tap the {f.name} pin to open its card again</p>}
+            {cardShut && <p className="shutHint">{LANG === "hi" ? "कार्ड फिर खोलने के लिए " + tx(f.name) + " पिन पर टैप करें" : "Tap the " + f.name + " pin to open its card again"}</p>}
             <div className="actions" data-after>
               {stop > 0 && <button id="back" className="ghost" onClick={() => goTo(stop - 1)}>Back</button>}
               {stop === FUNCS.length - 1 ? (
@@ -2036,10 +2322,11 @@ function App() {
         </div>
       )}
 
-      {phase === "finale" && <Finale onReplay={replay} finaleRef={finaleRef} />}
+      {phase === "finale" && <Finale onReplay={replay} finaleRef={finaleRef} lang={lang} setLang={setLang} />}
 
       {phase === "cover" && <Cover onOpen={openCover} coverRef={coverRef} />}
       {(phase === "cover" || phase === "finale") && <MusicBtn className="float" />}
+      {phase === "cover" && <LangSwitch lang={lang} setLang={setLang} float />}
     </div>
   );
 }

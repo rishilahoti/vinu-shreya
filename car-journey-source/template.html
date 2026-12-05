@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one fixed screen. A cream watercolour map (the invite's own art) scrolls under a car on a winding path;
    each function card opens out of its pin. Single look, matching the printed invite, so colours are explicit. */
@@ -395,6 +395,103 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .stopLayer.shut.fx-fireworks button.primary{background:var(--ink);color:#fffaf0}
 .shutHint{margin:0;pointer-events:none;font-style:italic;font-weight:700;font-size:16.5px;color:var(--ink);background:rgba(254,250,238,.92);
   border:1px solid var(--gold-light);border-radius:999px;padding:5px 14px;text-align:center}
+
+/* v13: Hindi / English switcher, add-to-calendar on the date pill, scroll-for-more on How to reach */
+:root{--f-display:"Cinzel Decorative","Cinzel","Noto Serif Devanagari","Trajan Pro",Georgia,serif;
+  --f-text:"Cormorant Garamond","Cormorant","Noto Serif Devanagari",Garamond,"Times New Roman",serif}
+.lang{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:#fffaf0;
+  border:1px solid var(--gold-light);box-shadow:0 4px 12px -6px rgba(40,36,15,.35);flex:none}
+.lang button{border:0;margin:0;background:none;border-radius:999px;height:32px;min-width:36px;padding:0 9px;cursor:pointer;
+  font:700 14px/1 var(--f-text);letter-spacing:.04em;color:var(--ink);transition:background-color .2s ease,color .2s ease}
+.lang button.hi{font-family:var(--f-deva);font-size:14px;letter-spacing:0;line-height:1;padding-top:4px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fffaf0}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.lang.float{position:fixed;z-index:31;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px))}
+@media (max-width:520px){
+  .hud:not(.bare) .dots{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 62px)}
+  .hudR{gap:8px}
+  .skip{padding:6px 13px}
+  .stopTag{align-self:flex-start;margin-left:46px}
+}
+html[lang="hi"] .eyebrow,html[lang="hi"] .and,html[lang="hi"] .fn .fday{letter-spacing:.02em;padding-left:0;text-transform:none}
+html[lang="hi"] #root *{font-style:normal}
+html[lang="hi"] .name{line-height:1.32}
+html[lang="hi"] .fn .fname{line-height:1.25}
+html[lang="hi"] .fn .fdate{font-family:var(--f-deva);font-weight:600}
+html[lang="hi"] .cd .lbl{font-size:12px}
+.calwrap{display:flex;flex-direction:column;align-items:center;width:100%}
+button.datepill{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--f-text);line-height:1.3;min-height:40px;
+  box-shadow:0 0 0 0 rgba(127,96,50,.3);transition:transform 160ms var(--ease-out)}
+button.datepill:active{transform:scale(.97)}
+button.datepill svg{width:18px;height:18px;flex:none;color:var(--gold-ink)}
+button.datepill[aria-expanded="true"]{background:var(--ink);color:#fffaf0;border-color:var(--ink)}
+button.datepill[aria-expanded="true"] svg{color:#e3c46b}
+.calhint{font-style:italic;font-weight:700;font-size:14.5px;color:#8e1b3a;margin-top:3px}
+.calmenu{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px;width:min(100%,290px);border:1px solid var(--gold-light);border-radius:14px;
+  background:#fffaf0;box-shadow:0 8px 22px -12px var(--shadow);animation:pvin .2s ease}
+.calmenu a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold-light);
+  background:var(--page);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}
+.calmenu a:active{transform:scale(.98)}
+.calmenu small{font-style:italic;font-weight:600;font-size:14px;color:var(--gold-ink);line-height:1.3}
+html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
+.reach-panel{overflow:clip}
+.reach-panel .scrollcue{margin:6px -20px -24px;bottom:0;padding:24px 0 12px;background:linear-gradient(to bottom,rgba(251,245,229,0),var(--page) 45%)}
+@media (prefers-reduced-motion:reduce){.calmenu{animation:none}}
+
+/* v14: switcher as a white pill with a globe, the chosen language a filled gold pill */
+.lang{height:42px;gap:2px;padding:3px 3px 3px 9px;background:#fffefa;border-color:#e6d6b2;box-shadow:0 6px 16px -8px rgba(78,66,30,.35)}
+.lang .globe{width:19px;height:19px;flex:none;color:var(--gold-ink);margin-right:3px}
+.lang button{height:34px;min-width:0;padding:0 13px;font:700 15px/1 var(--f-text);letter-spacing:.01em;color:var(--ink)}
+.lang button.hi{font:600 14.5px/1 var(--f-deva);padding:2px 12px 0}
+.lang button[aria-pressed="true"]{background:linear-gradient(180deg,#c3a061,#a6824f);color:#fffdf6;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+@media (max-width:520px){
+  /* the bigger pill takes its own row under the names, at the right, across from the progress dots */
+  .hud:not(.bare) .mono,.hud:not(.bare) .dots{display:none}
+  .hud:not(.bare) .hudR{flex:1}
+  .hud:not(.bare) .hudR .music{margin-right:auto}
+  .cardX{top:-5px;right:-5px}
+  /* the wider pill leaves no room for "Celebration 1 of 6" in the top row, so it gets its own line above the card */
+  .stopTag{align-self:center;margin:44px 0 0}
+  .fnWrap{width:min(100%,calc((100dvh - 176px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px)}
+}
+/* v14: closing section */
+.closing{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:6px}
+.closing .orn{display:block;width:100%;max-width:420px;height:auto}
+.closing-msg{font-weight:600;font-size:19.5px;line-height:1.42;color:var(--ink);text-wrap:balance;padding:0 6px}
+.closing-from{font-style:italic;font-weight:700;font-size:18px;color:var(--gold-ink);text-wrap:balance}
+.closing-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;width:100%}
+.cbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:999px;cursor:pointer;
+  font:700 16.5px/1.15 var(--f-text);color:var(--ink);background:#fffdf7;border:1px solid var(--gold-light);text-decoration:none;
+  box-shadow:0 6px 16px -12px rgba(78,66,30,.5);transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.cbtn svg{width:19px;height:19px;flex:none}
+.cbtn:active{transform:scale(.97)}
+.cbtn.wa{color:#2f6b45;border-color:#a9c7b1}
+.cbtn.gold{color:var(--gold-ink);background:#f6eedb}
+.cbtn.done{color:#2f6b45;border-color:#a9c7b1}
+@media (hover:hover) and (pointer:fine){.cbtn:hover{background:#fbf3df}}
+@media (max-width:420px){.cbtn.wa,.cbtn:not(.wa):not(.gold){flex:1 1 100%}.cbtn.gold{flex:1 1 100%}}
+.closing-foot{width:100%;margin-top:16px;padding-top:14px;border-top:1px solid var(--gold-light);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cf-where{font-weight:600;font-size:15.5px;line-height:1.4;color:var(--ink-soft);text-wrap:balance;padding:0 8px}
+.cf-where svg{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:5px;color:var(--gold-ink)}
+.cf-when{margin-top:-6px;font-weight:700;font-size:15.5px;color:var(--ink-soft);font-variant-numeric:lining-nums}
+.cf-love{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16.5px;color:var(--gold-ink)}
+.cf-love svg{width:17px;height:17px;flex:none}
+html[lang="hi"] .closing-msg{font-size:17.5px;line-height:1.6}
+/* v15: calmer chrome */
+.hud{background:linear-gradient(180deg,rgba(251,245,229,.92),rgba(251,245,229,.6) 70%,rgba(251,245,229,0))}
+.hud .music.inhud,.skip{height:38px;min-height:38px}
+.hud .music.inhud{width:38px}
+.skip{padding:0 14px;font-size:15.5px}
+.lang{height:38px;padding:2px 2px 2px 8px}
+.lang .globe{width:16px;height:16px;margin-right:2px}
+.lang button{height:32px;padding:0 11px;font-size:14px}
+.lang button.hi{font-size:13.5px;padding:2px 10px 0}
+.finaleTop{display:flex;justify-content:flex-end;margin-bottom:-6px}
+.sheetActions{gap:4px;padding-top:6px}
+.sheetActions .scrollcue{position:static;margin:0;padding:0;background:none;flex-direction:row;gap:5px;align-self:center;
+  font-size:14.5px;letter-spacing:.02em;min-height:24px}
+.sheetActions .scrollcue svg{width:18px;height:18px}
+.sheetActions .scrollcue.gone{opacity:0}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
