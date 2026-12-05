@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one fixed screen. A cream watercolour map (the invite's own art) scrolls under a car on a winding path;
    each function card opens out of its pin. Single look, matching the printed invite, so colours are explicit. */
@@ -19,6 +19,7 @@
   --f-display:"Cinzel Decorative","Cinzel","Trajan Pro",Georgia,serif;
   --f-text:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
   --f-deva:"Noto Serif Devanagari","Tiro Devanagari Hindi","Mangal",serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -45,18 +46,33 @@ button{font-family:var(--f-text)}
 .pinNum{fill:var(--ink);font:700 13px var(--f-display)}
 .pin{cursor:pointer;outline:none}
 .pin:focus-visible .plabel{stroke:var(--ink);stroke-width:2}
+.vig .flame,.cardArt .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(.92,.9) skewX(-4deg)}to{transform:scale(1.04,1.08) skewX(4deg)}}
+.pin .rv{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .75s ease,transform .95s var(--ease-out)}
+.pin .rv-scene{transition-delay:.12s}
+.pin .rv-label{transition-delay:.24s}
+.pin.unseen{pointer-events:none}
+.pin.unseen .rv{opacity:0;transition:none}
+.pin.unseen .rv-pin{transform:translateY(-16px)}
+.pin.unseen .rv-scene{transform:scale(.6)}
+.pin.unseen .rv-label{transform:translateY(10px)}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.8);opacity:0}}
 
 /* HUD */
-.hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+.hud{position:fixed;top:0;left:0;right:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:linear-gradient(180deg,rgba(251,245,229,.96),rgba(251,245,229,.75) 65%,rgba(251,245,229,0));pointer-events:none}
 .mono{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
 .mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:18px}
 .dots{display:flex;gap:6px}
-.dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background .3s,transform .3s}
+.hud.bare{background:none;justify-content:flex-end}
+.hudR{display:flex;align-items:center;gap:12px}
+.skip{pointer-events:auto;font-weight:700;font-size:16px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;
+  transition:transform 160ms var(--ease-out)}
+.skip:active{transform:scale(.97)}
+.dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background-color .25s ease,transform .35s var(--ease-out)}
 .dots .d.on{background:var(--gold)}
 .dots .d.cur{transform:scale(1.35)}
 
@@ -67,10 +83,14 @@ button{font-family:var(--f-text)}
 .name.couple{font-weight:700;font-size:clamp(25px,7.6vw,30px)}
 .name.sm{font-weight:700;font-size:17px}
 .and{font-family:var(--f-text);font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;font-size:13px;font-weight:700;color:var(--gold-ink);margin:4px 0}
-.hint{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16.5px}
 button.primary{flex:1;font-weight:700;font-size:18px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.ghost{font-weight:600;font-size:17px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
-button.primary:active,button.ghost:active{transform:scale(.98)}
+button.primary,button.ghost,.rs-opt,.rs-step,.rs-all,.wa-btn,.rs-send,.mapbtn{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+button.primary:active,button.ghost:active,.rs-opt:active,.rs-step:active,.rs-all:active,.wa-btn:active,.rs-send:active,.mapbtn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  button.primary:hover,.rs-send:hover{background:#2c2a17}
+  .pin:hover .plabel{stroke:var(--gold)}
+}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* cover: Shri Ganesh, as card 1 of the invite */
@@ -87,9 +107,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .c1 .w{display:inline-block;animation:word 1s ease both;white-space:pre}
 @keyframes word{from{opacity:0;filter:blur(2px);transform:translateY(1.5cqw)}to{opacity:1;filter:none;transform:none}}
 .tapcue{bottom:4%;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-text);font-style:italic;font-weight:700;color:var(--ink);font-size:max(16px,4.6cqw);
-  background:rgba(254,250,238,.92);border:1px solid var(--gold-light);border-radius:999px;padding:.35em 1.1em .45em;box-shadow:0 4px 14px -6px var(--shadow)}
+  padding:.35em 1.1em .45em}
 .tapcue i{display:inline-block;vertical-align:middle;width:7px;height:7px;border-radius:50%;background:var(--gold);margin:0 .55em .12em 0;animation:dot 1.8s ease-in-out infinite}
-.tapcue{text-shadow:0 0 6px #fefaee,0 0 12px #fefaee}
+.tapcue{text-shadow:0 0 3px #fefaee,0 0 8px #fefaee,0 0 14px #fefaee,0 0 22px #fefaee}
 @keyframes dot{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.5);opacity:.45}}
 
 /* invitation sheet */
@@ -99,7 +119,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   box-shadow:0 -10px 30px -8px var(--shadow);display:flex;flex-direction:column;max-height:62vh;max-height:62dvh}
 .sheetScroll{overflow-y:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;
   padding:18px max(22px,env(safe-area-inset-right,0px)) 10px max(22px,env(safe-area-inset-left,0px))}
-.sheet .logo{width:88px;height:auto;margin-bottom:4px}
+.sheet .logo{width:88px;height:auto;margin-bottom:4px;mix-blend-mode:multiply}
 .sheet .italic{font-size:18px;margin:4px 0}
 .datepill{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink);font-size:18px;border:1px solid var(--gold-light);border-radius:999px;padding:4px 14px;background:#fffaf0}
 .venue{font-weight:600;color:var(--ink);font-size:18px;line-height:1.35;margin-top:6px}
@@ -116,35 +136,52 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
 .fnWrap{width:min(100%,calc((100dvh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px);flex:none}
 .actions{display:flex;gap:10px;width:100%;max-width:min(100%,470px)}
-.stopTag{margin:0;background:rgba(254,250,238,.94);border:1px solid var(--gold-light);border-radius:999px;padding:3px 12px 3px calc(12px + .22em);font-size:12.5px}
+/* per-function effects: behind the card (fx-back) and along its edges (fx-front) */
+.stopInner{position:relative;z-index:1}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+canvas.fx{width:100%;height:100%}
+.fx-back{z-index:0}
+.fx-front{z-index:2}
+.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 30%,#27305a 0%,#141a33 60%,#0b0f22 100%)}
+.fx-fireworks .stopTag{color:#ecdcb4;text-shadow:0 0 6px #0b0f22,0 0 2px #0b0f22}
+.fx-fireworks button.primary{background:#ecdcb4;color:var(--ink)}
+.puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
+  animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes puffIn{to{opacity:1}}
+@keyframes drift{from{transform:translate3d(-7%,5%,0) scale(.9)}to{transform:translate3d(7%,-6%,0) scale(1.15)}}
+.plume{position:absolute;bottom:calc(var(--s) / -2);width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;animation:billow var(--t) linear var(--d) infinite}
+.fx-front .plume{--o:.6}
+@keyframes billow{0%{transform:translate3d(0,0,0) scale(.35);opacity:0}10%{opacity:var(--o,.95)}100%{transform:translate3d(var(--dx),var(--dy),0) scale(var(--g));opacity:0}}
+.stopTag{margin:0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:17px;font-variant-numeric:tabular-nums}
 
 /* function card, from the invite */
 .fn{position:relative;width:100%;aspect-ratio:9/16;border-radius:3.2cqw;overflow:hidden;background:var(--page);
   container-type:inline-size;box-shadow:0 1px 2px var(--shadow),0 18px 36px -14px rgba(78,66,30,.35);text-align:center}
 .fn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.fn .col{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
+.fn .col{position:absolute;left:10%;width:80%;top:47%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
 .fn .fname{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:max(22px,9.4cqw);line-height:1.05;text-wrap:balance;margin:1cqw 0}
 .fn .fdate{font-family:var(--f-display);font-weight:700;color:var(--gold-ink);font-size:max(22px,9cqw);line-height:1}
 .fn .fdate sup{font-size:.55em;vertical-align:.55em;margin-left:.05em}
 .fn .fday{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;font-size:max(11.5px,4.2cqw);margin-top:-1cqw}
 .fn .ftime{font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:max(15px,5.8cqw);line-height:1.15}
 .fn .fvenue{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--ink-soft);font-size:max(14.5px,5.4cqw);line-height:1.25;text-wrap:balance}
-.f1 .col{left:3%;width:55%;top:20%}
-.f2 .col{left:8%;width:84%;top:34%}
-.f3 .col{left:37%;width:57%;top:16%}
-.f4 .col{left:37%;width:60%;top:16%}
-.f6 .col{left:5%;width:60%;top:24%}
-.f5 .col{left:14%;width:72%;top:30%}
-.fn .layer{position:absolute;inset:auto;height:auto;object-fit:contain;max-width:none}
-.fn .layer.bells{top:0;width:13%}
-.fn .layer.bells.l{left:6%}
-.fn .layer.bells.r{right:6%}
-.fn .layer.lotus{left:0;bottom:0;width:100%}
+.f2 .col{left:8%;width:84%;top:34%;transform:none}
+.f3{background:radial-gradient(130% 70% at 50% 0%,#2e3c72,#1b2449 60%,#141a38)}
+.fn.f3 .col{text-shadow:none}
+.f3 .fname{color:#fbf5e5}
+.f3 .fdate,.f3 .fday{color:#e3c46b}
+.f3 .ftime{color:#f3ead2}
+.f3 .fvenue{color:#d9cdb0}
 .f5 .fname{font-size:max(24px,11cqw)}
 .f5 .fday{font-size:max(12px,4.4cqw)}
-.f3 .fname{font-size:max(20px,8.4cqw)}
 .fn .col{text-shadow:0 0 8px rgba(254,250,238,.9),0 0 2px rgba(254,250,238,.9)}
 .fn img.feather{inset:auto;height:auto;object-fit:contain}
+.fn .cardArt{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cardArt text{font-family:var(--f-deva);font-weight:600}
+.cardArt .tw{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
 .fn img.feather.tl{top:0;left:0;width:40%}
 .fn img.feather.br{right:0;bottom:0;width:36%}
 
@@ -159,8 +196,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .panel .corner.tr{top:0;right:0;width:min(26%,110px)}
 .panel .corner.tl{top:0;left:0;width:min(36%,124px)}
 .venue-panel{padding-top:40px}
-.venue-panel>.eyebrow,.venue-panel>.vname,.venue-panel>.addr{padding-right:22%;padding-left:22%}
-.vname{font-weight:700;font-size:27px;margin-top:4px}
+.venue-panel>.eyebrow,.venue-panel>.vname,.venue-panel>.addr{padding-right:17%;padding-left:17%}
+.vname{font-weight:700;font-size:24px;margin-top:4px}
 .addr{font-weight:600;color:var(--ink-soft);font-size:19px;line-height:1.4}
 .mapbtn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--ink);border:1px solid var(--gold);border-radius:999px;
   padding:8px 20px;background:#fff9ec;text-decoration:none;margin-top:6px}
@@ -170,12 +207,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .cd .lbl{display:block;margin-top:5px;font-weight:700;color:var(--gold-ink);font-size:13px;line-height:1}
 .cd-done{font-size:20px;margin-top:8px}
 .list{list-style:none;margin:12px 0 0;padding:0;width:100%;border-top:1px solid var(--gold-light);text-align:left}
-.list li{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--gold-light)}
-.list .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);justify-self:center}
+.list li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--gold-light)}
+.list .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);justify-self:center;align-self:start;margin-top:6px}
 .list .ln{min-width:0}
 .list b{display:block;font-family:var(--f-display);font-weight:700;font-size:15.5px;color:var(--ink)}
 .list small{display:block;font-style:italic;font-weight:600;font-size:16.5px;color:var(--ink-soft)}
-.list .when{text-align:right;font-weight:700;font-size:16.5px;font-variant-numeric:tabular-nums}
+.list .when{text-align:right;font-weight:700;font-size:16.5px;font-variant-numeric:lining-nums tabular-nums}
 .title{font-weight:700;font-size:25px;margin-top:4px}
 .rsvp{font-weight:700;font-size:40px;margin:4px 0 6px}
 .wish-form,.rs-form{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:8px}
@@ -186,18 +223,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 input::placeholder,textarea::placeholder{color:#8f7f60;font-style:italic;font-weight:500}
 input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,130,79,.15)}
 .wa-btns{display:flex;flex-direction:column;gap:9px;align-items:center}
-.wa-btn{display:inline-flex;justify-content:center;gap:.28em;width:100%;font-weight:700;font-size:18px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
+.wa-btn{display:inline-flex;justify-content:center;align-items:center;gap:.28em;width:100%;font-weight:700;font-size:18px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
   border-radius:999px;padding:9px 18px;text-decoration:none}
-.wa-btn[aria-disabled="true"],.rs-send[aria-disabled="true"]{opacity:.62;pointer-events:none}
+.wa-btn[aria-disabled="true"],.rs-send:disabled{opacity:.62;pointer-events:none}
 .wa-note,.rs-hint{text-align:center;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:16.5px}
 .rs-form{padding:16px 14px;background:rgba(255,251,242,.94);border:1px solid var(--gold-light);border-radius:12px}
 .rs-q{display:block;font-weight:700;color:var(--ink);font-size:17.5px;margin:0 0 6px}
 .rs-seg,.rs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rs-opt{font-weight:700;font-size:17px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:10px;padding:10px 6px;cursor:pointer;line-height:1.2}
 .rs-opt[aria-pressed="true"],.rs-opt[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fffaf0}
-.rs-tile{text-align:left;padding:9px 11px}
+.rs-tile{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:9px 11px}
 .rs-tile b{display:block;font-size:17px}
-.rs-tile span{display:block;margin-top:3px;font-weight:600;font-size:15.5px;opacity:.9}
+.rs-tile span{display:block;margin-top:auto;padding-top:3px;font-variant-numeric:lining-nums;font-weight:600;font-size:15.5px;opacity:.9}
 .rs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:6px}
 .rs-head .rs-q{margin:0}
 .rs-all{font-weight:700;font-size:15px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:999px;padding:4px 12px;cursor:pointer}
@@ -205,27 +242,258 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .rs-step{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold-light);background:#f6eedb;color:var(--ink);font-size:22px;cursor:pointer;padding:0}
 .rs-step:disabled{opacity:.4;cursor:default}
 .rs-count{min-width:84px;text-align:center;font-weight:700;font-size:18px}
-.rs-send{display:flex;justify-content:center;font-weight:700;font-size:19px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px;text-decoration:none}
-.contacts{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.contacts .row{font-weight:600;color:var(--ink);font-size:18px}
-.contacts .tel{color:var(--gold-ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:tabular-nums}
+.rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:19px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px}
+.rs-done{text-align:center;font-weight:700;font-size:18px;color:var(--ink);padding:10px 0}
+.rs-hint a{color:var(--ink)}
+.contacts{margin-top:18px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.team{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
+.team-h{font-size:17px;color:var(--ink)}
+.contacts .row{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
+.contacts .tel{color:var(--gold-ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:lining-nums tabular-nums}
 .endActions{display:flex;flex-direction:column;align-items:center;gap:8px}
 .endActions .primary{width:100%;max-width:360px}
-.proto{font-style:italic;font-weight:600;color:var(--ink-soft);font-size:15px}
 
 /* petals, from the invite */
 .petal-sky{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 .petal{position:absolute;top:-40px;left:0;pointer-events:none;will-change:transform;animation:fall var(--t,7s) cubic-bezier(.35,.1,.6,1) var(--d,0s) forwards}
 .petal b{display:block;width:100%;height:100%;animation:sway var(--sw,2.2s) ease-in-out infinite alternate}
 .petal.rose b{border-radius:60% 60% 55% 55% / 70% 70% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#f39aa8 0%,#d9536d 55%,#a8304b 100%)}
+.petal.marigold b,.petal.mogra b,.petal.hibiscus b{background-position:center;background-size:contain;background-repeat:no-repeat}
+.petal.confetti b{border-radius:1px;background:linear-gradient(90deg,#b08a3a,#f6dd8a 50%,#b08a3a)}
+.petal.confetti:nth-child(4n) b{background:linear-gradient(90deg,#b3123f,#e86a8a 50%,#b3123f)}
+.petal.rice b{border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe8,#f0cf5c)}
 .petal.lotus b{border-radius:50% 50% 50% 50% / 85% 85% 15% 15%;background:linear-gradient(180deg,#f7b9c8 0%,#fbd9e1 55%,#fff3ea 100%)}
 @keyframes fall{0%{transform:translate3d(0,0,0) rotate(var(--r0,0deg));opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx,0px),calc(100vh + 80px),0) rotate(var(--r1,360deg));opacity:0}}
 @keyframes sway{from{transform:translateX(calc(var(--sx,14px) * -1)) rotateX(0deg)}to{transform:translateX(var(--sx,14px)) rotateX(60deg)}}
 
 @media (prefers-reduced-motion:reduce){
-  .pulse,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
+  .pulse,.vig .flame,.cardArt .flame,.cardArt .tw,.c1 .w,.c1 .om,.card .full,.tapcue i{animation:none!important}
   .petal-sky{display:none}
+  .puff{animation:puffIn .4s forwards}
+  .plume{display:none}
+  .pin .rv{transition:opacity .2s ease}
+  .pin.unseen .rv{transform:none}
 }
+/* venues: bride and groom sides */
+.fn .fvenue .vl,.list small .vl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.3em}
+.list small .vl{display:block}
+.list small .side{font-size:.78em}
+.vl .nb{white-space:nowrap}.vl .side{vertical-align:middle}
+.fn .fvenue .vl+.vl{margin-top:.15em}
+.side{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap;font-style:normal;font-weight:700;font-size:.84em;line-height:1}
+.side svg{width:1.3em;height:1.3em;flex:none}
+.side.bride{color:#a3184f}
+.side.groom{color:#9a3d14}
+.list small{font-size:16px;line-height:1.3}
+/* song: round speaker button, from the wedding guide */
+.music{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:999px;color:var(--ink);background:#fffaf0;
+  border:1px solid var(--gold-light);box-shadow:0 8px 20px -10px rgba(40,36,15,.55);cursor:pointer;pointer-events:auto;flex:none}
+.music svg{width:24px;height:24px}
+.music.float{position:fixed;z-index:30;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.music.inhud{width:40px;height:40px;box-shadow:none}
+.music.inhud svg{width:21px;height:21px}
+.music.missing{border-style:dashed;border-color:var(--gold);opacity:.75;cursor:default}
+.music:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.music:active{transform:scale(.96)}
+.finaleInner{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+/* pre-wedding shoot, from the wedding guide */
+.photos-panel{padding-top:88px;padding-bottom:0}
+.panel .corner.tr.wide{width:min(40%,160px)}
+.prow{align-self:stretch;margin:8px -20px 0;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  padding:4px 23% 8px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.prow::-webkit-scrollbar{display:none}
+.photo{flex:0 0 54%;aspect-ratio:3/4;scroll-snap-align:center;cursor:pointer;padding:0;font:inherit;border-radius:12px;overflow:hidden;border:0;background:none}
+.photo img,.pviewer .big img{display:block;width:100%;height:100%;object-fit:cover}
+.photo:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ph-box{border:1.5px dashed var(--gold);background:rgba(255,252,242,.8);color:#6f5c3c;font-family:var(--f-text);font-style:italic;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.ph-box b{font-family:var(--f-display);font-weight:700;font-style:normal;color:var(--gold-ink);font-size:17px}
+.ph-box span{font-size:16.5px;font-weight:600;padding:0 10px}
+.ppager{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.ppager i{width:7px;height:7px;border-radius:50%;background:var(--gold-light);transition:background .3s,transform .3s}
+.ppager i.on{background:var(--gold);transform:scale(1.3)}
+.phint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16px}
+.plotus{display:block;width:92%;height:auto;margin-top:6px}
+.pviewer{position:fixed;inset:0;z-index:60;background:rgba(43,39,20,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;animation:pvin .3s ease;
+  padding:calc(env(safe-area-inset-top,0px) + 64px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
+@keyframes pvin{from{opacity:0}}
+.pviewer .big{width:min(100%,calc((100dvh - 110px) * .75),520px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--page)}
+.pviewer .big b{font-size:22px}
+.pviewer .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,250,236,.6);background:rgba(255,250,236,.12);color:#fff9ec;font:300 28px/1 var(--f-text);cursor:pointer}
+.pviewer .close:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pviewer{animation:none}}
+.hud.bare{justify-content:space-between}
+/* how to reach: the hand-drawn route map of the last 2 km, from the map-design page */
+.reach-panel{padding:30px 20px 24px}
+.rmap{align-self:stretch;margin:6px -20px 0}
+.rmap svg{display:block;width:100%;height:auto}
+.rmap .svgTitle{fill:var(--ink);font:700 12.5px var(--f-display)}
+.rmap .svgSub{fill:var(--gold-ink);font:italic 700 14px var(--f-text)}
+.rmap .svgNote{fill:var(--ink-soft);font:italic 600 13.5px var(--f-text)}
+.rmap .svgPlace{fill:var(--ink-soft);font:700 11px var(--f-display);letter-spacing:.04em}
+.rmap .svgNum{fill:var(--ink);font:700 11.5px var(--f-display)}
+.rmap .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
+.rmap .rmtw{animation:rmtw .5s steps(2) infinite}
+@keyframes rmtw{to{opacity:.2}}
+.rmap .rmpulse{transform-box:fill-box;transform-origin:center;animation:rmpulse 1.8s ease-out infinite}
+@keyframes rmpulse{from{transform:scale(.7);opacity:.9}to{transform:scale(2);opacity:0}}
+.rmap .rmbubble{opacity:0;transform:scale(.86);transform-box:fill-box;transform-origin:100% 60%;transition:opacity 260ms ease,transform 320ms var(--ease-out)}
+.rmap .rmbubble.on{opacity:1;transform:none}
+.reach-panel h3{margin:10px 0 0;font-family:var(--f-display);font-weight:700;font-size:19px;color:var(--ink)}
+.rsteps{list-style:none;margin:4px 0 0;padding:0;width:100%;text-align:left;display:flex;flex-direction:column}
+.rsteps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--gold-light)}
+.rsteps li:first-child{border-top:0;padding-top:4px}
+.rsteps .n{width:28px;height:28px;border-radius:50%;border:1.4px solid var(--gold);background:#fffaf0;display:grid;place-items:center;font:700 13px var(--f-display);color:var(--ink);margin-top:1px}
+.rsteps .t{min-width:0;font-weight:600;font-size:18px;line-height:1.32;color:var(--ink);text-wrap:pretty}
+.rsteps .t b{font-weight:700}
+.rsteps .t small{display:block;font-style:italic;font-weight:600;font-size:16px;color:var(--gold-ink);margin-top:2px}
+.reach-panel .fine{font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15.5px;line-height:1.35;text-wrap:balance;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.rmap .flame,.rmap .rmtw,.rmap .rmpulse{animation:none!important}.rmap .rmbubble{transition:none}}
+/* venue card: the Maps button with its "tap here to open" pointer */
+.mapcta{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.mapcta .mapbtn{margin-top:0;min-height:48px;padding:10px 24px;color:#fffaf0;background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 0 rgba(142,27,58,.35);animation:mapGlow 2.4s ease-out infinite}
+.mapcta .mapbtn svg{width:20px;height:20px;flex:none}
+@media (hover:hover) and (pointer:fine){.mapcta .mapbtn:hover{background:#2c2a17}}
+@keyframes mapGlow{0%{box-shadow:0 0 0 0 rgba(142,27,58,.35)}70%,100%{box-shadow:0 0 0 12px rgba(142,27,58,0)}}
+.tapnote{display:flex;align-items:flex-start;gap:2px;margin:4px 0 0 64px;color:#8e1b3a;font-style:italic;font-weight:700;font-size:17px;line-height:1;animation:tapBob 1.2s ease-in-out infinite}
+.tapnote svg{width:34px;height:26px;flex:none;margin-top:-2px}
+.tapnote span{padding-top:14px}
+@keyframes tapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.days-panel{padding-top:28px}
+.reach-panel>.italic{text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.tapnote,.mapcta .mapbtn{animation:none}}
+
+/* v11: scroll-up cue, Ganesh behind his board, firework pops; v12: the cover cue sits just under the idol */
+.c1 .tapcue{top:62.2%;bottom:auto}
+.c1 .om{top:7.2%}
+.c1 .shloka{top:13.7%}
+.scrollcue{position:sticky;bottom:-10px;margin:auto -22px -10px;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:0;
+  padding:22px 0 10px;border:0;background:linear-gradient(to bottom,rgba(254,250,238,0),#fefaee 42%);cursor:pointer;
+  font-family:var(--f-text);font-weight:700;font-size:15.5px;letter-spacing:.03em;color:#8e1b3a;transition:opacity .35s;z-index:1}
+.scrollcue svg{width:24px;height:24px;animation:cueUp 1.4s ease-in-out infinite}
+.scrollcue.gone{opacity:0;pointer-events:none}
+@keyframes cueUp{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
+.fn .gbg{position:absolute;left:8%;width:84%;top:19%;aspect-ratio:400/485;background:url(img/c1-ganesh.jpg) 50% 40.5%/195% auto no-repeat;
+  opacity:.22;filter:sepia(.35) saturate(1.1);mix-blend-mode:multiply;-webkit-mask:radial-gradient(closest-side,#000 58%,transparent 100%);mask:radial-gradient(closest-side,#000 58%,transparent 100%)}
+.cardArt .fw{transform-box:fill-box;transform-origin:center;animation:fwPop 2.8s ease-out infinite}
+@keyframes fwPop{0%{transform:scale(.45);opacity:.25}22%{transform:scale(1);opacity:1}78%{opacity:.95}100%{transform:scale(1.06);opacity:.3}}
+@media (prefers-reduced-motion:reduce){.scrollcue svg,.cardArt .fw{animation:none!important}}
+
+/* v12: close cross on the function card; closed, the map and its pin show with Back and Next kept */
+.fnWrap{position:relative}
+.cardX{position:absolute;top:-12px;right:-12px;z-index:3;width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:var(--ink);background:#fffaf0;border:1px solid var(--gold);box-shadow:0 6px 16px -6px rgba(40,36,15,.5);transition:transform 160ms var(--ease-out)}
+.cardX svg{width:20px;height:20px}
+.cardX:active{transform:scale(.94)}
+.stopLayer.shut{background:none!important;pointer-events:none}
+.stopLayer.shut .fx,.stopLayer.shut .fnWrap,.stopLayer.shut .stopTag{display:none}
+.stopLayer.shut .stopInner{justify-content:flex-end}
+.stopLayer.shut .actions{pointer-events:auto}
+.stopLayer.shut.fx-fireworks button.primary{background:var(--ink);color:#fffaf0}
+.shutHint{margin:0;pointer-events:none;font-style:italic;font-weight:700;font-size:16.5px;color:var(--ink);background:rgba(254,250,238,.92);
+  border:1px solid var(--gold-light);border-radius:999px;padding:5px 14px;text-align:center}
+
+/* v13: Hindi / English switcher, add-to-calendar on the date pill, scroll-for-more on How to reach */
+:root{--f-display:"Cinzel Decorative","Cinzel","Noto Serif Devanagari","Trajan Pro",Georgia,serif;
+  --f-text:"Cormorant Garamond","Cormorant","Noto Serif Devanagari",Garamond,"Times New Roman",serif}
+.lang{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:#fffaf0;
+  border:1px solid var(--gold-light);box-shadow:0 4px 12px -6px rgba(40,36,15,.35);flex:none}
+.lang button{border:0;margin:0;background:none;border-radius:999px;height:32px;min-width:36px;padding:0 9px;cursor:pointer;
+  font:700 14px/1 var(--f-text);letter-spacing:.04em;color:var(--ink);transition:background-color .2s ease,color .2s ease}
+.lang button.hi{font-family:var(--f-deva);font-size:14px;letter-spacing:0;line-height:1;padding-top:4px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fffaf0}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.lang.float{position:fixed;z-index:31;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px))}
+@media (max-width:520px){
+  .hud:not(.bare) .dots{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 62px)}
+  .hudR{gap:8px}
+  .skip{padding:6px 13px}
+  .stopTag{align-self:flex-start;margin-left:46px}
+}
+html[lang="hi"] .eyebrow,html[lang="hi"] .and,html[lang="hi"] .fn .fday{letter-spacing:.02em;padding-left:0;text-transform:none}
+html[lang="hi"] #root *{font-style:normal}
+html[lang="hi"] .name{line-height:1.32}
+html[lang="hi"] .fn .fname{line-height:1.25}
+html[lang="hi"] .fn .fdate{font-family:var(--f-deva);font-weight:600}
+html[lang="hi"] .cd .lbl{font-size:12px}
+html[lang="hi"] *{font-feature-settings:"lnum"!important} /* Cormorant's old-style 1 reads as a danda (।) beside Devanagari; forced because font: shorthands reset it */
+.shutHint{text-wrap:balance}
+.calwrap{display:flex;flex-direction:column;align-items:center;width:100%}
+button.datepill{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--f-text);line-height:1.3;min-height:40px;
+  box-shadow:0 0 0 0 rgba(127,96,50,.3);transition:transform 160ms var(--ease-out)}
+button.datepill:active{transform:scale(.97)}
+button.datepill svg{width:18px;height:18px;flex:none;color:var(--gold-ink)}
+button.datepill[aria-expanded="true"]{background:var(--ink);color:#fffaf0;border-color:var(--ink)}
+button.datepill[aria-expanded="true"] svg{color:#e3c46b}
+.calhint{font-style:italic;font-weight:700;font-size:14.5px;color:#8e1b3a;margin-top:3px}
+.calmenu{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px;width:min(100%,290px);border:1px solid var(--gold-light);border-radius:14px;
+  background:#fffaf0;box-shadow:0 8px 22px -12px var(--shadow);animation:pvin .2s ease}
+.calmenu a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold-light);
+  background:var(--page);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}
+.calmenu a:active{transform:scale(.98)}
+.calmenu small{font-style:italic;font-weight:600;font-size:14px;color:var(--gold-ink);line-height:1.3}
+html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
+.reach-panel{overflow:clip}
+.reach-panel .scrollcue{margin:6px -20px -24px;bottom:0;padding:24px 0 12px;background:linear-gradient(to bottom,rgba(251,245,229,0),var(--page) 45%)}
+@media (prefers-reduced-motion:reduce){.calmenu{animation:none}}
+
+/* v14: switcher as a white pill with a globe, the chosen language a filled gold pill */
+.lang{height:42px;gap:2px;padding:3px 3px 3px 9px;background:#fffefa;border-color:#e6d6b2;box-shadow:0 6px 16px -8px rgba(78,66,30,.35)}
+.lang .globe{width:19px;height:19px;flex:none;color:var(--gold-ink);margin-right:3px}
+.lang button{height:34px;min-width:0;padding:0 13px;font:700 15px/1 var(--f-text);letter-spacing:.01em;color:var(--ink)}
+.lang button.hi{font:600 14.5px/1 var(--f-deva);padding:2px 12px 0}
+.lang button[aria-pressed="true"]{background:linear-gradient(180deg,#c3a061,#a6824f);color:#fffdf6;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+@media (max-width:520px){
+  /* the bigger pill takes its own row under the names, at the right, across from the progress dots */
+  .hud:not(.bare) .mono,.hud:not(.bare) .dots{display:none}
+  .hud:not(.bare) .hudR{flex:1}
+  .hud:not(.bare) .hudR .music{margin-right:auto}
+  .cardX{top:-5px;right:-5px}
+  /* the wider pill leaves no room for "Celebration 1 of 6" in the top row, so it gets its own line above the card */
+  .stopTag{align-self:center;margin:44px 0 0}
+  .fnWrap{width:min(100%,calc((100dvh - 176px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px)}
+}
+/* v14: closing section */
+.closing{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:6px}
+.closing .orn{display:block;width:100%;max-width:420px;height:auto}
+.closing-msg{font-weight:600;font-size:19.5px;line-height:1.42;color:var(--ink);text-wrap:balance;padding:0 6px}
+.closing-from{font-style:italic;font-weight:700;font-size:18px;color:var(--gold-ink);text-wrap:balance}
+.closing-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;width:100%}
+.cbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:999px;cursor:pointer;
+  font:700 16.5px/1.15 var(--f-text);color:var(--ink);background:#fffdf7;border:1px solid var(--gold-light);text-decoration:none;
+  box-shadow:0 6px 16px -12px rgba(78,66,30,.5);transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.cbtn svg{width:19px;height:19px;flex:none}
+.cbtn:active{transform:scale(.97)}
+.cbtn.wa{color:#2f6b45;border-color:#a9c7b1}
+.cbtn.gold{color:var(--gold-ink);background:#f6eedb}
+.cbtn.done{color:#2f6b45;border-color:#a9c7b1}
+@media (hover:hover) and (pointer:fine){.cbtn:hover{background:#fbf3df}}
+@media (max-width:420px){.cbtn.wa,.cbtn:not(.wa):not(.gold){flex:1 1 100%}.cbtn.gold{flex:1 1 100%}}
+.closing-foot{width:100%;margin-top:16px;padding-top:14px;border-top:1px solid var(--gold-light);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cf-where{font-weight:600;font-size:15.5px;line-height:1.4;color:var(--ink-soft);text-wrap:balance;padding:0 8px}
+.cf-where svg{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:5px;color:var(--gold-ink)}
+.cf-when{margin-top:-6px;font-weight:700;font-size:15.5px;color:var(--ink-soft);font-variant-numeric:lining-nums}
+.cf-love{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16.5px;color:var(--gold-ink)}
+.cf-love svg{width:17px;height:17px;flex:none}
+html[lang="hi"] .closing-msg{font-size:17.5px;line-height:1.6}
+/* v15: calmer chrome */
+.hud{background:linear-gradient(180deg,rgba(251,245,229,.92),rgba(251,245,229,.6) 70%,rgba(251,245,229,0))}
+.hud .music.inhud,.skip{height:38px;min-height:38px}
+.hud .music.inhud{width:38px}
+.skip{padding:0 14px;font-size:15.5px}
+.lang{height:38px;padding:2px 2px 2px 8px}
+.lang .globe{width:16px;height:16px;margin-right:2px}
+.lang button{height:32px;padding:0 11px;font-size:14px}
+.lang button.hi{font-size:13.5px;padding:2px 10px 0}
+.finaleTop{display:flex;justify-content:flex-end;margin-bottom:-6px}
+.sheetActions{gap:4px;padding-top:6px}
+.sheetActions .scrollcue{position:static;margin:0;padding:0;background:none;flex-direction:row;gap:5px;align-self:center;
+  font-size:14.5px;letter-spacing:.02em;min-height:24px}
+.sheetActions .scrollcue svg{width:18px;height:18px}
+.sheetActions .scrollcue.gone{opacity:0}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
