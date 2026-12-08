@@ -494,6 +494,14 @@ html[lang="hi"] .closing-msg{font-size:17.5px;line-height:1.6}
   font-size:14.5px;letter-spacing:.02em;min-height:24px}
 .sheetActions .scrollcue svg{width:18px;height:18px}
 .sheetActions .scrollcue.gone{opacity:0}
+/* v16: two routes on the How to reach map, one colour each */
+.reach-panel .ri{--c:#8e1b3a}
+.reach-panel .rm{--c:#1d6b73}
+.reach-panel .routeh{align-self:stretch;margin:14px 0 2px;display:flex;align-items:center;gap:10px;font:700 15px/1.3 var(--f-display);color:var(--c);text-align:left}
+.reach-panel .routeh.first{margin-top:4px}
+.reach-panel .routeh .sw{flex:none;width:30px;border-top:3.4px dotted var(--c)}
+.reach-panel .rsteps.ri .n,.reach-panel .rsteps.rm .n{border-color:var(--c);color:var(--c)}
+html[lang="hi"] .reach-panel .routeh{font:600 16px/1.4 var(--f-deva)}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>

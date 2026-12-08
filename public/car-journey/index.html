@@ -499,6 +499,14 @@ html[lang="hi"] .closing-msg{font-size:17.5px;line-height:1.6}
   font-size:14.5px;letter-spacing:.02em;min-height:24px}
 .sheetActions .scrollcue svg{width:18px;height:18px}
 .sheetActions .scrollcue.gone{opacity:0}
+/* v16: two routes on the How to reach map, one colour each */
+.reach-panel .ri{--c:#8e1b3a}
+.reach-panel .rm{--c:#1d6b73}
+.reach-panel .routeh{align-self:stretch;margin:14px 0 2px;display:flex;align-items:center;gap:10px;font:700 15px/1.3 var(--f-display);color:var(--c);text-align:left}
+.reach-panel .routeh.first{margin-top:4px}
+.reach-panel .routeh .sw{flex:none;width:30px;border-top:3.4px dotted var(--c)}
+.reach-panel .rsteps.ri .n,.reach-panel .rsteps.rm .n{border-color:var(--c);color:var(--c)}
+html[lang="hi"] .reach-panel .routeh{font:600 16px/1.4 var(--f-deva)}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -2060,9 +2068,19 @@ function PreWedding() {
 }
 /* ---------- How to reach: the hand-drawn map of the last 2 km (from the map-design page "Finding Heaven Space", Dec 2 version: starts from Indore, 5 steps) ----------
    Built once into its own svg; ids are prefixed rm so they don't clash with the journey map. */
-const RM_SVG = "<defs><linearGradient id=\"rmCarBody\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a33a46\"/><stop offset=\".55\" stop-color=\"#7d2230\"/><stop offset=\"1\" stop-color=\"#561520\"/></linearGradient><linearGradient id=\"rmCarChrome\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbf3dc\"/><stop offset=\"1\" stop-color=\"#b59a64\"/></linearGradient></defs><g data-k=\"fields\"></g><g data-k=\"sideRoads\"></g><g data-k=\"road\"></g><g data-k=\"trees\"></g><g data-k=\"scenery\"></g><g data-k=\"trail\"></g><g data-k=\"badges\"></g><g data-k=\"labels\"></g><g data-k=\"carLayer\"></g><g data-k=\"bridge\"></g><g data-k=\"bubbleLayer\"></g>";
-const RM_LABEL = "Drawn map: coming from Indore along NH 52, past UP Bihar restaurant and the Parshuram Janmasthali board, left exit to Hari Om Kirana Bhandar, right under the highway on Hasalpur Road, then left past Chaudhary Iron Work and the Indian Oil pump to Heaven Space Resort";
-const RM_STEPS = ["Coming from <b>Indore</b> on NH&nbsp;52, pass <b>UP Bihar restaurant</b>, then a green board for <b>Parshuram Janmasthali, 4&nbsp;km</b>.", "Take the <b>exit on your left</b> towards Hasalpur Road and change lanes.", "Turn right at <b>Hari Om Kirana Bhandar</b> onto Hasalpur Road.<small>It goes under the highway.</small>", "Turn left after the underpass. Pass <b>Chaudhary Iron Work</b>, then the <b>Indian Oil pump</b>, both on your right.", "Turn right into <b>Heaven Space Resort</b>, just after the pump."];
+const RM_SVG = "<defs><linearGradient id=\"rmCarBody\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a33a46\"/><stop offset=\".55\" stop-color=\"#7d2230\"/><stop offset=\"1\" stop-color=\"#561520\"/></linearGradient><linearGradient id=\"rmCarBody2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3a9aa2\"/><stop offset=\".55\" stop-color=\"#1d6b73\"/><stop offset=\"1\" stop-color=\"#124a50\"/></linearGradient><linearGradient id=\"rmCarChrome\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbf3dc\"/><stop offset=\"1\" stop-color=\"#b59a64\"/></linearGradient></defs><g data-k=\"fields\"></g><g data-k=\"sideRoads\"></g><g data-k=\"road\"></g><g data-k=\"trees\"></g><g data-k=\"scenery\"></g><g data-k=\"trail\"></g><g data-k=\"badges\"></g><g data-k=\"labels\"></g><g data-k=\"carLayer\"></g><g data-k=\"bridge\"></g><g data-k=\"bubbleLayer\"></g>";
+const RM_LABEL = "Drawn map with two routes to Heaven Space Resort. In maroon, from Indore: along NH 52 past UP Bihar restaurant and the Parshuram Janmasthali board, left exit to Hari Om Kirana Bhandar, right under the highway on Hasalpur Road, then left down the side road past Chaudhary Iron Work and the Indian Oil pump to the resort. In teal, from the Manpur side: up NH 52 towards Indore, left exit onto the side road about 600 m before the resort, opposite a petrol pump, then the resort on the left, just before the Indian Oil pump.";
+const RM_ROUTES = [{
+  k: "ri",
+  name: "From Indore",
+  en: ["On NH&nbsp;52, pass <b>UP Bihar</b> and the green <b>Parshuram</b> board.", "<b>Exit left</b> and change lanes.", "<b>Right</b> at Hari Om Kirana, under the highway.", "<b>Left</b> onto the side road, past Iron Work and Indian Oil.", "Resort on your <b>right</b>."],
+  hi: ["राष्ट्रीय राजमार्ग&nbsp;52 पर <b>यूपी बिहार</b> और <b>परशुराम</b> का हरा बोर्ड पार करें।", "<b>बाईं ओर निकलें</b> और लेन बदलें।", "हरि ओम किराना पर <b>दाएँ</b> मुड़ें और हाईवे के नीचे से निकलें।", "<b>बाएँ</b> मुड़कर साइड रोड पर चलें, आयरन वर्क और इंडियन ऑयल को पार करते हुए।", "रिसॉर्ट आपके <b>दाईं</b> ओर है।"]
+}, {
+  k: "rm",
+  name: "From Manpur side",
+  en: ["On NH&nbsp;52, head towards <b>Indore</b>.", "<b>Exit left</b> 600&nbsp;m before the resort, opposite a petrol pump.", "Resort on your <b>left</b>, just before Indian Oil."],
+  hi: ["राष्ट्रीय राजमार्ग&nbsp;52 पर <b>इंदौर</b> की ओर चलें।", "रिसॉर्ट से 600&nbsp;मीटर पहले, पेट्रोल पंप के सामने <b>बाईं ओर निकलें</b>।", "इंडियन ऑयल से ठीक पहले, रिसॉर्ट आपके <b>बाईं</b> ओर है।"]
+}];
 
 /* ---------- Hindi / English (v13). English is the default. Hindi swaps each piece of copy in place from this list,
    so the React tree stays in English and switching back restores every line. Names are in Devanagari transliteration. ---------- */
@@ -2136,14 +2154,19 @@ const HI = {
   "tap here to open": "खोलने के लिए यहाँ टैप करें",
   "How to reach": "कैसे पहुँचें",
   "Finding Heaven Space": "हेवन स्पेस तक का रास्ता",
-  "Coming from Indore on NH 52, follow the little car.": "इंदौर से राष्ट्रीय राजमार्ग 52 पर आते हुए, छोटी कार के पीछे चलें।",
+  "Find the side you're coming from, then follow its little car.": "आप जिस ओर से आ रहे हैं, वह रास्ता चुनें और उसकी छोटी कार के पीछे चलें।",
   "Hasalpur Rd": "हसलपुर रोड",
   "underpass": "अंडरपास",
   "exit left,": "बाएँ निकलें,",
   "change lanes": "लेन बदलें",
   "Janapav Kuti": "जानापाव कुटी",
   "From Indore": "इंदौर से",
-  "towards Manpur": "मानपुर की ओर",
+  "From Manpur side": "मानपुर की ओर से",
+  "NH 52": "राष्ट्रीय राजमार्ग 52",
+  "exit left": "बाएँ निकलें",
+  "to the side road": "साइड रोड पर",
+  "Petrol pump": "पेट्रोल पंप",
+  "across from the exit": "निकास के सामने",
   "Parshuram Janmasthali": "परशुराम जन्मस्थली",
   "4 km": "4 कि.मी.",
   "not to scale": "पैमाने पर नहीं",
@@ -2220,7 +2243,6 @@ const HI = {
   "The drawing isn't to scale. Use Google Maps for live directions.": "यह नक्शा पैमाने पर नहीं है। लाइव रास्ते के लिए गूगल मैप्स देखें।",
   "Share on WhatsApp": "व्हाट्सऐप पर शेयर करें"
 };
-const RM_STEPS_HI = ["<b>इंदौर</b> से राष्ट्रीय राजमार्ग&nbsp;52 पर आते हुए <b>यूपी बिहार रेस्टोरेंट</b> पार करें, फिर <b>परशुराम जन्मस्थली, 4&nbsp;कि.मी.</b> का हरा बोर्ड आएगा।", "हसलपुर रोड की ओर <b>बाईं ओर का निकास</b> लें और लेन बदलें।", "<b>हरि ओम किराना भंडार</b> पर दाएँ मुड़कर हसलपुर रोड पर आएँ।<small>यह रास्ता हाईवे के नीचे से जाता है।</small>", "अंडरपास के बाद बाएँ मुड़ें। <b>चौधरी आयरन वर्क</b> और फिर <b>इंडियन ऑयल पंप</b> आएगा, दोनों आपके दाईं ओर।", "पंप के ठीक बाद दाएँ मुड़कर <b>हेवन स्पेस रिसॉर्ट</b> में आएँ।"];
 const tnorm = s => s.replace(/\s+/g, " ").trim();
 const tx = s => LANG === "hi" && HI[tnorm(s)] != null ? HI[tnorm(s)] : s;
 const i18n = {
@@ -2532,12 +2554,14 @@ function ScrollMore({
   })), "Scroll for more");
 }
 function buildRouteMap(svg) {
+  /* v16: two routes on one map, from the map-design page. Maroon from Indore, teal from the Manpur side.
+     Copy goes through tx(), and the whole map is rebuilt when the language changes. */
   const NS = "http://www.w3.org/2000/svg";
   const $ = id => svg.querySelector('[data-k="' + id + '"]');
   const reduce = reduceMotion;
 
-  /* The highway. Down the page is south-west along NH 52, towards Manpur. */
-  const ROAD = "M262,-30 C262,60 270,110 262,170 S234,300 238,400 S260,620 252,740 S236,900 240,1040";
+  /* The highway. Down the page is south-west along NH 52, towards Manpur. Indore traffic comes in at the top, Manpur-side traffic at the bottom. */
+  const ROAD = "M262,-30 C262,60 270,110 262,170 S234,300 238,400 S260,620 252,740 S236,900 240,1040 S250,1180 250,1260";
   const ROAD_W = 46;
   function el(tag, attrs, parent, html) {
     const n = document.createElementNS(NS, tag);
@@ -2546,6 +2570,8 @@ function buildRouteMap(svg) {
     if (parent) parent.appendChild(n);
     return n;
   }
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const T = s => esc(tx(s));
 
   /* road layers, in the invite's cream-on-cream style */
   const roadG = $("road");
@@ -2642,8 +2668,54 @@ function buildRouteMap(svg) {
   const underX = roadX(J.y);
   const under = hasPts.reduce((m, p) => Math.abs(p[0] - underX) < Math.abs(m[0] - underX) ? p : m);
   const H = hasPts.reduce((m, p) => Math.abs(p[0] - (roadLeft(under[1]) - 6)) < Math.abs(m[0] - (roadLeft(under[1]) - 6)) ? p : m);
-  const L0 = half(522, -1); // back onto the west side, heading south
+  /* the side road west of the highway: both routes use it, one each way */
+  const SVC_OFF = 46,
+    SVC_TOP = 540,
+    SVC_BOT = 1016,
+    EXIT_Y = 1066;
+  const svcX = y => roadX(y) - SVC_OFF;
+  const L0 = {
+    x: svcX(SVC_TOP) + 4,
+    y: SVC_TOP
+  }; // the ramp lands on the side road's southbound lane
   const RAMP = `M${H[0].toFixed(1)},${H[1].toFixed(1)} C${(H[0] - 18).toFixed(1)},${(H[1] + 2).toFixed(1)} ${(L0.x - 6).toFixed(1)},${(L0.y - 44).toFixed(1)} ${L0.x.toFixed(1)},${L0.y.toFixed(1)}`;
+  const svcPts = [];
+  for (let y = SVC_TOP - 6; y <= SVC_BOT; y += 6) svcPts.push([svcX(y), y]);
+  const SVC = "M" + svcPts.map(q => q[0].toFixed(1) + "," + q[1]).join(" L");
+  const MX = half(EXIT_Y, -1); // where Manpur-side traffic leaves the highway
+  const MSLIP = `M${MX.x.toFixed(1)},${MX.y.toFixed(1)} C${(MX.x - 2).toFixed(1)},${(MX.y - 30).toFixed(1)} ${svcX(SVC_BOT).toFixed(1)},${SVC_BOT + 26} ${svcX(SVC_BOT).toFixed(1)},${SVC_BOT}`;
+  for (const [d, w] of [[SVC, 20], [MSLIP, 16]]) {
+    el("path", {
+      d,
+      fill: "none",
+      stroke: "#e9dcbc",
+      "stroke-width": w,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    }, sideG);
+    el("path", {
+      d,
+      fill: "none",
+      stroke: "#f7f0dc",
+      "stroke-width": w - 5,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    }, sideG);
+  }
+  el("text", {
+    x: (svcX(1040) - 16).toFixed(1),
+    y: 1048,
+    "text-anchor": "end",
+    class: "svgNote",
+    style: "font-size:12.5px"
+  }, sideG, T("exit left"));
+  el("text", {
+    x: (svcX(1040) - 16).toFixed(1),
+    y: 1063,
+    "text-anchor": "end",
+    class: "svgNote",
+    style: "font-size:12.5px"
+  }, sideG, T("to the side road"));
   for (const [d, w] of [[HASALPUR, 18], [SLIP, 16], [RAMP, 14]]) {
     el("path", {
       d,
@@ -2676,26 +2748,26 @@ function buildRouteMap(svg) {
   }, sideG);
   el("text", {
     class: "svgNote"
-  }, sideG, "<textPath href='#rmHasalpurText' startOffset='2'>Hasalpur Rd</textPath>");
+  }, sideG, "<textPath href='#rmHasalpurText' startOffset='2'>" + T("Hasalpur Rd") + "</textPath>");
   el("text", {
     x: (roadLeft(under[1]) - 8).toFixed(1),
     y: (under[1] - 13).toFixed(1),
     "text-anchor": "end",
     class: "svgNote",
     style: "font-size:12.5px"
-  }, sideG, "underpass");
+  }, sideG, T("underpass"));
   el("text", {
     x: 320,
     y: 384,
     class: "svgNote",
     style: "font-size:12.5px"
-  }, sideG, "exit left,");
+  }, sideG, T("exit left,"));
   el("text", {
     x: 320,
     y: 399,
     class: "svgNote",
     style: "font-size:12.5px"
-  }, sideG, "change lanes");
+  }, sideG, T("change lanes"));
   // Janapav Kuti village, east of the junction
   const vg = el("g", {}, sideG);
   [[300, 624], [318, 632], [336, 620], [350, 638], [312, 662], [330, 656], [352, 668]].forEach(([x, y], k) => {
@@ -2720,22 +2792,30 @@ function buildRouteMap(svg) {
     y: 604,
     "text-anchor": "middle",
     class: "svgPlace"
-  }, sideG, "Janapav Kuti");
+  }, sideG, T("Janapav Kuti"));
 
   /* top and bottom of the highway */
   const topG = $("scenery");
   // coming in from Indore at the top of the highway
   el("g", {
     transform: "translate(176,30)"
-  }, topG, `<rect x='-50' y='-14' width='100' height='26' rx='13' fill='#fffaf0' stroke='#a6824f' stroke-width='1.2'/>
-   <text y='4.2' text-anchor='middle' style='font:700 11.5px var(--f-display);fill:#3b3920'>From Indore</text>
+  }, topG, `<rect x='-50' y='-14' width='100' height='26' rx='13' fill='#fffaf0' stroke='#8e1b3a' stroke-width='1.4'/>
+   <text y='4.2' text-anchor='middle' style='font:700 11.5px var(--f-display);fill:#3b3920'>${T("From Indore")}</text>
    <path d='M30,14 C36,30 44,40 52,48' fill='none' stroke='#8e1b3a' stroke-width='2' stroke-linecap='round'/>
    <path d='M45.5,47.5 L52.5,48.5 L51.5,41.5' fill='none' stroke='#8e1b3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>`);
-  el("text", {
-    x: 276,
-    y: 993,
-    class: "svgNote"
-  }, topG, "towards Manpur");
+  const MP = half(1130, -1);
+  el("g", {}, topG, `<rect x='40' y='1158' width='168' height='26' rx='13' fill='#fffaf0' stroke='#1d6b73' stroke-width='1.4'/>
+   <text x='124' y='1175.2' text-anchor='middle' style='font:700 11.5px var(--f-display);fill:#3b3920'>${T("From Manpur side")}</text>
+   <path d='M196,1158 C206,1148 ${(MP.x - 20).toFixed(1)},${(MP.y + 14).toFixed(1)} ${(MP.x - 5).toFixed(1)},${(MP.y + 4).toFixed(1)}' fill='none' stroke='#1d6b73' stroke-width='2' stroke-linecap='round'/>
+   <path d='M${(MP.x - 12).toFixed(1)},${(MP.y + 1).toFixed(1)} L${(MP.x - 5).toFixed(1)},${(MP.y + 4).toFixed(1)} L${(MP.x - 9).toFixed(1)},${(MP.y + 10).toFixed(1)}' fill='none' stroke='#1d6b73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>`);
+  // legend: one colour per route
+  el("g", {
+    transform: "translate(12,58)"
+  }, topG, `<rect width='170' height='56' rx='10' fill='#fffaf0' stroke='#d9c49a' stroke-width='1.2'/>
+   <path d='M14,19 H46' stroke='#8e1b3a' stroke-width='3.2' stroke-dasharray='1 6.5' stroke-linecap='round'/>
+   <text x='56' y='23.6' style='font:italic 700 14.5px var(--f-text);fill:#3b3920'>${T("From Indore")}</text>
+   <path d='M14,39 H46' stroke='#1d6b73' stroke-width='3.2' stroke-dasharray='1 6.5' stroke-linecap='round'/>
+   <text x='56' y='43.6' style='font:italic 700 14.5px var(--f-text);fill:#3b3920'>${T("From Manpur side")}</text>`);
   // NH 52 shield
   el("g", {
     transform: `translate(${roadX(282)},282)`
@@ -2745,7 +2825,7 @@ function buildRouteMap(svg) {
     y: 287,
     "text-anchor": "end",
     class: "svgNote"
-  }, topG, "NH 52");
+  }, topG, T("NH 52"));
   // the green direction board just before the exit
   const BOARD = {
     x: roadRight(326) + 58,
@@ -2757,8 +2837,8 @@ function buildRouteMap(svg) {
    <path d='M-32,0 V-22 M32,0 V-22' stroke='#5b3b1e' stroke-width='3' stroke-linecap='round'/><path d='M-32,0 V-22 M32,0 V-22' stroke='#9aa3a8' stroke-width='1.4' stroke-linecap='round'/>
    <rect x='-50' y='-47' width='100' height='27' rx='3' fill='#2f7a43' stroke='#1f4f2c' stroke-width='1.2'/>
    <rect x='-47.5' y='-44.5' width='95' height='22' rx='2' fill='none' stroke='#fffaf0' stroke-width='.9'/>
-   <text x='0' y='-35.2' text-anchor='middle' style='font:700 7.3px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#fffaf0'>Parshuram Janmasthali</text>
-   <text x='0' y='-26' text-anchor='middle' style='font:700 7.3px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#fffaf0'>4 km</text>`);
+   <text x='0' y='-35.2' text-anchor='middle' style='font:700 7.3px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#fffaf0'>${T("Parshuram Janmasthali")}</text>
+   <text x='0' y='-26' text-anchor='middle' style='font:700 7.3px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#fffaf0'>${T("4 km")}</text>`);
   // compass: down the page is south-west, so north points up and to the left
   el("g", {
     transform: "translate(352,128)"
@@ -2772,7 +2852,7 @@ function buildRouteMap(svg) {
     "text-anchor": "middle",
     class: "svgNote",
     style: "font-size:12px"
-  }, topG, "not to scale");
+  }, topG, T("not to scale"));
 
   /* ---------- hand-drawn scenes (same line and colour as the invite's map vignettes) ---------- */
   const VO = "stroke='#5b3b1e' stroke-width='1.2' stroke-linejoin='round'";
@@ -2862,7 +2942,7 @@ ${Array.from({
     }, (_, k) => {
       const t = k / 10,
         x = -28 + 56 * t,
-        y = -49 + (-29 + 29 * 0) * 0 - 2 * (1 - t) * t * 29 * 1.0;
+        y = -49 - 2 * (1 - t) * t * 29;
       return `<circle cx='${x.toFixed(1)}' cy='${(y + 3).toFixed(1)}' r='2.3' fill='${k % 2 ? "#f6c341" : "#f08a24"}' ${VO_THIN}/>`;
     }).join("")}
 ${[-18, -9, 0, 9, 18].map(x => {
@@ -2901,7 +2981,7 @@ ${plate(-96, 62, "HEAVEN SPACE")}
     sub: "on your right"
   }, {
     key: "pump",
-    x: 170,
+    x: 150,
     y: 740,
     s: .88,
     title: "Indian Oil pump",
@@ -2914,6 +2994,14 @@ ${plate(-96, 62, "HEAVEN SPACE")}
     title: "Heaven Space Resort",
     sub: "you've arrived",
     end: true
+  }, {
+    key: "pump",
+    x: 334,
+    y: 1062,
+    s: .8,
+    side: 1,
+    title: "Petrol pump",
+    sub: "across from the exit"
   }];
   const GATE = STOPS[4];
   const scG = $("scenery");
@@ -2933,15 +3021,31 @@ ${plate(-96, 62, "HEAVEN SPACE")}
   });
   pts.push(H);
   pathPts(RAMP, 4).slice(1).forEach(p => pts.push(p));
-  for (let y = Math.ceil(L0.y) + 4; y <= 848; y += 4) {
-    const p = half(y, -1);
-    pts.push([p.x, p.y]);
-  }
+  for (let y = Math.ceil(L0.y) + 4; y <= 888; y += 4) pts.push([svcX(y) + 4, y]);
   const last = pts[pts.length - 1];
-  const TRAIL = "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L") + ` C${(last[0] - 2).toFixed(1)},${(last[1] + 30).toFixed(1)} ${(GATE.x + 64).toFixed(1)},${GATE.y + 4} ${GATE.x + 8},${GATE.y + 4}`;
+  const TRAIL = "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L") + ` C${last[0].toFixed(1)},${(last[1] + 16).toFixed(1)} ${(GATE.x + 50).toFixed(1)},${GATE.y + 4} ${GATE.x + 8},${GATE.y + 4}`;
+  /* Manpur-side trail: up the highway's left-hand lane, exit left, up the side road's northbound lane, into the gate */
+  const mpts = [];
+  for (let y = 1196; y > EXIT_Y; y -= 4) {
+    const p = half(y, -1);
+    mpts.push([p.x, p.y]);
+  }
+  pathPts(MSLIP, 4).forEach(p => mpts.push([p[0] - 4 * Math.min(1, Math.max(0, (EXIT_Y - p[1]) / 50)), p[1]]));
+  for (let y = SVC_BOT - 4; y >= 932; y -= 4) mpts.push([svcX(y) - 4, y]);
+  const mlast = mpts[mpts.length - 1];
+  const TRAIL2 = "M" + mpts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L") + ` C${mlast[0].toFixed(1)},${(mlast[1] - 14).toFixed(1)} ${(GATE.x + 50).toFixed(1)},${GATE.y + 4} ${GATE.x + 8},${GATE.y + 4}`;
   const trG = $("trail");
   el("path", {
     d: TRAIL,
+    fill: "none",
+    stroke: "#fffaf0",
+    "stroke-width": 7,
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    opacity: .9
+  }, trG);
+  el("path", {
+    d: TRAIL2,
     fill: "none",
     stroke: "#fffaf0",
     "stroke-width": 7,
@@ -2953,7 +3057,16 @@ ${plate(-96, 62, "HEAVEN SPACE")}
     d: TRAIL,
     fill: "none",
     stroke: "#8e1b3a",
-    "stroke-width": 3,
+    "stroke-width": 3.2,
+    "stroke-dasharray": "1 6.5",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round"
+  }, trG);
+  const trailPath2 = el("path", {
+    d: TRAIL2,
+    fill: "none",
+    stroke: "#1d6b73",
+    "stroke-width": 3.2,
     "stroke-dasharray": "1 6.5",
     "stroke-linecap": "round",
     "stroke-linejoin": "round"
@@ -3015,25 +3128,29 @@ ${plate(-96, 62, "HEAVEN SPACE")}
     "stroke-linecap": "round"
   }, brG);
 
-  /* numbered badges matching the list, on the far half of the road */
+  /* numbered badges matching the two lists, on the far half of the road */
   const bG = $("badges");
-  const badge = (n, x, y) => {
+  const badge = (n, x, y, c = "#8e1b3a") => {
     el("g", {
       transform: `translate(${x.toFixed(1)},${y.toFixed(1)})`
-    }, bG, `<circle r='10' fill='#fffaf0' stroke='#a6824f' stroke-width='1.3'/><text y='4.2' text-anchor='middle' class='svgNum'>${n}</text>`);
+    }, bG, `<circle r='10' fill='#fffaf0' stroke='${c}' stroke-width='1.6'/><text y='4.2' text-anchor='middle' class='svgNum' style='fill:${c}'>${n}</text>`);
   };
   badge(1, half(226, -1).x - 2, 226);
   badge(2, half(338, -1).x - 2, 338);
   badge(3, J.x + 26, J.y - 22);
   badge(4, H[0] - 34, H[1] + 34);
-  badge(5, half(840, 1).x + 2, 840);
+  badge(5, half(866, -1).x + 2, 866);
+  const TEAL = "#1d6b73";
+  badge(1, half(1124, 1).x + 2, 1124, TEAL);
+  badge(2, half(1062, 1).x + 2, 1062, TEAL);
+  badge(3, half(952, -1).x + 2, 952, TEAL);
 
   /* ---------- labels: sized to their text, kept clear of the road ---------- */
   const lG = $("labels");
   function layoutLabels() {
     lG.innerHTML = "";
     STOPS.forEach(st => {
-      const top = st.y + 9;
+      const top = st.y + (st.end ? 24 : 9);
       const g = el("g", {}, lG);
       const box = el("rect", {
         rx: 10,
@@ -3043,13 +3160,13 @@ ${plate(-96, 62, "HEAVEN SPACE")}
       }, g);
       const t1 = el("text", {
         class: "svgTitle"
-      }, g, st.title);
+      }, g, T(st.title));
       const t2 = el("text", {
         class: "svgSub"
-      }, g, st.sub);
+      }, g, T(st.sub));
       let w = Math.max(t1.getComputedTextLength(), t2.getComputedTextLength()) + 24;
       const minLeft = st.side === 1 ? roadRight(top + 20) + 6 : 8;
-      const maxRight = st.side === 1 ? 392 : Math.min(392, roadLeft(top + 20) - 6),
+      const maxRight = st.side === 1 ? 392 : Math.min(392, roadLeft(top + 20) - 6, top + 20 > SVC_TOP - 20 && top + 20 < SVC_BOT + 20 ? svcX(top + 20) - 12 : 999),
         avail = maxRight - minLeft;
       if (w > avail) {
         const k = (avail - 24) / (w - 24);
@@ -3057,8 +3174,8 @@ ${plate(-96, 62, "HEAVEN SPACE")}
         t2.style.fontSize = (14 * k).toFixed(2) + "px";
         w = avail;
       }
-      let x = Math.max(minLeft, Math.min(st.x - w / 2, maxRight - w));
-      const h = 42;
+      const x = Math.max(minLeft, Math.min(st.x - w / 2, maxRight - w));
+      const h = LANG === "hi" ? 46 : 42;
       box.setAttribute("x", x);
       box.setAttribute("y", top);
       box.setAttribute("width", w);
@@ -3066,7 +3183,7 @@ ${plate(-96, 62, "HEAVEN SPACE")}
       t1.setAttribute("x", x + 12);
       t1.setAttribute("y", top + 18);
       t2.setAttribute("x", x + 12);
-      t2.setAttribute("y", top + 35);
+      t2.setAttribute("y", top + (LANG === "hi" ? 37 : 35));
       st.box = {
         x,
         y: top,
@@ -3098,9 +3215,9 @@ ${plate(-96, 62, "HEAVEN SPACE")}
     const r = rng(7),
       g = $("fields");
     const tones = ["rgba(143,189,88,.20)", "rgba(166,207,108,.24)", "rgba(217,196,154,.26)", "rgba(196,214,140,.22)"];
-    for (let k = 0; k < 34; k++) {
+    for (let k = 0; k < 42; k++) {
       const x = r() * 420 - 10,
-        y = 10 + r() * 980,
+        y = 10 + r() * 1180,
         w = 46 + r() * 70,
         h = 24 + r() * 34;
       el("rect", {
@@ -3139,15 +3256,25 @@ ${plate(-96, 62, "HEAVEN SPACE")}
       w: 96,
       h: 90
     }, {
-      x: 268,
-      y: 972,
-      w: 132,
-      h: 28
-    }, {
       x: 276,
       y: 14,
       w: 124,
       h: 30
+    }, {
+      x: 6,
+      y: 52,
+      w: 182,
+      h: 68
+    }, {
+      x: 34,
+      y: 1140,
+      w: 180,
+      h: 50
+    }, {
+      x: 96,
+      y: 1030,
+      w: 110,
+      h: 40
     }, {
       x: BOARD.x - 54,
       y: BOARD.y - 52,
@@ -3194,11 +3321,11 @@ ${plate(-96, 62, "HEAVEN SPACE")}
         h: st.box.h + 8
       });
     });
-    const hit = (x, y, rad) => blocked.some(b => x + rad > b.x && x - rad < b.x + b.w && y + rad > b.y && y - rad < b.y + b.h) || Math.abs(x - roadX(y)) < ROAD_W / 2 + rad + 4;
+    const hit = (x, y, rad) => blocked.some(b => x + rad > b.x && x - rad < b.x + b.w && y + rad > b.y && y - rad < b.y + b.h) || Math.abs(x - roadX(y)) < ROAD_W / 2 + rad + 4 || y > SVC_TOP - 20 && y < EXIT_Y + 10 && x < roadX(y) && x > svcX(y) - 10 - rad - 6;
     let placed = 0;
-    for (let k = 0; k < 500 && placed < 32; k++) {
+    for (let k = 0; k < 600 && placed < 38; k++) {
       const x = 10 + r() * 380,
-        y = 30 + r() * 950,
+        y = 30 + r() * 1140,
         s = .7 + r() * .5;
       if (hit(x, y - 9 * s, 12 * s)) continue;
       blocked.push({
@@ -3216,10 +3343,10 @@ ${plate(-96, 62, "HEAVEN SPACE")}
   }
   growTrees();
 
-  /* ---------- the car: the invite's maroon tourer, smaller, facing the way it drives ---------- */
+  /* ---------- the cars: the invite's tourer, smaller, facing the way they drive; maroon from Indore, teal from the Manpur side ---------- */
   const carLayer = $("carLayer");
   const garland = [];
-  [[-54, -28], [-28, -2], [-2, 22]].forEach(([a, b], s) => {
+  [[-54, -28], [-28, -2], [-2, 22]].forEach(([a, b]) => {
     for (let k = 0; k <= 7; k++) {
       const t = k / 7,
         x = a + (b - a) * t,
@@ -3251,13 +3378,23 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
     transform: `scale(${-SC},${SC})`
   }, car, CAR);
   const wheels = [...carBody.querySelectorAll(".wheel")];
-  const TL = trailPath.getTotalLength();
-  function placeCar(d) {
-    const p = trailPath.getPointAtLength(d);
-    car.setAttribute("transform", `translate(${p.x.toFixed(2)},${(p.y + 4).toFixed(2)})`);
+  const car2 = el("g", {}, carLayer);
+  const carBody2 = el("g", {
+    transform: `scale(${-SC},${SC})`
+  }, car2, CAR.replace(/url\(#rmCarBody\)/g, "url(#rmCarBody2)"));
+  const wheels2 = [...carBody2.querySelectorAll(".wheel")];
+  function placeOn(path, g, ws, d) {
+    const p = path.getPointAtLength(d);
+    g.setAttribute("transform", `translate(${p.x.toFixed(2)},${(p.y + 4).toFixed(2)})`);
     const ang = -(d / (11.5 * SC)) * 180 / Math.PI;
-    wheels.forEach(w => w.setAttribute("transform", `translate(${w.dataset.cx},-10) rotate(${ang.toFixed(1)})`));
+    ws.forEach(w => w.setAttribute("transform", `translate(${w.dataset.cx},-10) rotate(${ang.toFixed(1)})`));
   }
+  const TL = trailPath.getTotalLength();
+  const TL2 = trailPath2.getTotalLength(),
+    PARK2 = TL2 - 50; // parks just short of the gate, beside the Indore car
+  const placeCar = d => placeOn(trailPath, car, wheels, d);
+  const placeCar2 = d => placeOn(trailPath2, car2, wheels2, d);
+
   /* ---------- the lane-change cloud by the green board ---------- */
   const bub = el("g", {
     class: "rmbubble"
@@ -3300,7 +3437,7 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
     y: BY + 21,
     "text-anchor": "middle",
     style: "font:italic 700 15px var(--f-text);fill:#3b3920"
-  }, bub, `<tspan x='${BX + BW / 2}'>Hi we need to change</tspan><tspan x='${BX + BW / 2}' dy='16'>lane from here</tspan>`);
+  }, bub, `<tspan x='${BX + BW / 2}'>${T("Hi we need to change")}</tspan><tspan x='${BX + BW / 2}' dy='16'>${T("lane from here")}</tspan>`);
   // how far along the trail the lane change happens
   let dLane = 0,
     best = 1e9;
@@ -3315,17 +3452,21 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
   const showBubble = d => bub.classList.toggle("on", d > dLane - 110 && d < dLane + 170);
   if (reduce) {
     placeCar(TL);
+    placeCar2(PARK2);
     bub.classList.add("on");
     return () => {
       alive = false;
     };
   }
   placeCar(0);
-  /* the whole drive takes 15 seconds; it starts when the map scrolls into view and pauses off screen */
+  placeCar2(0);
+  /* the whole drive takes 15 seconds; it starts when the map scrolls into view and pauses off screen.
+     The Manpur car drives at the same speed, so it gets there first and waits. */
   const DRIVE = 15000,
     HOLD_START = 1200,
     HOLD_END = 3000,
     CYCLE = HOLD_START + DRIVE + HOLD_END;
+  const DRIVE2 = DRIVE * PARK2 / TL;
   const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
   let elapsed = 0,
     lastT = null,
@@ -3339,6 +3480,7 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
     const t = elapsed % CYCLE;
     const k = t < HOLD_START ? 0 : t > HOLD_START + DRIVE ? 1 : ease((t - HOLD_START) / DRIVE);
     placeCar(k * TL);
+    placeCar2((t < HOLD_START ? 0 : t > HOLD_START + DRIVE2 ? 1 : ease((t - HOLD_START) / DRIVE2)) * PARK2);
     showBubble(k * TL);
     raf = requestAnimationFrame(tick);
   }
@@ -3363,7 +3505,9 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
     if (raf) cancelAnimationFrame(raf);
   };
 }
-function HowToReach() {
+function HowToReach({
+  lang
+}) {
   const ref = useRef(null);
   const pref = useRef(null);
   useEffect(() => {
@@ -3376,7 +3520,7 @@ function HowToReach() {
       console.error(e);
     }
     return () => undo();
-  }, []);
+  }, [lang]);
   return h("section", {
     className: "panel reach-panel",
     ref: pref
@@ -3386,16 +3530,25 @@ function HowToReach() {
     className: "name title"
   }, "Finding Heaven Space"), h("p", {
     className: "italic"
-  }, "Coming from Indore on NH\xA052, follow the little car."), h("div", {
+  }, "Find the side you're coming from, then follow its little car."), h("div", {
     className: "rmap"
   }, h("svg", {
     ref,
-    viewBox: "0 0 400 1000",
+    "data-noi18n": true,
+    viewBox: "0 0 400 1200",
     role: "img",
     "aria-label": RM_LABEL
-  })), h("h3", null, "Turn by turn"), h("ol", {
-    className: "rsteps"
-  }, (LANG === "hi" ? RM_STEPS_HI : RM_STEPS).map((s, k) => h("li", {
+  })), h("h3", null, "Turn by turn"), RM_ROUTES.map((r, ri) => h(React.Fragment, {
+    key: r.k
+  }, h("p", {
+    className: "routeh " + r.k + (ri ? "" : " first")
+  }, h("span", {
+    className: "sw",
+    "aria-hidden": "true"
+  }), r.name), h("ol", {
+    className: "rsteps " + r.k,
+    "data-noi18n": true
+  }, (lang === "hi" ? r.hi : r.en).map((s, k) => h("li", {
     key: k
   }, h("span", {
     className: "n",
@@ -3405,7 +3558,7 @@ function HowToReach() {
     dangerouslySetInnerHTML: {
       __html: s
     }
-  })))), h("p", {
+  })))))), h("p", {
     className: "fine"
   }, "The drawing isn't to scale. Use Google Maps for live directions."), h(ScrollMore, {
     panel: pref
@@ -4287,7 +4440,9 @@ function Finale({
     className: "name vname"
   }, VENUE), /*#__PURE__*/React.createElement("p", {
     className: "addr"
-  }, "Mhow-Manpur Road,", /*#__PURE__*/React.createElement("br", null), "Indore"), /*#__PURE__*/React.createElement(MapsCta, null)), /*#__PURE__*/React.createElement(HowToReach, null), /*#__PURE__*/React.createElement("section", {
+  }, "Mhow-Manpur Road,", /*#__PURE__*/React.createElement("br", null), "Indore"), /*#__PURE__*/React.createElement(MapsCta, null)), /*#__PURE__*/React.createElement(HowToReach, {
+    lang: lang
+  }), /*#__PURE__*/React.createElement("section", {
     className: "panel days-panel"
   }, /*#__PURE__*/React.createElement("p", {
     className: "eyebrow"
