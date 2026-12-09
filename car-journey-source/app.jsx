@@ -36,7 +36,7 @@ const FUNCS = [
     dot: "#1f2a52", tint: "night", anchor: { x: 290, y: 1310 }, pin: { x: 200, y: 1300 }, side: -1 },
   { name: "Baraat", scene: "baraat", fx: "petals", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", venues: [{ w: "from", n: "The Elegant Hall", side: "groom" }, { w: "to", n: "The Golden Royal Hall", side: "bride" }],
     dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 1590 }, pin: { x: 226, y: 1580 }, side: 1 },
-  { name: "Varmaala & Phere", scene: "phere", fx: "petals", cls: "f4", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venues: [{ n: "The Lotus" }],
+  { name: "Varmaala & Phere", scene: "phere", fx: "petals", cls: "f4", bg: "img/f4-mandap.webp", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venues: [{ n: "The Lotus" }],
     dot: "#a5122a", tint: "midday", anchor: { x: 290, y: 1870 }, pin: { x: 212, y: 1860 }, side: -1 },
 ];
 const NUM_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
@@ -428,44 +428,8 @@ ${Array.from({
 ${bloom(73, 133.2, 1.5, "#e8771c", "#f6a723")}${bloom(77.4, 133.6, 1.2, "#c2185b", "#e86a8a")}${leaf(70.8, 133.4, -100, 3)}${bloom(44.6, 136, 1.1, "#f2b705", "#f8d05a")}
 ${[49, 75].map(x => `<path d='M${x - 6.4},144.4 A6.4,6.4 0 0 1 ${x + 6.4},144.4' fill='#6e1430' stroke='#f2c14e' stroke-width='.45'/><circle cx='${x}' cy='145.8' r='4.2' fill='#2b1a10'/><circle cx='${x}' cy='145.8' r='2.6' fill='#f3e3c0'/>${[0, 45, 90, 135].map(a => `<path d='M${x},143.3 V148.3' stroke='${GOLD}' stroke-width='.35' transform='rotate(${a} ${x} 145.8)'/>`).join("")}<circle cx='${x}' cy='145.8' r='.8' fill='${GOLD}'/>`).join("")}
 <path d='M44.8,144 H69.8' stroke='#5a0f22' stroke-width='.6'/></g>`,
-  /* Varmaala & Phere: the two garlands stay; the couple below, exchanging a varmala under a mandap arch */
-  phere: FRAME + `<g class='ca-t'><path d='M8,6.6 H82' stroke='${GOLD}' stroke-width='.8'/>
-${[[13, 41, ["#c0263f", "#fffdf6"]], [49, 77, ["#e8771c", "#f2b705"]]].map(([l, r, cs]) => {
-    const P = t => [0, 1].map(i => {
-      const p = [[l, 6.6], [l, 40], [r, 40], [r, 6.6]];
-      return (1 - t) ** 3 * p[0][i] + 3 * (1 - t) ** 2 * t * p[1][i] + 3 * (1 - t) * t * t * p[2][i] + t ** 3 * p[3][i];
-    });
-    const m = (l + r) / 2;
-    return Array.from({
-      length: 23
-    }, (_, k) => {
-      const [x, y] = P(k / 22);
-      return k % 2 ? bloom(x.toFixed(1), y.toFixed(1), 1.5, cs[1], cs[1] === "#fffdf6" ? "#f1df9a" : "#f8d05a") : `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='1.75' fill='${cs[0]}'/>`;
-    }).join("") + `<path d='M${m - 1},33 l-1.4,7 M${m},33 v7.6 M${m + 1},33 l1.4,7' stroke='${cs[0]}' stroke-width='.55'/>${bloom(m, 32.6, 1.9, cs[0], cs[1])}`;
-  }).join("")}</g>
-<g class='ca-b'><path d='M19,153 V125 Q19,108.5 45,106 Q71,108.5 71,125 V153' fill='none' stroke='${GOLD}' stroke-width='.55' stroke-dasharray='1 1'/>
-${bloom(45, 106, 1.6, "#e8771c", "#f6a723")}${bloom(19, 125, 1.2, "#c2185b", "#e86a8a")}${bloom(71, 125, 1.2, "#c2185b", "#e86a8a")}
-<path d='M14,153.4 H76' stroke='${GOLD}' stroke-width='.6'/>
-${bride(35.6, 153, 2)}${groom(56, 153, 2, -1)}
-<path d='${Array.from({
-    length: 15
-  }, (_, k) => {
-    const t = k / 14,
-      x = 44.4 + (46.4 - 44.4) * t,
-      y = 127.2 + Math.sin(t * Math.PI) * 6.4;
-    return `${k ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`;
-  }).join(" ")}' fill='none' stroke='#2f5d1c' stroke-width='.25'/>
-${Array.from({
-    length: 9
-  }, (_, k) => {
-    const t = (k + 0.5) / 9,
-      a = t * Math.PI,
-      x = 45.4 - Math.cos(a) * 1.6,
-      y = 127.4 + Math.sin(a) * 6.2;
-    return bloom(x.toFixed(2), y.toFixed(2), 0.85, k % 2 ? "#f2b705" : "#e8771c", "#f8d05a");
-  }).join("")}
-${[[28, 111, -20], [62, 112, 30], [25, 117, 60], [58, 117, -40], [24, 128, 10], [66, 130, -10]].map(([x, y, r], k) => `<ellipse cx='${x}' cy='${y}' rx='.75' ry='1.2' fill='${k % 2 ? "#e86a8a" : "#e8771c"}' transform='rotate(${r} ${x} ${y})'/>`).join("")}
-<g class='tw'>${sparkle(45, 113, 0.9, "#e3c46b")}</g></g>`
+  /* Varmaala & Phere: no drawn art; the card shows the painted mandap image (img/f4-mandap.webp, their upload Dec 9) */
+  phere: ""
 };
 function labelBox(f) {
   // Sized for 14px bold labels; widths are checked against the real text in testing.
@@ -1689,8 +1653,9 @@ function FnCard({ f }) {
           <img className="feather br" src="img/feather-br.webp" alt="" width="211" height="316" />
         </>
       )}
+      {f.bg && <img className="fbg" src={f.bg} alt="" width="720" height="1280" />}
       {f.scene === "ganesh" && <span className="gbg" aria-hidden="true" />}
-      <svg className="cardArt" viewBox="0 0 90 160" aria-hidden="true" dangerouslySetInnerHTML={{ __html: CARD_ART[f.scene] }} />
+      {!f.bg && <svg className="cardArt" viewBox="0 0 90 160" aria-hidden="true" dangerouslySetInnerHTML={{ __html: CARD_ART[f.scene] }} />}
         <span className="col">
           <span className="fdate" data-in>{f.d}<sup>{f.sfx}</sup></span>
           <span className="fday" data-in>{f.day}</span>
