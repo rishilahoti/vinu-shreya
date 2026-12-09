@@ -432,10 +432,10 @@ ${[49, 75].map(x => `<path d='M${x - 6.4},144.4 A6.4,6.4 0 0 1 ${x + 6.4},144.4'
   phere: ""
 };
 function labelBox(f) {
-  // Sized for 14px bold labels; widths are checked against the real text in testing.
+  // Measured in the label fonts (Cinzel name, Lora italic date); the estimates are only a fallback.
   const sub = `${f.short} · ${f.t}`;
   const hs = `${tx(f.short)} · ${tx(f.t)}`;
-  const w = LANG === "hi" ? Math.round(Math.max(textW(tx(f.name), 9 * f.name.length), textW(hs, 7 * hs.length))) + 28 : Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
+  const w = LANG === "hi" ? Math.round(Math.max(textW(tx(f.name), 9 * f.name.length), textW(hs, 7 * hs.length))) + 28 : Math.round(Math.max(textW(f.name, f.name.length * 10.5, "700 13px Cinzel, serif"), textW(sub, sub.length * 7.4, "italic 700 13px Lora, serif"))) + 24;
   const x = f.side > 0 ? f.pin.x - 22 : f.pin.x + 22 - w;
   return { x, y: f.pin.y + 10, w, h: 46 };
 }
@@ -896,21 +896,32 @@ new MutationObserver(recs => {
   unmixSoon();
 }).observe(document.getElementById("root"), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder"] });
 let measureCtx = null;
-function textW(s, fallback) {
+function textW(s, fallback, font = "700 14px 'Laila', 'Cinzel', serif") {
   try {
     measureCtx = measureCtx || document.createElement("canvas").getContext("2d");
-    measureCtx.font = "700 14px 'Noto Serif Devanagari', 'Cinzel Decorative', serif";
+    measureCtx.font = font;
     return measureCtx.measureText(s).width;
   } catch (e) {
     return fallback;
   }
 }
 function LangSwitch({ lang, setLang, float }) {
-  return h("div", { className: "lang" + (float ? " float" : ""), role: "group", "aria-label": "Language / भाषा", "data-noi18n": true },
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.minWidth = "";
+    if (lang !== "hi") return;
+    // keep the pill as wide as it was with "English", so हिंदी grows into the room "EN" frees
+    const cs = getComputedStyle(el.querySelector("button")), font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const freed = textW("English", 0, font) - textW("EN", 0, font) + 5 * (parseFloat(cs.letterSpacing) || 0);
+    el.style.minWidth = el.getBoundingClientRect().width + freed + "px";
+  }, [lang]);
+  return h("div", { ref, className: "lang" + (float ? " float" : ""), role: "group", "aria-label": "Language / भाषा", "data-noi18n": true },
     h("svg", { className: "globe", viewBox: "0 0 24 24", "aria-hidden": "true" },
       h("circle", { cx: 12, cy: 12, r: 9, fill: "none", stroke: "currentColor", strokeWidth: 1.6 }),
       h("path", { d: "M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinejoin: "round" })),
-    h("button", { type: "button", "aria-pressed": lang === "en", lang: "en", onClick: () => setLang("en") }, "English"),
+    h("button", { type: "button", "aria-pressed": lang === "en", lang: "en", onClick: () => setLang("en") }, lang === "hi" ? "EN" : "English"),
     h("button", { type: "button", className: "hi", "aria-pressed": lang === "hi", lang: "hi", onClick: () => setLang("hi") }, "हिंदी"));
 }
 
@@ -1046,8 +1057,8 @@ function buildRouteMap(svg) {
     el("path", { d, fill: "none", stroke: "#e9dcbc", "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, sideG);
     el("path", { d, fill: "none", stroke: "#f7f0dc", "stroke-width": w - 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, sideG);
   }
-  el("text", { x: (svcX(1040) - 16).toFixed(1), y: 1048, "text-anchor": "end", class: "svgNote", style: "font-size:12.5px" }, sideG, T("exit left"));
-  el("text", { x: (svcX(1040) - 16).toFixed(1), y: 1063, "text-anchor": "end", class: "svgNote", style: "font-size:12.5px" }, sideG, T("to the side road"));
+  el("text", { x: (svcX(1040) - 16).toFixed(1), y: 1048, "text-anchor": "end", class: "svgNote", style: "font-size:14px" }, sideG, T("exit left"));
+  el("text", { x: (svcX(1040) - 16).toFixed(1), y: 1063, "text-anchor": "end", class: "svgNote", style: "font-size:14px" }, sideG, T("to the side road"));
   for (const [d, w] of [[HASALPUR, 18], [SLIP, 16], [RAMP, 14]]) {
     el("path", { d, fill: "none", stroke: "#e9dcbc", "stroke-width": w, "stroke-linecap": "round" }, sideG);
     el("path", { d, fill: "none", stroke: "#f7f0dc", "stroke-width": w - 5, "stroke-linecap": "round" }, sideG);
@@ -1056,9 +1067,9 @@ function buildRouteMap(svg) {
   el("rect", { x: roadLeft(under[1]) - 7, y: under[1] - 9, width: ROAD_W + 14, height: 18, fill: "#5b3b1e", opacity: .18 }, sideG);
   el("path", { id: "rmHasalpurText", d: "M12,428 C70,432 120,436 176,438", fill: "none" }, sideG);
   el("text", { class: "svgNote" }, sideG, "<textPath href='#rmHasalpurText' startOffset='2'>" + T("Hasalpur Rd") + "</textPath>");
-  el("text", { x: (roadLeft(under[1]) - 8).toFixed(1), y: (under[1] - 13).toFixed(1), "text-anchor": "end", class: "svgNote", style: "font-size:12.5px" }, sideG, T("underpass"));
-  el("text", { x: 320, y: 384, class: "svgNote", style: "font-size:12.5px" }, sideG, T("exit left,"));
-  el("text", { x: 320, y: 399, class: "svgNote", style: "font-size:12.5px" }, sideG, T("change lanes"));
+  el("text", { x: (roadLeft(under[1]) - 8).toFixed(1), y: (under[1] - 13).toFixed(1), "text-anchor": "end", class: "svgNote", style: "font-size:14px" }, sideG, T("underpass"));
+  el("text", { x: 396, y: 384, "text-anchor": "end", class: "svgNote", style: "font-size:14px" }, sideG, T("exit left,"));
+  el("text", { x: 396, y: 399, "text-anchor": "end", class: "svgNote", style: "font-size:14px" }, sideG, T("change lanes"));
   // Janapav Kuti village, east of the junction
   const vg = el("g", {}, sideG);
   [[300, 624], [318, 632], [336, 620], [350, 638], [312, 662], [330, 656], [352, 668]].forEach(([x, y], k) => {
@@ -1107,7 +1118,7 @@ function buildRouteMap(svg) {
    <g transform='rotate(-45)'><path d='M0,-17 L4.6,0 L0,-3 L-4.6,0 Z' fill='#8e1b3a'/><path d='M0,17 L4.6,0 L0,3 L-4.6,0 Z' fill='#d9c49a'/>
    <text y='-20' text-anchor='middle' style='font:700 10px var(--f-display);fill:#3b3920'>N</text></g>
    <circle r='2' fill='#a6824f'/>`);
-  el("text", { x: 352, y: 166, "text-anchor": "middle", class: "svgNote", style: "font-size:12px" }, topG, T("not to scale"));
+  el("text", { x: 352, y: 166, "text-anchor": "middle", class: "svgNote", style: "font-size:13.5px" }, topG, T("not to scale"));
 
   /* ---------- hand-drawn scenes (same line and colour as the invite's map vignettes) ---------- */
   const VO = "stroke='#5b3b1e' stroke-width='1.2' stroke-linejoin='round'";
@@ -1277,7 +1288,7 @@ ${plate(-96, 62, "HEAVEN SPACE")}
       let w = Math.max(t1.getComputedTextLength(), t2.getComputedTextLength()) + 24;
       const minLeft = st.side === 1 ? roadRight(top + 20) + 6 : 8;
       const maxRight = st.side === 1 ? 392 : Math.min(392, roadLeft(top + 20) - 6, top + 20 > SVC_TOP - 20 && top + 20 < SVC_BOT + 20 ? svcX(top + 20) - 12 : 999), avail = maxRight - minLeft;
-      if (w > avail) { const k = (avail - 24) / (w - 24); t1.style.fontSize = (12.5 * k).toFixed(2) + "px"; t2.style.fontSize = (14 * k).toFixed(2) + "px"; w = avail; }
+      if (w > avail) { /* shrink only the line that does not fit, so a long subtitle does not shrink the name too */ const room = avail - 24, l1 = t1.getComputedTextLength(), l2 = t2.getComputedTextLength(); if (l1 > room) t1.style.fontSize = (14 * room / l1).toFixed(2) + "px"; if (l2 > room) t2.style.fontSize = (15 * room / l2).toFixed(2) + "px"; w = avail; }
       const x = Math.max(minLeft, Math.min(st.x - w / 2, maxRight - w));
       const h = LANG === "hi" ? 46 : 42;
       box.setAttribute("x", x); box.setAttribute("y", top); box.setAttribute("width", w); box.setAttribute("height", h);
@@ -1380,7 +1391,7 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
   bumps.concat(tail).forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "#fffaf0", stroke: "#a6824f", "stroke-width": 2.4 }, bub));
   bumps.forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "#fffaf0" }, bub));
   el("rect", { x: BX + 6, y: BY + 6, width: BW - 12, height: BHT - 12, fill: "#fffaf0" }, bub);
-  el("text", { x: BX + BW / 2, y: BY + 21, "text-anchor": "middle", style: "font:italic 700 15px var(--f-text);fill:#3b3920" }, bub,
+  el("text", { x: BX + BW / 2, y: BY + 21, "text-anchor": "middle", style: "font:italic 700 14px var(--f-text);fill:#3b3920" }, bub,
     `<tspan x='${BX + BW / 2}'>${T("Hi we need to change")}</tspan><tspan x='${BX + BW / 2}' dy='16'>${T("lane from here")}</tspan>`);
   // how far along the trail the lane change happens
   let dLane = 0, best = 1e9;
@@ -2200,7 +2211,9 @@ function App() {
     gsap.fromTo(refs.squash.current, { scaleY: 0.92, scaleX: 1.03, transformOrigin: "50% 100%" }, { scaleY: 1, scaleX: 1, duration: 0.6, ease: "elastic.out(1,0.5)" });
     setVisited((v) => (v.includes(i) ? v : [...v, i]));
     burstAt(f.pin.x, f.pin.y - 28, f.dot);
-    setCam(0.11);
+    // park the stop just below the top buttons (they sit lower on notched phones), not at a fixed 11%
+    const hudB = Math.max(0, ...[...document.querySelectorAll(".skip, .lang, .music")].map((e) => e.getBoundingClientRect().bottom));
+    setCam(Math.max(0.11, (hudB + 70) / sceneRef.current.clientHeight));
     arriveTimer.current = setTimeout(() => {
       setCardShut(false);
       wasShut.current = false;
