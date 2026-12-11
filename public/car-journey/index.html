@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Laila:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one fixed screen. A cream watercolour map (the invite's own art) scrolls under a car on a winding path;
    each function card opens out of its pin. Single look, matching the printed invite, so colours are explicit. */
@@ -21,9 +21,9 @@
   --gold-ink:#7f6032;  /* deeper gold for small text, so it holds up on phones */
   --sindoor:#6e4330;
   --shadow:rgba(78,66,30,.16);
-  --f-display:"Cinzel Decorative","Cinzel","Trajan Pro",Georgia,serif;
-  --f-text:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
-  --f-deva:"Noto Serif Devanagari","Tiro Devanagari Hindi","Mangal",serif;
+  --f-display:"Cinzel","Trajan Pro",Georgia,serif;
+  --f-text:"Lora",Georgia,"Times New Roman",serif;
+  --f-deva:"Laila","Tiro Devanagari Hindi","Mangal",serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
   color-scheme:light;
 }
@@ -45,8 +45,8 @@ button{font-family:var(--f-text)}
 .tint-night{background:linear-gradient(180deg,rgba(62,52,118,.34),rgba(110,31,42,.16))}
 .tint-midday{background:linear-gradient(180deg,rgba(255,232,190,.14),rgba(255,232,190,.04))}
 
-.svgLabel{fill:var(--ink);font:700 14px var(--f-display)}
-.svgSub{fill:var(--gold-ink);font:italic 700 14px var(--f-text);font-variant-numeric:tabular-nums}
+.svgLabel{fill:var(--ink);font:700 13px var(--f-display)}
+.svgSub{fill:var(--gold-ink);font:italic 700 13px var(--f-text);font-variant-numeric:lining-nums}
 .svgVenue{fill:var(--ink);font:700 13px var(--f-display)}
 .pinNum{fill:var(--ink);font:700 13px var(--f-display)}
 .pin{cursor:pointer;outline:none}
@@ -69,12 +69,12 @@ button{font-family:var(--f-text)}
   padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:linear-gradient(180deg,rgba(251,245,229,.96),rgba(251,245,229,.75) 65%,rgba(251,245,229,0));pointer-events:none}
-.mono{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
-.mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:18px}
+.mono{font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--ink)}
+.mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:17px}
 .dots{display:flex;gap:6px}
 .hud.bare{background:none;justify-content:flex-end}
 .hudR{display:flex;align-items:center;gap:12px}
-.skip{pointer-events:auto;font-weight:700;font-size:16px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;
+.skip{pointer-events:auto;font-weight:700;font-size:15px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;
   transition:transform 160ms var(--ease-out)}
 .skip:active{transform:scale(.97)}
 .dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background-color .25s ease,transform .35s var(--ease-out)}
@@ -82,13 +82,13 @@ button{font-family:var(--f-text)}
 .dots .d.cur{transform:scale(1.35)}
 
 /* shared type */
-.eyebrow{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.22em;padding-left:.22em;font-size:13.5px;line-height:1.3}
-.italic{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--ink-soft);font-size:19px;line-height:1.36}
+.eyebrow{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.22em;padding-left:.22em;font-size:13px;line-height:1.3}
+.italic{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--ink-soft);font-size:17px;line-height:1.36;text-wrap:balance}
 .name{font-family:var(--f-display);font-weight:400;color:var(--ink);line-height:1.12;text-wrap:balance;margin:0}
 .name.couple{font-weight:700;font-size:clamp(25px,7.6vw,30px)}
 .name.sm{font-weight:700;font-size:17px}
 .and{font-family:var(--f-text);font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;font-size:13px;font-weight:700;color:var(--gold-ink);margin:4px 0}
-button.primary{flex:1;font-weight:700;font-size:18px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
+button.primary{flex:1;font-weight:700;font-size:17px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.ghost{font-weight:600;font-size:17px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.primary,button.ghost,.rs-opt,.rs-step,.rs-all,.wa-btn,.rs-send,.mapbtn{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
 button.primary:active,button.ghost:active,.rs-opt:active,.rs-step:active,.rs-all:active,.wa-btn:active,.rs-send:active,.mapbtn:active{transform:scale(.97)}
@@ -100,8 +100,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 
 /* cover: Shri Ganesh, as card 1 of the invite */
 .cover{position:fixed;inset:0;z-index:20;background:var(--page);display:flex;align-items:center;justify-content:center;
-  padding:calc(env(safe-area-inset-top,0px) + 12px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(12px,env(safe-area-inset-left,0px))}
-.card{position:relative;display:block;width:min(100%,calc((100dvh - 24px) * .5625),460px);aspect-ratio:9/16;background:var(--page);
+  /* top/bottom leave room for the language switch (52px) and the sound button (62px), so they never sit on the art */
+  padding:calc(env(safe-area-inset-top,0px) + 60px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 68px) max(12px,env(safe-area-inset-left,0px))}
+.card{position:relative;display:block;width:min(100%,calc((100dvh - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),460px);aspect-ratio:9/16;background:var(--page);
   border-radius:3.2cqw;overflow:hidden;container-type:inline-size;border:0;padding:0;cursor:pointer;color:inherit;
   box-shadow:0 1px 2px var(--shadow),0 14px 34px -14px var(--shadow)}
 .card .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;animation:grow 2.4s cubic-bezier(.2,.7,.2,1) both}
@@ -125,9 +126,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .sheetScroll{overflow-y:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;
   padding:18px max(22px,env(safe-area-inset-right,0px)) 10px max(22px,env(safe-area-inset-left,0px))}
 .sheet .logo{width:88px;height:auto;margin-bottom:4px;mix-blend-mode:multiply}
-.sheet .italic{font-size:18px;margin:4px 0}
-.datepill{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink);font-size:18px;border:1px solid var(--gold-light);border-radius:999px;padding:4px 14px;background:#fffaf0}
-.venue{font-weight:600;color:var(--ink);font-size:18px;line-height:1.35;margin-top:6px}
+.sheet .italic{font-size:17px;margin:4px 0}
+.datepill{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink);font-size:17px;border:1px solid var(--gold-light);border-radius:999px;padding:4px 14px;background:#fffaf0}
+.venue{font-weight:600;color:var(--ink);font-size:17px;line-height:1.35;margin-top:6px}
 .blessings{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--gold-light);width:100%;display:flex;flex-direction:column;align-items:center}
 .pair-gap{display:block;width:44px;border-top:1px solid var(--gold);opacity:.55;margin:12px auto}
 .sheetActions{display:flex;flex-direction:column;align-items:center;gap:6px;border-top:1px solid rgba(166,130,79,.25);
@@ -147,9 +148,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 canvas.fx{width:100%;height:100%}
 .fx-back{z-index:0}
 .fx-front{z-index:2}
-.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 30%,#27305a 0%,#141a33 60%,#0b0f22 100%)}
-.fx-fireworks .stopTag{color:#ecdcb4;text-shadow:0 0 6px #0b0f22,0 0 2px #0b0f22}
-.fx-fireworks button.primary{background:#ecdcb4;color:var(--ink)}
+.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 22%,#33447e 0%,#232c5a 42%,#2c1f4c 72%,#4a1f45 100%)} /* Dec 11: dusk, from the Reception image's sky blue to its magenta */
+.fx-fireworks .stopTag{color:#f6e7c8;text-shadow:0 0 6px #1b2148,0 0 2px #1b2148}
+.fx-fireworks button.primary{background:#f3e3c3;color:#2a2550}
 .puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
   background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
   animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
@@ -166,12 +167,12 @@ canvas.fx{width:100%;height:100%}
   container-type:inline-size;box-shadow:0 1px 2px var(--shadow),0 18px 36px -14px rgba(78,66,30,.35);text-align:center}
 .fn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .fn .col{position:absolute;left:10%;width:80%;top:47%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
-.fn .fname{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:max(22px,9.4cqw);line-height:1.05;text-wrap:balance;margin:1cqw 0}
-.fn .fdate{font-family:var(--f-display);font-weight:700;color:var(--gold-ink);font-size:max(22px,9cqw);line-height:1}
+.fn .fname{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:max(20px,8cqw);line-height:1.05;text-wrap:balance;margin:1cqw 0}
+.fn .fdate{font-family:var(--f-display);font-weight:700;color:var(--gold-ink);font-size:max(20px,7.8cqw);line-height:1}
 .fn .fdate sup{font-size:.55em;vertical-align:.55em;margin-left:.05em}
-.fn .fday{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;font-size:max(11.5px,4.2cqw);margin-top:-1cqw}
-.fn .ftime{font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:max(15px,5.8cqw);line-height:1.15}
-.fn .fvenue{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--ink-soft);font-size:max(14.5px,5.4cqw);line-height:1.25;text-wrap:balance}
+.fn .fday{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;font-size:max(11.5px,3.7cqw);margin-top:-1cqw}
+.fn .ftime{font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:max(15px,5cqw);line-height:1.15}
+.fn .fvenue{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--ink-soft);font-size:max(14px,4.6cqw);line-height:1.25;text-wrap:balance}
 .f2 .col{left:8%;width:84%;top:34%;transform:none}
 .f3{background:radial-gradient(130% 70% at 50% 0%,#2e3c72,#1b2449 60%,#141a38)}
 .fn.f3 .col{text-shadow:none}
@@ -179,16 +180,44 @@ canvas.fx{width:100%;height:100%}
 .f3 .fdate,.f3 .fday{color:#e3c46b}
 .f3 .ftime{color:#f3ead2}
 .f3 .fvenue{color:#d9cdb0}
-.f5 .fname{font-size:max(24px,11cqw)}
-.f5 .fday{font-size:max(12px,4.4cqw)}
+.f5 .fname{font-size:max(22px,9.4cqw)}
+.f5 .fday{font-size:max(12px,3.9cqw)}
 /* Varmaala & Phere: painted mandap image, text in its cream top */
 .f4{background:#fcefdf}
 .f4 .col{top:4.2%;transform:none;gap:1.5cqw}
-.f4 .fname{font-size:max(20px,8.4cqw);margin:.4cqw 0}
-.f4 .fdate{font-size:max(20px,8.4cqw)}
-.f4 .ftime{font-size:max(14px,5.2cqw)}
-.f4 .fvenue{font-size:max(14px,5cqw)}
+.f4 .fname{font-size:max(19px,7.2cqw);margin:.4cqw 0}
+.f4 .fdate{font-size:max(19px,7.2cqw)}
+.f4 .ftime{font-size:max(14px,4.5cqw)}
+.f4 .fvenue{font-size:max(13.5px,4.3cqw)}
 .fn .col{text-shadow:0 0 8px rgba(254,250,238,.9),0 0 2px rgba(254,250,238,.9)}
+/* Dec 11: the card's painted background fades and settles in once it has loaded */
+.fn img.fbg{opacity:0}
+.fn img.fbg.ld{animation:fbgIn 1.5s var(--ease-out) both}
+@keyframes fbgIn{from{opacity:0;transform:scale(1.07);filter:blur(3px)}35%{opacity:1;filter:none}to{opacity:1;transform:none;filter:none}}
+.fn:has(img.fbg:not(.ld)){background:linear-gradient(110deg,#f6ecd6 30%,#fbf5e5 50%,#f6ecd6 70%) 0 0/300% 100%;animation:fbgWait 1.4s linear infinite}
+@keyframes fbgWait{to{background-position:-300% 0}}
+@media (prefers-reduced-motion:reduce){.fn img.fbg.ld{animation:none;opacity:1}.fn:has(img.fbg:not(.ld)){animation:none}}
+/* v17 (Dec 11): every function card uses its own painted image as the background (their uploads); text sits in each image's open space */
+.f5,.f1,.f2,.f3,.f6{background:#fbf5e5}
+/* text centred in each painting's open space (measured from the images), so it does not leave a gap above the art */
+.f5 .col,.f1 .col,.f2 .col,.f3 .col,.f6 .col{transform:translateY(-50%);gap:1.6cqw}
+.f5 .col{top:28.7%}
+.f1 .col{top:45.8%}
+.f2 .col{left:8%;width:84%;top:34.2%}
+.f3 .col{top:24.1%}
+.f6 .col{left:19%;width:62%;top:43.4%;gap:1.2cqw}
+.f6 .fname{font-size:max(19px,7.4cqw)}
+.f6 .ftime{font-size:max(14px,4.5cqw)}
+.f6 .fvenue{font-size:max(13px,4.1cqw)}
+.fn.f3 .col{text-shadow:0 0 10px rgba(12,16,40,.85),0 1px 2px rgba(12,16,40,.9)}
+.f2 .fname,.f2 .ftime{color:#4a1f3a}
+.f2 .fdate,.f2 .fday{color:#7a1f3d}
+.f2 .fvenue{color:#5a3348}
+.f6 .fname,.f6 .ftime{color:#4a1f3a}
+.f6 .fdate,.f6 .fday{color:#7a1f3d}
+.f6 .fvenue{color:#4c3040}
+.f1 .fname{color:#7a1424}
+.f1 .fdate,.f1 .fday{color:#9a5a12}
 .fn img.feather{inset:auto;height:auto;object-fit:contain}
 .fn .cardArt{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cardArt text{font-family:var(--f-deva);font-weight:600}
@@ -210,59 +239,59 @@ canvas.fx{width:100%;height:100%}
 .venue-panel{padding-top:40px}
 .venue-panel>.eyebrow,.venue-panel>.vname,.venue-panel>.addr{padding-right:17%;padding-left:17%}
 .vname{font-weight:700;font-size:24px;margin-top:4px}
-.addr{font-weight:600;color:var(--ink-soft);font-size:19px;line-height:1.4}
-.mapbtn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--ink);border:1px solid var(--gold);border-radius:999px;
+.addr{font-weight:600;color:var(--ink-soft);font-size:17px;line-height:1.4}
+.mapbtn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:var(--ink);border:1px solid var(--gold);border-radius:999px;
   padding:8px 20px;background:#fff9ec;text-decoration:none;margin-top:6px}
 .cd{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .cd .unit{width:58px;padding:9px 0 7px;border:1px solid var(--gold-light);border-radius:10px;background:rgba(255,250,238,.9)}
 .cd .num{display:block;font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
 .cd .lbl{display:block;margin-top:5px;font-weight:700;color:var(--gold-ink);font-size:13px;line-height:1}
-.cd-done{font-size:20px;margin-top:8px}
+.cd-done{font-size:24px;margin-top:8px}
 .list{list-style:none;margin:12px 0 0;padding:0;width:100%;border-top:1px solid var(--gold-light);text-align:left}
 .list li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--gold-light)}
 .list .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);justify-self:center;align-self:start;margin-top:6px}
 .list .ln{min-width:0}
-.list b{display:block;font-family:var(--f-display);font-weight:700;font-size:15.5px;color:var(--ink)}
-.list small{display:block;font-style:italic;font-weight:600;font-size:16.5px;color:var(--ink-soft)}
-.list .when{text-align:right;font-weight:700;font-size:16.5px;font-variant-numeric:lining-nums tabular-nums}
-.title{font-weight:700;font-size:25px;margin-top:4px}
+.list b{display:block;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--ink)}
+.list small{display:block;font-style:italic;font-weight:600;font-size:15px;color:var(--ink-soft)}
+.list .when{text-align:right;font-weight:700;font-size:15px;font-variant-numeric:lining-nums}
+.title{font-weight:700;font-size:24px;margin-top:4px}
 .rsvp{font-weight:700;font-size:40px;margin:4px 0 6px}
 .wish-form,.rs-form{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:8px}
-.wish-form input,.wish-form textarea,.rs-form input,.rs-form textarea{width:100%;font-family:var(--f-text);font-size:18px;font-weight:600;color:var(--ink);
+.wish-form input,.wish-form textarea,.rs-form input,.rs-form textarea{width:100%;font-family:var(--f-text);font-size:17px;font-weight:600;color:var(--ink);
   background:#fffbf2;border:1px solid var(--gold-light);border-radius:10px;padding:9px 12px;outline:none;-webkit-appearance:none;appearance:none}
 .wish-form textarea{height:84px;resize:none}
 .rs-form textarea{height:72px;resize:none}
 input::placeholder,textarea::placeholder{color:#8f7f60;font-style:italic;font-weight:500}
 input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,130,79,.15)}
 .wa-btns{display:flex;flex-direction:column;gap:9px;align-items:center}
-.wa-btn{display:inline-flex;justify-content:center;align-items:center;gap:.28em;width:100%;font-weight:700;font-size:18px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
+.wa-btn{display:inline-flex;justify-content:center;align-items:center;gap:.28em;width:100%;font-weight:700;font-size:17px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
   border-radius:999px;padding:9px 18px;text-decoration:none}
 .wa-btn[aria-disabled="true"],.rs-send:disabled{opacity:.62;pointer-events:none}
-.wa-note,.rs-hint{text-align:center;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:16.5px}
+.wa-note,.rs-hint{text-align:center;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:15px}
 .rs-form{padding:16px 14px;background:rgba(255,251,242,.94);border:1px solid var(--gold-light);border-radius:12px}
-.rs-q{display:block;font-weight:700;color:var(--ink);font-size:17.5px;margin:0 0 6px}
+.rs-q{display:block;font-weight:700;color:var(--ink);font-size:17px;margin:0 0 6px}
 .rs-seg,.rs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rs-opt{font-weight:700;font-size:17px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:10px;padding:10px 6px;cursor:pointer;line-height:1.2}
 .rs-opt[aria-pressed="true"],.rs-opt[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fffaf0}
 .rs-tile{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:9px 11px}
-.rs-tile b{display:block;font-size:17px}
-.rs-tile span{display:block;margin-top:auto;padding-top:3px;font-variant-numeric:lining-nums;font-weight:600;font-size:15.5px;opacity:.9}
+.rs-tile b{display:block;font-size:15px}
+.rs-tile span{display:block;margin-top:auto;padding-top:3px;font-variant-numeric:lining-nums;font-weight:600;font-size:13px;white-space:nowrap;opacity:.9}
 .rs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:6px}
 .rs-head .rs-q{margin:0}
 .rs-all{font-weight:700;font-size:15px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:999px;padding:4px 12px;cursor:pointer}
 .rs-stepper{display:flex;align-items:center;gap:12px}
-.rs-step{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold-light);background:#f6eedb;color:var(--ink);font-size:22px;cursor:pointer;padding:0}
+.rs-step{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold-light);background:#f6eedb;color:var(--ink);font-size:24px;cursor:pointer;padding:0}
 .rs-step:disabled{opacity:.4;cursor:default}
-.rs-count{min-width:84px;text-align:center;font-weight:700;font-size:18px}
-.rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:19px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px}
-.rs-done{text-align:center;font-weight:700;font-size:18px;color:var(--ink);padding:10px 0}
+.rs-count{min-width:84px;text-align:center;font-weight:700;font-size:17px}
+.rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:17px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px}
+.rs-done{text-align:center;font-weight:700;font-size:17px;color:var(--ink);padding:10px 0}
 .rs-hint a{color:var(--ink)}
 .contacts{margin-top:18px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
 .teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .team{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
 .team-h{font-size:17px;color:var(--ink)}
 .contacts .row{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
-.contacts .tel{color:var(--gold-ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:lining-nums tabular-nums}
+.contacts .tel{color:var(--gold-ink);text-decoration:none;font-size:15px;white-space:nowrap;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:lining-nums}
 .endActions{display:flex;flex-direction:column;align-items:center;gap:8px}
 .endActions .primary{width:100%;max-width:360px}
 
@@ -297,7 +326,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .side svg{width:1.3em;height:1.3em;flex:none}
 .side.bride{color:#a3184f}
 .side.groom{color:#9a3d14}
-.list small{font-size:16px;line-height:1.3}
+.list small{font-size:15px;line-height:1.3}
 /* song: round speaker button, from the wedding guide */
 .music{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:999px;color:var(--ink);background:#fffaf0;
   border:1px solid var(--gold-light);box-shadow:0 8px 20px -10px rgba(40,36,15,.55);cursor:pointer;pointer-events:auto;flex:none}
@@ -315,24 +344,24 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .prow{align-self:stretch;margin:8px -20px 0;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
   padding:4px 23% 8px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .prow::-webkit-scrollbar{display:none}
-.photo{flex:0 0 54%;aspect-ratio:3/4;scroll-snap-align:center;cursor:pointer;padding:0;font:inherit;border-radius:12px;overflow:hidden;border:0;background:none}
+.photo{flex:0 0 100%; /* 100% of the row's padded box = 54% of the row, centred between the 23% paddings */aspect-ratio:3/4;scroll-snap-align:center;cursor:pointer;padding:0;font:inherit;border-radius:12px;overflow:hidden;border:0;background:none}
 .photo img,.pviewer .big img{display:block;width:100%;height:100%;object-fit:cover}
 .photo:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .ph-box{border:1.5px dashed var(--gold);background:rgba(255,252,242,.8);color:#6f5c3c;font-family:var(--f-text);font-style:italic;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
 .ph-box b{font-family:var(--f-display);font-weight:700;font-style:normal;color:var(--gold-ink);font-size:17px}
-.ph-box span{font-size:16.5px;font-weight:600;padding:0 10px}
+.ph-box span{font-size:15px;font-weight:600;padding:0 10px}
 .ppager{display:flex;justify-content:center;gap:8px;margin-top:4px}
 .ppager i{width:7px;height:7px;border-radius:50%;background:var(--gold-light);transition:background .3s,transform .3s}
 .ppager i.on{background:var(--gold);transform:scale(1.3)}
-.phint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16px}
+.phint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15px}
 .plotus{display:block;width:92%;height:auto;margin-top:6px}
 .pviewer{position:fixed;inset:0;z-index:60;background:rgba(43,39,20,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   display:flex;align-items:center;justify-content:center;animation:pvin .3s ease;
   padding:calc(env(safe-area-inset-top,0px) + 64px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
 @keyframes pvin{from{opacity:0}}
 .pviewer .big{width:min(100%,calc((100dvh - 110px) * .75),520px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--page)}
-.pviewer .big b{font-size:22px}
+.pviewer .big b{font-size:24px}
 .pviewer .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;
   border:1px solid rgba(255,250,236,.6);background:rgba(255,250,236,.12);color:#fff9ec;font:300 28px/1 var(--f-text);cursor:pointer}
 .pviewer .close:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
@@ -342,11 +371,11 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .reach-panel{padding:30px 20px 24px}
 .rmap{align-self:stretch;margin:6px -20px 0}
 .rmap svg{display:block;width:100%;height:auto}
-.rmap .svgTitle{fill:var(--ink);font:700 12.5px var(--f-display)}
-.rmap .svgSub{fill:var(--gold-ink);font:italic 700 14px var(--f-text)}
-.rmap .svgNote{fill:var(--ink-soft);font:italic 600 13.5px var(--f-text)}
-.rmap .svgPlace{fill:var(--ink-soft);font:700 11px var(--f-display);letter-spacing:.04em}
-.rmap .svgNum{fill:var(--ink);font:700 11.5px var(--f-display)}
+.rmap .svgTitle{fill:var(--ink);font:700 14px var(--f-display)}
+.rmap .svgSub{fill:var(--gold-ink);font:italic 700 15px var(--f-text)}
+.rmap .svgNote{fill:var(--ink-soft);font:italic 600 15px var(--f-text)}
+.rmap .svgPlace{fill:var(--ink-soft);font:700 13px var(--f-display);letter-spacing:.04em}
+.rmap .svgNum{fill:var(--ink);font:700 13px var(--f-display)}
 .rmap .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
 .rmap .rmtw{animation:rmtw .5s steps(2) infinite}
 @keyframes rmtw{to{opacity:.2}}
@@ -354,15 +383,15 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 @keyframes rmpulse{from{transform:scale(.7);opacity:.9}to{transform:scale(2);opacity:0}}
 .rmap .rmbubble{opacity:0;transform:scale(.86);transform-box:fill-box;transform-origin:100% 60%;transition:opacity 260ms ease,transform 320ms var(--ease-out)}
 .rmap .rmbubble.on{opacity:1;transform:none}
-.reach-panel h3{margin:10px 0 0;font-family:var(--f-display);font-weight:700;font-size:19px;color:var(--ink)}
+.reach-panel h3{margin:10px 0 0;font-family:var(--f-display);font-weight:700;font-size:17px;color:var(--ink)}
 .rsteps{list-style:none;margin:4px 0 0;padding:0;width:100%;text-align:left;display:flex;flex-direction:column}
 .rsteps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--gold-light)}
 .rsteps li:first-child{border-top:0;padding-top:4px}
 .rsteps .n{width:28px;height:28px;border-radius:50%;border:1.4px solid var(--gold);background:#fffaf0;display:grid;place-items:center;font:700 13px var(--f-display);color:var(--ink);margin-top:1px}
-.rsteps .t{min-width:0;font-weight:600;font-size:18px;line-height:1.32;color:var(--ink);text-wrap:pretty}
+.rsteps .t{min-width:0;font-weight:600;font-size:17px;line-height:1.32;color:var(--ink);text-wrap:pretty}
 .rsteps .t b{font-weight:700}
-.rsteps .t small{display:block;font-style:italic;font-weight:600;font-size:16px;color:var(--gold-ink);margin-top:2px}
-.reach-panel .fine{font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15.5px;line-height:1.35;text-wrap:balance;margin-top:2px}
+.rsteps .t small{display:block;font-style:italic;font-weight:600;font-size:15px;color:var(--gold-ink);margin-top:2px}
+.reach-panel .fine{font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15px;line-height:1.35;text-wrap:balance;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.rmap .flame,.rmap .rmtw,.rmap .rmpulse{animation:none!important}.rmap .rmbubble{transition:none}}
 /* venue card: the Maps button with its "tap here to open" pointer */
 .mapcta{display:flex;flex-direction:column;align-items:center;margin-top:6px}
@@ -384,7 +413,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .c1 .shloka{top:13.7%}
 .scrollcue{position:sticky;bottom:-10px;margin:auto -22px -10px;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:0;
   padding:22px 0 10px;border:0;background:linear-gradient(to bottom,rgba(254,250,238,0),#fefaee 42%);cursor:pointer;
-  font-family:var(--f-text);font-weight:700;font-size:15.5px;letter-spacing:.03em;color:#8e1b3a;transition:opacity .35s;z-index:1}
+  font-family:var(--f-text);font-weight:700;font-size:15px;letter-spacing:.03em;color:#8e1b3a;transition:opacity .35s;z-index:1}
 .scrollcue svg{width:24px;height:24px;animation:cueUp 1.4s ease-in-out infinite}
 .scrollcue.gone{opacity:0;pointer-events:none}
 @keyframes cueUp{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
@@ -405,17 +434,17 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .stopLayer.shut .stopInner{justify-content:flex-end}
 .stopLayer.shut .actions{pointer-events:auto}
 .stopLayer.shut.fx-fireworks button.primary{background:var(--ink);color:#fffaf0}
-.shutHint{margin:0;pointer-events:none;font-style:italic;font-weight:700;font-size:16.5px;color:var(--ink);background:rgba(254,250,238,.92);
+.shutHint{margin:0;pointer-events:none;font-style:italic;font-weight:700;font-size:15px;color:var(--ink);background:rgba(254,250,238,.92);
   border:1px solid var(--gold-light);border-radius:999px;padding:5px 14px;text-align:center}
 
 /* v13: Hindi / English switcher, add-to-calendar on the date pill, scroll-for-more on How to reach */
-:root{--f-display:"Cinzel Decorative","Cinzel","Noto Serif Devanagari","Trajan Pro",Georgia,serif;
-  --f-text:"Cormorant Garamond","Cormorant","Noto Serif Devanagari",Garamond,"Times New Roman",serif}
+:root{--f-display:"Cinzel","Laila","Trajan Pro",Georgia,serif;
+  --f-text:"Lora","Laila",Georgia,"Times New Roman",serif}
 .lang{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:#fffaf0;
   border:1px solid var(--gold-light);box-shadow:0 4px 12px -6px rgba(40,36,15,.35);flex:none}
 .lang button{border:0;margin:0;background:none;border-radius:999px;height:32px;min-width:36px;padding:0 9px;cursor:pointer;
-  font:700 14px/1 var(--f-text);letter-spacing:.04em;color:var(--ink);transition:background-color .2s ease,color .2s ease}
-.lang button.hi{font-family:var(--f-deva);font-size:14px;letter-spacing:0;line-height:1;padding-top:4px}
+  font:700 13px/1 var(--f-text);letter-spacing:.04em;color:var(--ink);transition:background-color .2s ease,color .2s ease}
+.lang button.hi{flex-grow:1;font-family:var(--f-deva);font-size:14px;letter-spacing:0;line-height:1;padding-top:4px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fffaf0}
 .lang button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .lang.float{position:fixed;z-index:31;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px))}
@@ -431,7 +460,7 @@ html[lang="hi"] .name{line-height:1.32}
 html[lang="hi"] .fn .fname{line-height:1.25}
 html[lang="hi"] .fn .fdate{font-family:var(--f-deva);font-weight:600}
 html[lang="hi"] .cd .lbl{font-size:12px}
-html[lang="hi"] *{font-feature-settings:"lnum"!important} /* Cormorant's old-style 1 reads as a danda (।) beside Devanagari; forced because font: shorthands reset it */
+html[lang="hi"] *{font-feature-settings:"lnum"!important} /* an old-style 1 reads as a danda (।) beside Devanagari; forced because font: shorthands reset it */
 .shutHint{text-wrap:balance}
 .calwrap{display:flex;flex-direction:column;align-items:center;width:100%}
 button.datepill{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--f-text);line-height:1.3;min-height:40px;
@@ -440,13 +469,13 @@ button.datepill:active{transform:scale(.97)}
 button.datepill svg{width:18px;height:18px;flex:none;color:var(--gold-ink)}
 button.datepill[aria-expanded="true"]{background:var(--ink);color:#fffaf0;border-color:var(--ink)}
 button.datepill[aria-expanded="true"] svg{color:#e3c46b}
-.calhint{font-style:italic;font-weight:700;font-size:14.5px;color:#8e1b3a;margin-top:3px}
+.calhint{font-style:italic;font-weight:700;font-size:13px;color:#8e1b3a;margin-top:3px}
 .calmenu{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px;width:min(100%,290px);border:1px solid var(--gold-light);border-radius:14px;
   background:#fffaf0;box-shadow:0 8px 22px -12px var(--shadow);animation:pvin .2s ease}
 .calmenu a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold-light);
   background:var(--page);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}
 .calmenu a:active{transform:scale(.98)}
-.calmenu small{font-style:italic;font-weight:600;font-size:14px;color:var(--gold-ink);line-height:1.3}
+.calmenu small{font-style:italic;font-weight:600;font-size:13px;color:var(--gold-ink);line-height:1.3}
 html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 .reach-panel{overflow:clip}
 .reach-panel .scrollcue{margin:6px -20px -24px;bottom:0;padding:24px 0 12px;background:linear-gradient(to bottom,rgba(251,245,229,0),var(--page) 45%)}
@@ -471,11 +500,11 @@ html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 /* v14: closing section */
 .closing{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:6px}
 .closing .orn{display:block;width:100%;max-width:420px;height:auto}
-.closing-msg{font-weight:600;font-size:19.5px;line-height:1.42;color:var(--ink);text-wrap:balance;padding:0 6px}
-.closing-from{font-style:italic;font-weight:700;font-size:18px;color:var(--gold-ink);text-wrap:balance}
+.closing-msg{font-weight:600;font-size:17px;line-height:1.42;color:var(--ink);text-wrap:balance;padding:0 6px}
+.closing-from{font-style:italic;font-weight:700;font-size:17px;color:var(--gold-ink);text-wrap:balance}
 .closing-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;width:100%}
 .cbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:999px;cursor:pointer;
-  font:700 16.5px/1.15 var(--f-text);color:var(--ink);background:#fffdf7;border:1px solid var(--gold-light);text-decoration:none;
+  font:700 15px/1.15 var(--f-text);color:var(--ink);background:#fffdf7;border:1px solid var(--gold-light);text-decoration:none;
   box-shadow:0 6px 16px -12px rgba(78,66,30,.5);transition:transform 160ms var(--ease-out),background-color 160ms ease}
 .cbtn svg{width:19px;height:19px;flex:none}
 .cbtn:active{transform:scale(.97)}
@@ -485,27 +514,37 @@ html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 @media (hover:hover) and (pointer:fine){.cbtn:hover{background:#fbf3df}}
 @media (max-width:420px){.cbtn.wa,.cbtn:not(.wa):not(.gold){flex:1 1 100%}.cbtn.gold{flex:1 1 100%}}
 .closing-foot{width:100%;margin-top:16px;padding-top:14px;border-top:1px solid var(--gold-light);display:flex;flex-direction:column;align-items:center;gap:8px}
-.cf-where{font-weight:600;font-size:15.5px;line-height:1.4;color:var(--ink-soft);text-wrap:balance;padding:0 8px}
+.cf-where{font-weight:600;font-size:15px;line-height:1.4;color:var(--ink-soft);text-wrap:balance;padding:0 8px}
 .cf-where svg{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:5px;color:var(--gold-ink)}
-.cf-when{margin-top:-6px;font-weight:700;font-size:15.5px;color:var(--ink-soft);font-variant-numeric:lining-nums}
-.cf-love{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16.5px;color:var(--gold-ink)}
+.cf-when{margin-top:-6px;font-weight:700;font-size:15px;color:var(--ink-soft);font-variant-numeric:lining-nums}
+.cf-love{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--gold-ink)}
 .cf-love svg{width:17px;height:17px;flex:none}
-html[lang="hi"] .closing-msg{font-size:17.5px;line-height:1.6}
+html[lang="hi"] .closing-msg{font-size:17px;line-height:1.6}
 /* v15: calmer chrome */
 .hud{background:linear-gradient(180deg,rgba(251,245,229,.92),rgba(251,245,229,.6) 70%,rgba(251,245,229,0))}
 .hud .music.inhud,.skip{height:38px;min-height:38px}
 .hud .music.inhud{width:38px}
-.skip{padding:0 14px;font-size:15.5px}
+.skip{padding:0 14px;font-size:15px}
 .lang{height:38px;padding:2px 2px 2px 8px}
 .lang .globe{width:16px;height:16px;margin-right:2px}
-.lang button{height:32px;padding:0 11px;font-size:14px}
-.lang button.hi{font-size:13.5px;padding:2px 10px 0}
+.lang button{height:32px;padding:0 11px;font-size:13px}
+.lang button.hi{font-size:13px;padding:2px 10px 0}
 .finaleTop{display:flex;justify-content:flex-end;margin-bottom:-6px}
 .sheetActions{gap:4px;padding-top:6px}
 .sheetActions .scrollcue{position:static;margin:0;padding:0;background:none;flex-direction:row;gap:5px;align-self:center;
-  font-size:14.5px;letter-spacing:.02em;min-height:24px}
+  font-size:13px;letter-spacing:.02em;min-height:24px}
 .sheetActions .scrollcue svg{width:18px;height:18px}
 .sheetActions .scrollcue.gone{opacity:0}
+/* ride: the logo with the car driving a dotted path, ~2 s between the cover and the welcome sheet,
+   Drive to the venue and the venue page, and Replay and the first celebration (from the cover preview's end page, Dec 9) */
+.ride{position:fixed;inset:0;z-index:45;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;
+  background:radial-gradient(120% 70% at 50% 40%,#fffaf0,var(--page))}
+.ride.on{pointer-events:auto}
+.ride .ridebg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+.ride .logo-hl{position:relative;display:grid;place-items:center;margin-top:-9vh}
+.ride .logo-hl img{width:min(40vw,26vh,300px);height:auto;mix-blend-mode:multiply;animation:hlLogo 2.4s ease-in-out infinite}
+@keyframes hlLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.ride .logo-hl img{animation:none}}
 /* v16: two routes on the How to reach map, one colour each */
 .reach-panel .ri{--c:#8e1b3a}
 .reach-panel .rm{--c:#1d6b73}
@@ -553,6 +592,7 @@ const FUNCS = [{
   scene: "ganesh",
   fx: "petals",
   cls: "f5",
+  bg: "img/f5-ganesh.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -582,6 +622,7 @@ const FUNCS = [{
   scene: "maayra",
   fx: "maayra",
   cls: "f1",
+  bg: "img/f1-maayra.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -609,6 +650,7 @@ const FUNCS = [{
   fx: "smoke",
   feathers: true,
   cls: "f2",
+  bg: "img/f2-raas.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -634,6 +676,7 @@ const FUNCS = [{
   scene: "reception",
   fx: "fireworks",
   cls: "f3",
+  bg: "img/f3-reception.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -659,6 +702,7 @@ const FUNCS = [{
   scene: "baraat",
   fx: "petals",
   cls: "f6",
+  bg: "img/f6-baraat.webp",
   d: "2",
   sfx: "nd",
   day: "Feb 2027, Tuesday",
@@ -1172,10 +1216,10 @@ ${[49, 75].map(x => `<path d='M${x - 6.4},144.4 A6.4,6.4 0 0 1 ${x + 6.4},144.4'
   phere: ""
 };
 function labelBox(f) {
-  // Sized for 14px bold labels; widths are checked against the real text in testing.
+  // Measured in the label fonts (Cinzel name, Lora italic date); the estimates are only a fallback.
   const sub = `${f.short} · ${f.t}`;
   const hs = `${tx(f.short)} · ${tx(f.t)}`;
-  const w = LANG === "hi" ? Math.round(Math.max(textW(tx(f.name), 9 * f.name.length), textW(hs, 7 * hs.length))) + 28 : Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
+  const w = LANG === "hi" ? Math.round(Math.max(textW(tx(f.name), 9 * f.name.length), textW(hs, 7 * hs.length))) + 28 : Math.round(Math.max(textW(f.name, f.name.length * 10.5, "700 13px Cinzel, serif"), textW(sub, sub.length * 7.4, "italic 700 13px Lora, serif"))) + 24;
   const x = f.side > 0 ? f.pin.x - 22 : f.pin.x + 22 - w;
   return {
     x,
@@ -1279,13 +1323,12 @@ const LOOKS = [{
   groomOnly: true,
   // Maayra is on the groom's side only, so the bride steps out from Ganesh Pujan to Maayra (Dec 4)
   groom: {
-    top: "#1f6b4f",
-    kind: "sherwani",
-    trim: "#e3a531",
-    head: "safa",
-    safa: "#b3202e",
-    stripes: "#f2b705"
+    top: "#1f4e8c",
+    kind: "kurta",
+    trim: "#c9a24a",
+    head: "hair"
   },
+  // Dec 11: matches the Maayra card image, a royal blue kurta and no turban
   bride: {
     dress: "#b3202e",
     border: "#e3a531",
@@ -1299,45 +1342,42 @@ const LOOKS = [{
   }
 }, {
   img: null,
+  // Dec 11: matches the Raas Leela card image, a powder blue bandhgala and a blush lehenga with mint
   groom: {
-    top: "#1a9aa0",
-    kind: "kediyu",
-    trim: "#c2185b",
-    yoke: "#f2b705",
+    top: "#a9c7d4",
+    kind: "bandhgala",
+    trim: "#e9eef0",
     head: "hair",
-    band: "#c2185b",
-    dandiya: true
+    pocket: "#f6f2ea"
   },
   bride: {
-    dress: "#c2185b",
-    border: "#f2b705",
-    pattern: "mirror",
+    dress: "#f0c6bf",
+    border: "#c98b78",
+    pattern: "zari",
     drape: "shoulder",
-    dupatta: "#1a9aa0",
-    edge: "#f2b705",
+    dupatta: "#d6e9e2",
+    sheer: true,
+    edge: "#c98b78",
     hair: "bun",
-    gajra: true,
     jewel: "light"
   }
 }, {
   img: null,
+  // Dec 11: matches the Reception card image, a black tuxedo and a deep magenta lehenga
   groom: {
-    top: "#1f2a52",
-    kind: "bandhgala",
-    trim: "#c9a24a",
-    head: "safa",
-    safa: "#6e1f2a",
-    stripes: "#c9a24a",
-    pocket: "#c9a24a"
+    top: "#18181c",
+    kind: "tux",
+    trim: "#f4f1ea",
+    head: "hair"
   },
   bride: {
-    dress: "#6e1f2a",
+    dress: "#8e1748",
     border: "#c9a24a",
     pattern: "zari",
     drape: "shoulder",
-    dupatta: "#c9a24a",
+    dupatta: "#a51f57",
     sheer: true,
-    edge: "#a8812f",
+    edge: "#c9a24a",
     hair: "open",
     jewel: "statement"
   }
@@ -1626,6 +1666,16 @@ function Couple({
       stroke: g.trim,
       strokeWidth: 0.4
     })));
+  } else if (g.kind === "tux") {
+    groom.push(P("M-4.2,-61.2 L0,-48 L4.2,-61.2 Z", g.trim, {
+      key: "shirt"
+    }), P("M-4.2,-61.2 L0,-48 L-6.6,-60.6 Z M4.2,-61.2 L0,-48 L6.6,-60.6 Z", "#2a2a30", {
+      key: "lapel"
+    }), C(0, -53.4, 0.5, "#2a2a30", {
+      key: "stud"
+    }), C(0, -50.8, 0.5, "#2a2a30", {
+      key: "stud2"
+    }));
   } else {
     const full = g.kind !== "kurta";
     groom.push(P(full ? "M0,-57 L0,-37" : "M0,-57.4 L0,-49", "none", {
@@ -1669,7 +1719,9 @@ function Couple({
     height: 5,
     fill: skin
   }));
-  groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, {
+  if (g.kind === "tux") groom.push(P("M-3.4,-60.9 L-3.4,-58 L0,-59.45 Z M3.4,-60.9 L3.4,-58 L0,-59.45 Z", "#111114", {
+    key: "bow"
+  }));else groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, {
     key: "col",
     stroke: g.kind === "bandhgala" ? g.trim : "none",
     strokeWidth: 0.5
@@ -2347,10 +2399,10 @@ new MutationObserver(recs => {
   attributeFilter: ["placeholder"]
 });
 let measureCtx = null;
-function textW(s, fallback) {
+function textW(s, fallback, font = "700 14px 'Laila', 'Cinzel', serif") {
   try {
     measureCtx = measureCtx || document.createElement("canvas").getContext("2d");
-    measureCtx.font = "700 14px 'Noto Serif Devanagari', 'Cinzel Decorative', serif";
+    measureCtx.font = font;
     return measureCtx.measureText(s).width;
   } catch (e) {
     return fallback;
@@ -2361,7 +2413,30 @@ function LangSwitch({
   setLang,
   float
 }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.minWidth = "";
+    if (lang !== "hi") return;
+    // keep the pill as wide as it was with "English", so हिंदी grows into the room "EN" frees
+    const measure = () => {
+      el.style.minWidth = "";
+      const cs = getComputedStyle(el.querySelector("button")),
+        font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const freed = textW("English", 0, font) - textW("EN", 0, font) + 5 * (parseFloat(cs.letterSpacing) || 0);
+      el.style.minWidth = el.getBoundingClientRect().width + freed + "px";
+    };
+    measure();
+    // Hindi picked before Lora and Laila arrive would keep the fallback font's width, so measure again once they load
+    let live = true;
+    document.fonts && document.fonts.ready.then(() => live && measure());
+    return () => {
+      live = false;
+    };
+  }, [lang]);
   return h("div", {
+    ref,
     className: "lang" + (float ? " float" : ""),
     role: "group",
     "aria-label": "Language / भाषा",
@@ -2388,7 +2463,7 @@ function LangSwitch({
     "aria-pressed": lang === "en",
     lang: "en",
     onClick: () => setLang("en")
-  }, "English"), h("button", {
+  }, lang === "hi" ? "EN" : "English"), h("button", {
     type: "button",
     className: "hi",
     "aria-pressed": lang === "hi",
@@ -2679,14 +2754,14 @@ function buildRouteMap(svg) {
     y: 1048,
     "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("exit left"));
   el("text", {
     x: (svcX(1040) - 16).toFixed(1),
     y: 1063,
     "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("to the side road"));
   for (const [d, w] of [[HASALPUR, 18], [SLIP, 16], [RAMP, 14]]) {
     el("path", {
@@ -2726,19 +2801,21 @@ function buildRouteMap(svg) {
     y: (under[1] - 13).toFixed(1),
     "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("underpass"));
   el("text", {
-    x: 320,
+    x: 396,
     y: 384,
+    "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("exit left,"));
   el("text", {
-    x: 320,
+    x: 396,
     y: 399,
+    "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("change lanes"));
   // Janapav Kuti village, east of the junction
   const vg = el("g", {}, sideG);
@@ -2823,7 +2900,7 @@ function buildRouteMap(svg) {
     y: 166,
     "text-anchor": "middle",
     class: "svgNote",
-    style: "font-size:12px"
+    style: "font-size:13.5px"
   }, topG, T("not to scale"));
 
   /* ---------- hand-drawn scenes (same line and colour as the invite's map vignettes) ---------- */
@@ -3141,9 +3218,11 @@ ${plate(-96, 62, "HEAVEN SPACE")}
       const maxRight = st.side === 1 ? 392 : Math.min(392, roadLeft(top + 20) - 6, top + 20 > SVC_TOP - 20 && top + 20 < SVC_BOT + 20 ? svcX(top + 20) - 12 : 999),
         avail = maxRight - minLeft;
       if (w > avail) {
-        const k = (avail - 24) / (w - 24);
-        t1.style.fontSize = (12.5 * k).toFixed(2) + "px";
-        t2.style.fontSize = (14 * k).toFixed(2) + "px";
+        /* shrink only the line that does not fit, so a long subtitle does not shrink the name too */const room = avail - 24,
+          l1 = t1.getComputedTextLength(),
+          l2 = t2.getComputedTextLength();
+        if (l1 > room) t1.style.fontSize = (14 * room / l1).toFixed(2) + "px";
+        if (l2 > room) t2.style.fontSize = (15 * room / l2).toFixed(2) + "px";
         w = avail;
       }
       const x = Math.max(minLeft, Math.min(st.x - w / 2, maxRight - w));
@@ -3408,7 +3487,7 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
     x: BX + BW / 2,
     y: BY + 21,
     "text-anchor": "middle",
-    style: "font:italic 700 15px var(--f-text);fill:#3b3920"
+    style: "font:italic 700 14px var(--f-text);fill:#3b3920"
   }, bub, `<tspan x='${BX + BW / 2}'>${T("Hi we need to change")}</tspan><tspan x='${BX + BW / 2}' dy='16'>${T("lane from here")}</tspan>`);
   // how far along the trail the lane change happens
   let dLane = 0,
@@ -3794,6 +3873,218 @@ function Car({
 }
 
 /* ---------- Card-opening effects: Raas Leela colour smoke, Reception fireworks ---------- */
+/* The same maroon-and-gold tourer seen from the front, for the drive on the map between celebrations, so the couple
+   ride toward the guest down the winding road instead of sliding along it side-on (their ask, Dec 9). It takes the
+   same refs as Car, so the bob, the outfit change, the waving arm and the sparkles all still work; the wheel refs are
+   empty groups because a tyre seen head-on does not turn. */
+function CarFront({
+  look,
+  prevLook,
+  refs
+}) {
+  const E = React.createElement;
+  const garland = [];
+  [[-44, 0], [0, 44]].forEach(([a, b], s) => {
+    for (let k = 0; k <= 9; k++) {
+      const t = k / 9,
+        x = a + (b - a) * t,
+        y = -35 + Math.sin(Math.PI * t) * 6;
+      garland.push(E("circle", {
+        key: `${s}-${k}`,
+        cx: x,
+        cy: y,
+        r: k % 9 === 0 ? 2.6 : 1.9,
+        fill: k % 9 === 0 ? "#d9536d" : k % 2 ? "#f2b705" : "#e8862a"
+      }));
+    }
+  });
+  const tyre = x => E("rect", {
+    key: "t" + x,
+    x: x - 7.5,
+    y: -22,
+    width: 15,
+    height: 22.5,
+    rx: 4.5,
+    fill: "#2b2418"
+  });
+  const lamp = x => E("g", {
+    key: "l" + x
+  }, E("circle", {
+    cx: x,
+    cy: -24,
+    r: 6.8,
+    fill: "url(#carChromeF)"
+  }), E("circle", {
+    cx: x,
+    cy: -24,
+    r: 4.5,
+    fill: "#fff6d5"
+  }), E("circle", {
+    cx: x - 1.4,
+    cy: -25.4,
+    r: 1.3,
+    fill: "#fffef6"
+  }));
+  return E("g", {
+    ref: refs.squash
+  }, E("defs", null, E("linearGradient", {
+    id: "carBodyF",
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: "1"
+  }, E("stop", {
+    offset: "0",
+    stopColor: "#a33a46"
+  }), E("stop", {
+    offset: "0.55",
+    stopColor: "#7d2230"
+  }), E("stop", {
+    offset: "1",
+    stopColor: "#561520"
+  })), E("linearGradient", {
+    id: "carChromeF",
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: "1"
+  }, E("stop", {
+    offset: "0",
+    stopColor: "#fbf3dc"
+  }), E("stop", {
+    offset: "1",
+    stopColor: "#b59a64"
+  }))), E("g", {
+    ref: refs.bob
+  }, E("ellipse", {
+    cx: 0,
+    cy: 1.5,
+    rx: 56,
+    ry: 4.2,
+    fill: "#3b3920",
+    opacity: 0.16
+  }), E("path", {
+    d: "M-44,-36 Q-44,-48 -34,-48 L34,-48 Q44,-48 44,-36 Z",
+    fill: "#c9a46a"
+  }), E("path", {
+    d: "M-40,-45 L40,-45",
+    stroke: "#a9834c",
+    strokeWidth: 0.8
+  }), E("g", {
+    clipPath: "url(#seatClip)"
+  }, E("g", {
+    transform: "translate(9.5,0)"
+  }, E("g", {
+    ref: refs.couple
+  }, E("g", {
+    ref: refs.prevCouple,
+    opacity: 0
+  }, prevLook != null && prevLook !== look && E(Couple, {
+    look: prevLook,
+    armRef: refs.prevArm
+  })), E("g", {
+    ref: refs.curCouple
+  }, E(Couple, {
+    look: look,
+    armRef: refs.arm
+  }))))), E("g", {
+    ref: refs.sparkle,
+    pointerEvents: "none"
+  }, Array.from({
+    length: 10
+  }, (_, k) => E("path", {
+    key: k,
+    d: "M0,-3.4 L0.8,-0.8 L3.4,0 L0.8,0.8 L0,3.4 L-0.8,0.8 L-3.4,0 L-0.8,-0.8 Z",
+    fill: k % 3 ? "#f3d98a" : "#fffaf0",
+    opacity: 0,
+    stroke: "#c8a04a",
+    strokeWidth: 0.3
+  }))), E("path", {
+    d: "M-31,-36 L-27,-57 L27,-57 L31,-36 Z",
+    fill: "rgba(210,228,232,.3)",
+    stroke: "url(#carChromeF)",
+    strokeWidth: 1.6,
+    strokeLinejoin: "round"
+  }), E("path", {
+    d: "M0,-57 L0,-36",
+    stroke: "url(#carChromeF)",
+    strokeWidth: 1.1
+  }), tyre(-41), tyre(41), E("path", {
+    d: "M-54,-13 C-55.5,-24 -53,-33 -44,-36.5 L44,-36.5 C53,-33 55.5,-24 54,-13 Z",
+    fill: "url(#carBodyF)"
+  }), E("path", {
+    d: "M-43,-34.6 L43,-34.6",
+    stroke: "rgba(255,240,220,.45)",
+    strokeWidth: 1,
+    strokeLinecap: "round"
+  }), E("rect", {
+    x: -12,
+    y: -31,
+    width: 24,
+    height: 16,
+    rx: 3.4,
+    fill: "url(#carChromeF)"
+  }), [-7, -3.5, 0, 3.5, 7].map(x => E("rect", {
+    key: "g" + x,
+    x: x - 0.55,
+    y: -28.5,
+    width: 1.1,
+    height: 11,
+    rx: 0.5,
+    fill: "#5e1a24",
+    opacity: 0.75
+  })), lamp(-32), lamp(32), E("circle", {
+    cx: -46.5,
+    cy: -18.5,
+    r: 1.9,
+    fill: "#f2b705"
+  }), E("circle", {
+    cx: 46.5,
+    cy: -18.5,
+    r: 1.9,
+    fill: "#f2b705"
+  }), E("rect", {
+    x: -57,
+    y: -15,
+    width: 114,
+    height: 4.4,
+    rx: 2.2,
+    fill: "url(#carChromeF)"
+  }), E("rect", {
+    x: -9,
+    y: -11.6,
+    width: 18,
+    height: 5.2,
+    rx: 1,
+    fill: "#fffaf0",
+    stroke: "#b59a64",
+    strokeWidth: 0.6
+  }), garland, E("circle", {
+    cx: 0,
+    cy: -36.5,
+    r: 3.4,
+    fill: "#d9536d"
+  }), E("circle", {
+    cx: -3.4,
+    cy: -35.5,
+    r: 2.4,
+    fill: "#f2b705"
+  }), E("circle", {
+    cx: 3.4,
+    cy: -35.5,
+    r: 2.4,
+    fill: "#e8862a"
+  }), E("circle", {
+    cx: 0,
+    cy: -36.5,
+    r: 1.2,
+    fill: "#a8304b"
+  }), E("g", {
+    ref: refs.w1
+  }), E("g", {
+    ref: refs.w2
+  })));
+}
 const GULAL = ["rgba(232,69,123,.68)", "rgba(243,156,18,.66)", "rgba(31,181,165,.58)", "rgba(247,208,56,.66)", "rgba(92,184,92,.52)", "rgba(59,130,246,.5)", "rgba(214,72,160,.56)"];
 const PUFFS = [[8, 12], [88, 10], [50, 2], [4, 58], [96, 52], [22, 96], [80, 94]];
 // Each source emits n puffs in a loop; each starts small, rises, swells and fades. Delays spread them so the stream never gaps.
@@ -3839,7 +4130,7 @@ function Smoke() {
     "aria-hidden": "true"
   }, plumes([[0, 1], [100, -1]], 5, 24)));
 }
-const SPARK = ["#ffd36b", "#ff7aa8", "#7fe3d6", "#fff4d6", "#ff9f43", "#c9a7ff"];
+const SPARK = ["#ffd36b", "#ff8fb8", "#bfe0ff", "#fff4d6", "#f7a8c4", "#e7c77a"]; // Dec 11: gold, rose, sky blue and white, to sit with the Reception image
 function Fireworks() {
   const ref = useRef(null);
   useEffect(() => {
@@ -3956,12 +4247,38 @@ function Fireworks() {
 }
 
 /* ---------- Function card (same layout as the invite) ---------- */
+/* Card backgrounds: fetched and decoded ahead, so a card never opens on a blank page (Dec 11) */
+const BG_READY = new Set();
+const BG_LOADING = {};
+function preloadBg(src) {
+  if (!src || BG_LOADING[src]) return;
+  const im = new Image();
+  im.decoding = "async";
+  im.src = src;
+  BG_LOADING[src] = im;
+  const done = () => BG_READY.add(src);
+  (im.decode ? im.decode() : Promise.reject()).then(done, () => {
+    im.complete ? done() : im.addEventListener("load", done, {
+      once: true
+    });
+  });
+}
+function preloadAllBgs(first) {
+  const order = FUNCS.map((f, k) => k);
+  if (first != null) order.sort((a, b) => (a < first) - (b < first) || a - b);
+  order.forEach(k => preloadBg(FUNCS[k].bg));
+}
 function FnCard({
   f
 }) {
+  const [bgOn, setBgOn] = useState(() => !f.bg || BG_READY.has(f.bg));
+  const bgRef = useRef(null);
+  useLayoutEffect(() => {
+    if (!bgOn && bgRef.current && bgRef.current.complete && bgRef.current.naturalWidth) setBgOn(true);
+  }, [f.bg]);
   return /*#__PURE__*/React.createElement("div", {
     className: `fn ${f.cls}`
-  }, f.feathers && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
+  }, f.feathers && !f.bg && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
     className: "feather tl",
     src: "img/feather-tl.webp",
     alt: "",
@@ -3974,12 +4291,18 @@ function FnCard({
     width: "211",
     height: "316"
   })), f.bg && /*#__PURE__*/React.createElement("img", {
-    className: "fbg",
+    className: bgOn ? "fbg ld" : "fbg",
+    ref: bgRef,
     src: f.bg,
     alt: "",
     width: "720",
-    height: "1280"
-  }), f.scene === "ganesh" && /*#__PURE__*/React.createElement("span", {
+    height: "1280",
+    decoding: "async",
+    onLoad: () => {
+      BG_READY.add(f.bg);
+      setBgOn(true);
+    }
+  }), f.scene === "ganesh" && !f.bg && /*#__PURE__*/React.createElement("span", {
     className: "gbg",
     "aria-hidden": "true"
   }), !f.bg && /*#__PURE__*/React.createElement("svg", {
@@ -4707,6 +5030,121 @@ function App() {
   };
   const armApply = useRef(() => {});
   useLayoutEffect(() => armApply.current(), [look, prevLook]);
+  const rideRef = useRef(null);
+  const ridePathRef = useRef(null);
+  const rideCarRef = useRef(null);
+  const rideScale = useRef(0.83);
+  useEffect(() => {
+    // decode the logo ahead, so the first run (the cover tap) does not stall while the phone unpacks it
+    const im = new Image();
+    im.src = "img/logo.webp";
+    im.decode && im.decode().catch(() => {});
+    // then the six card backgrounds, first card first, while the guest reads the cover and the invitation
+    const t = setTimeout(() => preloadAllBgs(0), 700);
+    return () => clearTimeout(t);
+  }, []);
+  /* the road is drawn in screen pixels for the screen at hand, so on a wide or landscape screen it stays in view:
+     it runs from a quarter-screen off the left edge to a quarter off the right, 78% of the way down,
+     and the car and the road's bends grow with the screen (a 393px phone is the base) */
+  function sizeRide() {
+    const path = ridePathRef.current;
+    if (!path) return;
+    const W = window.innerWidth,
+      H = window.innerHeight,
+      u = Math.min(W, H * 0.56) / 393,
+      ay = 1.33 * u,
+      y0 = H * 0.78,
+      X = f => (f * W).toFixed(1),
+      Y = d => (y0 + d * ay).toFixed(1);
+    rideScale.current = 0.83 * u;
+    path.ownerSVGElement.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    path.setAttribute("d", `M${X(-0.25)},${Y(0)} C${X(10 / 360)},${Y(-50)} ${X(80 / 360)},${Y(60)} ${X(0.5)},${Y(20)} S${X(330 / 360)},${Y(-60)} ${X(1.25)},${Y(0)}`);
+    path.setAttribute("stroke-width", Math.min(4.6, 3.7 * u).toFixed(1));
+    path.setAttribute("stroke-dasharray", `1 ${(12 * u).toFixed(1)}`);
+  }
+  const riding = useRef(false);
+  const rideRefs = {
+    squash: useRef(null),
+    bob: useRef(null),
+    couple: useRef(null),
+    arm: useRef(null),
+    w1: useRef(null),
+    w2: useRef(null),
+    prevArm: useRef(null),
+    prevCouple: useRef(null),
+    curCouple: useRef(null),
+    sparkle: useRef(null)
+  };
+  function placeRideCar(q) {
+    const path = ridePathRef.current;
+    if (!path || !rideCarRef.current) return;
+    const L = path.getTotalLength();
+    const a = path.getPointAtLength(L * q),
+      b = path.getPointAtLength(Math.min(L, L * q + 6)),
+      c = path.getPointAtLength(Math.max(0, L * q - 6));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+    rideCarRef.current.setAttribute("transform", `translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) rotate(${(ang * .6).toFixed(1)}) scale(${rideScale.current.toFixed(3)})`);
+    const rot = (q * 2600 % 360).toFixed(1);
+    rideRefs.w1.current && rideRefs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`);
+    rideRefs.w2.current && rideRefs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
+  }
+  /* the logo page covers the screen for about 4.5 s (their ask, Dec 9) while the car drives the whole dotted path, off-screen to off-screen: `under` runs once it is fully in, `reveal` as it starts to fade, `done` at the end */
+  /* short: the cover-tap run, 2.7 s in all (their ask, Dec 9); the car starts off the page once the screen is fully in,
+     so it is seen driving in, as on Replay */
+  function ride(under, reveal, done, short) {
+    if (reduceMotion || !rideRef.current) {
+      under && under();
+      reveal && reveal();
+      done && done();
+      return;
+    }
+    riding.current = true;
+    const el = rideRef.current,
+      o = {
+        q: 0
+      };
+    sizeRide();
+    placeRideCar(o.q);
+    el.classList.add("on");
+    const tl = gsap.timeline({
+      onComplete: () => {
+        el.classList.remove("on");
+        riding.current = false;
+        done && done();
+      }
+    });
+    tl.fromTo(el, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 0.35,
+      ease: "power1.out"
+    }, 0);
+    const T = short ? {
+      car: 0.3,
+      dur: 2.4,
+      reveal: 2.2,
+      fade: 2.25
+    } : {
+      car: 0,
+      dur: 4.5,
+      reveal: 4.0,
+      fade: 4.1
+    };
+    tl.to(o, {
+      q: 1,
+      duration: T.dur,
+      ease: "none",
+      onUpdate: () => placeRideCar(o.q)
+    }, T.car);
+    if (under) tl.call(under, null, 0.4);
+    if (reveal) tl.call(reveal, null, T.reveal);
+    tl.to(el, {
+      autoAlpha: 0,
+      duration: 0.45,
+      ease: "power1.in"
+    }, T.fade);
+  }
   const lenRef = useRef(0);
   const facingRef = useRef(1);
   const busy = useRef(false);
@@ -4728,7 +5166,9 @@ function App() {
     const dx = b.x - a.x;
     if (Math.abs(dx) > 0.6) facingRef.current = dx > 0 ? 1 : -1;
     carRef.current.setAttribute("transform", `translate(${pt.x.toFixed(2)},${(pt.y + 8).toFixed(2)})`);
-    flipRef.current.setAttribute("transform", facingRef.current < 0 ? "scale(-1,1)" : "");
+    // front view: no mirror flip (it would swap the bride and groom); a slight lean toward the way the road turns
+    const lean = Math.max(-1, Math.min(1, dx / Math.max(0.01, Math.hypot(dx, b.y - a.y))));
+    flipRef.current.setAttribute("transform", `rotate(${(lean * 4).toFixed(2)})`);
     const rot = len * 5 % 360;
     refs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`);
     refs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
@@ -5126,7 +5566,9 @@ function App() {
     });
     setVisited(v => v.includes(i) ? v : [...v, i]);
     burstAt(f.pin.x, f.pin.y - 28, f.dot);
-    setCam(0.11);
+    // park the stop just below the top buttons (they sit lower on notched phones), not at a fixed 11%
+    const hudB = Math.max(0, ...[...document.querySelectorAll(".skip, .lang, .music")].map(e => e.getBoundingClientRect().bottom));
+    setCam(Math.max(0.11, (hudB + 70) / sceneRef.current.clientHeight));
     arriveTimer.current = setTimeout(() => {
       setCardShut(false);
       wasShut.current = false;
@@ -5142,6 +5584,7 @@ function App() {
       return;
     }
     busy.current = true;
+    preloadAllBgs(i);
     hidePanels(() => {
       setPhase("driving");
       setCam(0.32);
@@ -5152,14 +5595,10 @@ function App() {
     });
   }
   function openCover() {
-    if (phase !== "cover") return;
-    gsap.to(coverRef.current, {
-      opacity: 0,
-      scale: 1.04,
-      duration: 0.8,
-      ease: "power2.inOut",
-      onComplete: () => setPhase("intro")
-    });
+    if (phase !== "cover" || riding.current) return;
+    ride(() => coverRef.current && gsap.set(coverRef.current, {
+      opacity: 0
+    }), () => setPhase("intro"), null, true);
   }
   function start() {
     if (busy.current) return;
@@ -5180,16 +5619,28 @@ function App() {
       setCam(0.3);
       drive(geo.total, () => {
         burstAt(200, 2220, "#c8a04a");
-        setStop(-2);
-        setPhase("finale");
-        busy.current = false;
+        ride(null, () => {
+          setStop(-2);
+          setPhase("finale");
+        }, () => {
+          busy.current = false;
+        });
       });
     });
   }
   function replay() {
+    if (busy.current || riding.current) return;
     skipped.current = false;
-    setVisited([]);
-    goTo(0);
+    ride(() => {
+      // under the logo page: the venue page goes and the car is back at the start of the road
+      finaleRef.current && gsap.set(finaleRef.current, {
+        opacity: 0
+      });
+      document.querySelectorAll(".petal").forEach(el => el.remove());
+      setVisited([]);
+      setTint("morning", true);
+      placeCar(0);
+    }, () => goTo(0));
   }
   function skip() {
     if (!geo || skipped.current) return;
@@ -5410,7 +5861,7 @@ function App() {
     ref: carRef
   }, /*#__PURE__*/React.createElement("g", {
     ref: flipRef
-  }, /*#__PURE__*/React.createElement(Car, {
+  }, /*#__PURE__*/React.createElement(CarFront, {
     look: look,
     prevLook: prevLook,
     refs: refs
@@ -5515,7 +5966,37 @@ function App() {
     lang: lang,
     setLang: setLang,
     float: true
-  }));
+  }), ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+    className: "ride",
+    ref: rideRef,
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("svg", {
+    className: "ridebg",
+    viewBox: "0 0 360 640",
+    preserveAspectRatio: "xMidYMid slice"
+  }, /*#__PURE__*/React.createElement("path", {
+    ref: ridePathRef,
+    d: "M-90,500 C10,450 80,560 180,520 S330,440 450,500",
+    fill: "none",
+    stroke: "#b8925a",
+    strokeWidth: 2.8,
+    strokeDasharray: "1 9",
+    strokeLinecap: "round"
+  }), /*#__PURE__*/React.createElement("g", {
+    ref: rideCarRef,
+    transform: "translate(-200,0)"
+  }, /*#__PURE__*/React.createElement(Car, {
+    look: look,
+    prevLook: null,
+    refs: rideRefs
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "logo-hl"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: "img/logo.webp",
+    alt: "",
+    width: "300",
+    height: "300"
+  }))), document.body));
 }
 if (reduceMotion) gsap.globalTimeline.timeScale(6);
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
