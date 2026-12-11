@@ -26,15 +26,15 @@ const WEDDING_AT = "2027-02-02T00:00:00+05:30"; // the countdown ends at 12 AM o
 /* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra). Venues from the user, Dec 2: Ganesh Pujan in two halls (bride side, groom side);
    Maayra on the groom side only; the Baraat goes from The Elegant Hall to The Golden Royal Hall. Baraat time and day still assumed. */
 const FUNCS = [
-  { name: "Ganesh Pujan", scene: "ganesh", fx: "petals", cls: "f5", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 AM onwards", t: "8:00 AM", venues: [{ n: "The Golden Royal Hall", side: "bride" }, { n: "The Elegant Hall", side: "groom" }],
+  { name: "Ganesh Pujan", scene: "ganesh", fx: "petals", cls: "f5", bg: "img/f5-ganesh.webp", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 AM onwards", t: "8:00 AM", venues: [{ n: "The Golden Royal Hall", side: "bride" }, { n: "The Elegant Hall", side: "groom" }],
     dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 470 }, pin: { x: 226, y: 460 }, side: 1 },
-  { name: "Maayra", scene: "maayra", fx: "maayra", cls: "f1", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "10:00 AM onwards", t: "10:00 AM", venues: [{ n: "The Elegant Hall", side: "groom" }],
+  { name: "Maayra", scene: "maayra", fx: "maayra", cls: "f1", bg: "img/f1-maayra.webp", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "10:00 AM onwards", t: "10:00 AM", venues: [{ n: "The Elegant Hall", side: "groom" }],
     dot: "#b3202e", tint: "morning", anchor: { x: 290, y: 750 }, pin: { x: 200, y: 740 }, side: -1 },
-  { name: "Raas Leela", scene: "raas", fx: "smoke", feathers: true, cls: "f2", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "2:00 PM onwards", t: "2:00 PM", venues: [{ n: "The Heritage Lawn" }],
+  { name: "Raas Leela", scene: "raas", fx: "smoke", feathers: true, cls: "f2", bg: "img/f2-raas.webp", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "2:00 PM onwards", t: "2:00 PM", venues: [{ n: "The Heritage Lawn" }],
     dot: "#c2185b", tint: "afternoon", anchor: { x: 110, y: 1030 }, pin: { x: 226, y: 1020 }, side: 1 },
-  { name: "Reception", scene: "reception", fx: "fireworks", cls: "f3", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 PM onwards", t: "8:00 PM", venues: [{ n: "The Party Lawn" }],
+  { name: "Reception", scene: "reception", fx: "fireworks", cls: "f3", bg: "img/f3-reception.webp", d: "1", sfx: "st", day: "Feb 2027, Monday", short: "Mon 1 Feb", time: "8:00 PM onwards", t: "8:00 PM", venues: [{ n: "The Party Lawn" }],
     dot: "#1f2a52", tint: "night", anchor: { x: 290, y: 1310 }, pin: { x: 200, y: 1300 }, side: -1 },
-  { name: "Baraat", scene: "baraat", fx: "petals", cls: "f6", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", venues: [{ w: "from", n: "The Elegant Hall", side: "groom" }, { w: "to", n: "The Golden Royal Hall", side: "bride" }],
+  { name: "Baraat", scene: "baraat", fx: "petals", cls: "f6", bg: "img/f6-baraat.webp", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "10:00 AM onwards", t: "10:00 AM", venues: [{ w: "from", n: "The Elegant Hall", side: "groom" }, { w: "to", n: "The Golden Royal Hall", side: "bride" }],
     dot: "#d4502a", tint: "morning", anchor: { x: 110, y: 1590 }, pin: { x: 226, y: 1580 }, side: 1 },
   { name: "Varmaala & Phere", scene: "phere", fx: "petals", cls: "f4", bg: "img/f4-mandap.webp", d: "2", sfx: "nd", day: "Feb 2027, Tuesday", short: "Tue 2 Feb", time: "1:00 PM onwards", t: "1:00 PM", venues: [{ n: "The Lotus" }],
     dot: "#a5122a", tint: "midday", anchor: { x: 290, y: 1870 }, pin: { x: 212, y: 1860 }, side: -1 },
@@ -500,16 +500,18 @@ const LOOKS = [{
 }, {
   img: null,
   groomOnly: true, // Maayra is on the groom's side only, so the bride steps out from Ganesh Pujan to Maayra (Dec 4)
-  groom: { top: "#1f6b4f", kind: "sherwani", trim: "#e3a531", head: "safa", safa: "#b3202e", stripes: "#f2b705" },
+  groom: { top: "#1f4e8c", kind: "kurta", trim: "#c9a24a", head: "hair" }, // Dec 11: matches the Maayra card image, a royal blue kurta and no turban
   bride: { dress: "#b3202e", border: "#e3a531", pattern: "bandhani", drape: "veil", dupatta: "#e3a531", edge: "#b3202e", veilDots: "#b3202e", hair: "bun", jewel: "borla" }
 }, {
   img: null,
-  groom: { top: "#1a9aa0", kind: "kediyu", trim: "#c2185b", yoke: "#f2b705", head: "hair", band: "#c2185b", dandiya: true },
-  bride: { dress: "#c2185b", border: "#f2b705", pattern: "mirror", drape: "shoulder", dupatta: "#1a9aa0", edge: "#f2b705", hair: "bun", gajra: true, jewel: "light" }
+  // Dec 11: matches the Raas Leela card image, a powder blue bandhgala and a blush lehenga with mint
+  groom: { top: "#a9c7d4", kind: "bandhgala", trim: "#e9eef0", head: "hair", pocket: "#f6f2ea" },
+  bride: { dress: "#f0c6bf", border: "#c98b78", pattern: "zari", drape: "shoulder", dupatta: "#d6e9e2", sheer: true, edge: "#c98b78", hair: "bun", jewel: "light" }
 }, {
   img: null,
-  groom: { top: "#1f2a52", kind: "bandhgala", trim: "#c9a24a", head: "safa", safa: "#6e1f2a", stripes: "#c9a24a", pocket: "#c9a24a" },
-  bride: { dress: "#6e1f2a", border: "#c9a24a", pattern: "zari", drape: "shoulder", dupatta: "#c9a24a", sheer: true, edge: "#a8812f", hair: "open", jewel: "statement" }
+  // Dec 11: matches the Reception card image, a black tuxedo and a deep magenta lehenga
+  groom: { top: "#18181c", kind: "tux", trim: "#f4f1ea", head: "hair" },
+  bride: { dress: "#8e1748", border: "#c9a24a", pattern: "zari", drape: "shoulder", dupatta: "#a51f57", sheer: true, edge: "#c9a24a", hair: "open", jewel: "statement" }
 }, {
   img: null,
   groomOnly: true,
@@ -596,6 +598,8 @@ function Couple({ look, armRef }) {
     groom.push(P("M-10.5,-53.5 Q0,-49.5 10.5,-53.5 L10.5,-48.4 Q0,-44.4 -10.5,-48.4 Z", g.yoke, { key: "yoke" }));
     groom.push(P("M-10,-51 L-7.5,-49 L-5,-50.6 L-2.5,-48.4 L0,-49.6 L2.5,-48.4 L5,-50.6 L7.5,-49 L10,-51", "none", { key: "zz", stroke: g.trim, strokeWidth: 0.8 }));
     [-6.5, -2.2, 2.2, 6.5].forEach((x, k) => groom.push(C(x, -46.2 + Math.abs(x) * 0.2, 0.85, "#eef2f2", { key: "mi" + k, stroke: g.trim, strokeWidth: 0.4 })));
+  } else if (g.kind === "tux") {
+    groom.push(P("M-4.2,-61.2 L0,-48 L4.2,-61.2 Z", g.trim, { key: "shirt" }), P("M-4.2,-61.2 L0,-48 L-6.6,-60.6 Z M4.2,-61.2 L0,-48 L6.6,-60.6 Z", "#2a2a30", { key: "lapel" }), C(0, -53.4, 0.5, "#2a2a30", { key: "stud" }), C(0, -50.8, 0.5, "#2a2a30", { key: "stud2" }));
   } else {
     const full = g.kind !== "kurta";
     groom.push(P(full ? "M0,-57 L0,-37" : "M0,-57.4 L0,-49", "none", { key: "pl", stroke: g.trim, strokeWidth: 0.9 }));
@@ -607,7 +611,8 @@ function Couple({ look, armRef }) {
   if (g.stole) groom.push(P("M-10.4,-55 Q-8.8,-60.6 -5.2,-61 L10.5,-42.6 L10.5,-37 L6.8,-37 Z", g.stole, { key: "stole", stroke: gold, strokeWidth: 0.55 }));
   if (g.pearls) groom.push(h("g", { key: "pearls" }, garland(-4.8, 4.8, -60.2, 8.4, 9, ["#fff6e0"], 0.62)));
   groom.push(h("rect", { key: "neck", x: -2.2, y: -64.5, width: 4.4, height: 5, fill: skin }));
-  groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, { key: "col", stroke: g.kind === "bandhgala" ? g.trim : "none", strokeWidth: 0.5 }));
+  if (g.kind === "tux") groom.push(P("M-3.4,-60.9 L-3.4,-58 L0,-59.45 Z M3.4,-60.9 L3.4,-58 L0,-59.45 Z", "#111114", { key: "bow" }));
+  else groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, { key: "col", stroke: g.kind === "bandhgala" ? g.trim : "none", strokeWidth: 0.5 }));
   groom.push(h("ellipse", { key: "ea1", cx: -7, cy: -69.5, rx: 1.4, ry: 2, fill: skin }), h("ellipse", { key: "ea2", cx: 7, cy: -69.5, rx: 1.4, ry: 2, fill: skin }));
   groom.push(h("ellipse", { key: "face", cx: 0, cy: -70, rx: 6.8, ry: 7.6, fill: skin }));
   groom.push(P("M-6.8,-72 L-6.4,-67 L-5.6,-72 Z M6.8,-72 L6.4,-67 L5.6,-72 Z", hair, { key: "sb" }));
@@ -1572,6 +1577,219 @@ function Car({ look, prevLook, refs }) {
 }
 
 /* ---------- Card-opening effects: Raas Leela colour smoke, Reception fireworks ---------- */
+/* The same maroon-and-gold tourer seen from the front, for the drive on the map between celebrations, so the couple
+   ride toward the guest down the winding road instead of sliding along it side-on (their ask, Dec 9). It takes the
+   same refs as Car, so the bob, the outfit change, the waving arm and the sparkles all still work; the wheel refs are
+   empty groups because a tyre seen head-on does not turn. */
+function CarFront({
+  look,
+  prevLook,
+  refs
+}) {
+  const E = React.createElement;
+  const garland = [];
+  [[-44, 0], [0, 44]].forEach(([a, b], s) => {
+    for (let k = 0; k <= 9; k++) {
+      const t = k / 9,
+        x = a + (b - a) * t,
+        y = -35 + Math.sin(Math.PI * t) * 6;
+      garland.push(E("circle", {
+        key: `${s}-${k}`,
+        cx: x,
+        cy: y,
+        r: k % 9 === 0 ? 2.6 : 1.9,
+        fill: k % 9 === 0 ? "#d9536d" : k % 2 ? "#f2b705" : "#e8862a"
+      }));
+    }
+  });
+  const tyre = x => E("rect", {
+    key: "t" + x,
+    x: x - 7.5,
+    y: -22,
+    width: 15,
+    height: 22.5,
+    rx: 4.5,
+    fill: "#2b2418"
+  });
+  const lamp = x => E("g", {
+    key: "l" + x
+  }, E("circle", {
+    cx: x,
+    cy: -24,
+    r: 6.8,
+    fill: "url(#carChromeF)"
+  }), E("circle", {
+    cx: x,
+    cy: -24,
+    r: 4.5,
+    fill: "#fff6d5"
+  }), E("circle", {
+    cx: x - 1.4,
+    cy: -25.4,
+    r: 1.3,
+    fill: "#fffef6"
+  }));
+  return E("g", {
+    ref: refs.squash
+  }, E("defs", null, E("linearGradient", {
+    id: "carBodyF",
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: "1"
+  }, E("stop", {
+    offset: "0",
+    stopColor: "#a33a46"
+  }), E("stop", {
+    offset: "0.55",
+    stopColor: "#7d2230"
+  }), E("stop", {
+    offset: "1",
+    stopColor: "#561520"
+  })), E("linearGradient", {
+    id: "carChromeF",
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: "1"
+  }, E("stop", {
+    offset: "0",
+    stopColor: "#fbf3dc"
+  }), E("stop", {
+    offset: "1",
+    stopColor: "#b59a64"
+  }))), E("g", {
+    ref: refs.bob
+  }, E("ellipse", {
+    cx: 0,
+    cy: 1.5,
+    rx: 56,
+    ry: 4.2,
+    fill: "#3b3920",
+    opacity: 0.16
+  }), E("path", {
+    d: "M-44,-36 Q-44,-48 -34,-48 L34,-48 Q44,-48 44,-36 Z",
+    fill: "#c9a46a"
+  }), E("path", {
+    d: "M-40,-45 L40,-45",
+    stroke: "#a9834c",
+    strokeWidth: 0.8
+  }), E("g", {
+    clipPath: "url(#seatClip)"
+  }, E("g", {
+    transform: "translate(9.5,0)"
+  }, E("g", {
+    ref: refs.couple
+  }, E("g", {
+    ref: refs.prevCouple,
+    opacity: 0
+  }, prevLook != null && prevLook !== look && E(Couple, {
+    look: prevLook,
+    armRef: refs.prevArm
+  })), E("g", {
+    ref: refs.curCouple
+  }, E(Couple, {
+    look: look,
+    armRef: refs.arm
+  }))))), E("g", {
+    ref: refs.sparkle,
+    pointerEvents: "none"
+  }, Array.from({
+    length: 10
+  }, (_, k) => E("path", {
+    key: k,
+    d: "M0,-3.4 L0.8,-0.8 L3.4,0 L0.8,0.8 L0,3.4 L-0.8,0.8 L-3.4,0 L-0.8,-0.8 Z",
+    fill: k % 3 ? "#f3d98a" : "#fffaf0",
+    opacity: 0,
+    stroke: "#c8a04a",
+    strokeWidth: 0.3
+  }))), E("path", {
+    d: "M-31,-36 L-27,-57 L27,-57 L31,-36 Z",
+    fill: "rgba(210,228,232,.3)",
+    stroke: "url(#carChromeF)",
+    strokeWidth: 1.6,
+    strokeLinejoin: "round"
+  }), E("path", {
+    d: "M0,-57 L0,-36",
+    stroke: "url(#carChromeF)",
+    strokeWidth: 1.1
+  }), tyre(-41), tyre(41), E("path", {
+    d: "M-54,-13 C-55.5,-24 -53,-33 -44,-36.5 L44,-36.5 C53,-33 55.5,-24 54,-13 Z",
+    fill: "url(#carBodyF)"
+  }), E("path", {
+    d: "M-43,-34.6 L43,-34.6",
+    stroke: "rgba(255,240,220,.45)",
+    strokeWidth: 1,
+    strokeLinecap: "round"
+  }), E("rect", {
+    x: -12,
+    y: -31,
+    width: 24,
+    height: 16,
+    rx: 3.4,
+    fill: "url(#carChromeF)"
+  }), [-7, -3.5, 0, 3.5, 7].map(x => E("rect", {
+    key: "g" + x,
+    x: x - 0.55,
+    y: -28.5,
+    width: 1.1,
+    height: 11,
+    rx: 0.5,
+    fill: "#5e1a24",
+    opacity: 0.75
+  })), lamp(-32), lamp(32), E("circle", {
+    cx: -46.5,
+    cy: -18.5,
+    r: 1.9,
+    fill: "#f2b705"
+  }), E("circle", {
+    cx: 46.5,
+    cy: -18.5,
+    r: 1.9,
+    fill: "#f2b705"
+  }), E("rect", {
+    x: -57,
+    y: -15,
+    width: 114,
+    height: 4.4,
+    rx: 2.2,
+    fill: "url(#carChromeF)"
+  }), E("rect", {
+    x: -9,
+    y: -11.6,
+    width: 18,
+    height: 5.2,
+    rx: 1,
+    fill: "#fffaf0",
+    stroke: "#b59a64",
+    strokeWidth: 0.6
+  }), garland, E("circle", {
+    cx: 0,
+    cy: -36.5,
+    r: 3.4,
+    fill: "#d9536d"
+  }), E("circle", {
+    cx: -3.4,
+    cy: -35.5,
+    r: 2.4,
+    fill: "#f2b705"
+  }), E("circle", {
+    cx: 3.4,
+    cy: -35.5,
+    r: 2.4,
+    fill: "#e8862a"
+  }), E("circle", {
+    cx: 0,
+    cy: -36.5,
+    r: 1.2,
+    fill: "#a8304b"
+  }), E("g", {
+    ref: refs.w1
+  }), E("g", {
+    ref: refs.w2
+  })));
+}
+
 const GULAL = ["rgba(232,69,123,.68)", "rgba(243,156,18,.66)", "rgba(31,181,165,.58)", "rgba(247,208,56,.66)", "rgba(92,184,92,.52)", "rgba(59,130,246,.5)", "rgba(214,72,160,.56)"];
 const PUFFS = [[8, 12], [88, 10], [50, 2], [4, 58], [96, 52], [22, 96], [80, 94]];
 // Each source emits n puffs in a loop; each starts small, rises, swells and fades. Delays spread them so the stream never gaps.
@@ -1594,7 +1812,8 @@ function Smoke() {
   );
 }
 
-const SPARK = ["#ffd36b", "#ff7aa8", "#7fe3d6", "#fff4d6", "#ff9f43", "#c9a7ff"];
+
+const SPARK = ["#ffd36b", "#ff8fb8", "#bfe0ff", "#fff4d6", "#f7a8c4", "#e7c77a"]; // Dec 11: gold, rose, sky blue and white, to sit with the Reception image
 function Fireworks() {
   const ref = useRef(null);
   useEffect(() => {
@@ -1655,17 +1874,42 @@ function Fireworks() {
 }
 
 /* ---------- Function card (same layout as the invite) ---------- */
+/* Card backgrounds: fetched and decoded ahead, so a card never opens on a blank page (Dec 11) */
+const BG_READY = new Set();
+const BG_LOADING = {};
+function preloadBg(src) {
+  if (!src || BG_LOADING[src]) return;
+  const im = new Image();
+  im.decoding = "async";
+  im.src = src;
+  BG_LOADING[src] = im;
+  const done = () => BG_READY.add(src);
+  (im.decode ? im.decode() : Promise.reject()).then(done, () => {
+    im.complete ? done() : im.addEventListener("load", done, {
+      once: true
+    });
+  });
+}
+function preloadAllBgs(first) {
+  const order = FUNCS.map((f, k) => k);
+  if (first != null) order.sort((a, b) => (a < first) - (b < first) || a - b);
+  order.forEach(k => preloadBg(FUNCS[k].bg));
+}
+
 function FnCard({ f }) {
+  const [bgOn, setBgOn] = useState(() => !f.bg || BG_READY.has(f.bg));
+  const bgRef = useRef(null);
+  useLayoutEffect(() => { if (!bgOn && bgRef.current && bgRef.current.complete && bgRef.current.naturalWidth) setBgOn(true); }, [f.bg]);
   return (
     <div className={`fn ${f.cls}`}>
-      {f.feathers && (
+      {f.feathers && !f.bg && (
         <>
           <img className="feather tl" src="img/feather-tl.webp" alt="" width="245" height="340" />
           <img className="feather br" src="img/feather-br.webp" alt="" width="211" height="316" />
         </>
       )}
-      {f.bg && <img className="fbg" src={f.bg} alt="" width="720" height="1280" />}
-      {f.scene === "ganesh" && <span className="gbg" aria-hidden="true" />}
+      {f.bg && <img className={bgOn ? "fbg ld" : "fbg"} ref={bgRef} src={f.bg} alt="" width="720" height="1280" decoding="async" onLoad={() => { BG_READY.add(f.bg); setBgOn(true); }} />}
+      {f.scene === "ganesh" && !f.bg && <span className="gbg" aria-hidden="true" />}
       {!f.bg && <svg className="cardArt" viewBox="0 0 90 160" aria-hidden="true" dangerouslySetInnerHTML={{ __html: CARD_ART[f.scene] }} />}
         <span className="col">
           <span className="fdate" data-in>{f.d}<sup>{f.sfx}</sup></span>
@@ -2031,6 +2275,121 @@ function App() {
     prevArm: useRef(null), prevCouple: useRef(null), curCouple: useRef(null), sparkle: useRef(null) };
   const armApply = useRef(() => {});
   useLayoutEffect(() => armApply.current(), [look, prevLook]);
+  const rideRef = useRef(null);
+  const ridePathRef = useRef(null);
+  const rideCarRef = useRef(null);
+  const rideScale = useRef(0.83);
+  useEffect(() => {
+    // decode the logo ahead, so the first run (the cover tap) does not stall while the phone unpacks it
+    const im = new Image();
+    im.src = "img/logo.webp";
+    im.decode && im.decode().catch(() => {});
+    // then the six card backgrounds, first card first, while the guest reads the cover and the invitation
+    const t = setTimeout(() => preloadAllBgs(0), 700);
+    return () => clearTimeout(t);
+  }, []);
+  /* the road is drawn in screen pixels for the screen at hand, so on a wide or landscape screen it stays in view:
+     it runs from a quarter-screen off the left edge to a quarter off the right, 78% of the way down,
+     and the car and the road's bends grow with the screen (a 393px phone is the base) */
+  function sizeRide() {
+    const path = ridePathRef.current;
+    if (!path) return;
+    const W = window.innerWidth,
+      H = window.innerHeight,
+      u = Math.min(W, H * 0.56) / 393,
+      ay = 1.33 * u,
+      y0 = H * 0.78,
+      X = f => (f * W).toFixed(1),
+      Y = d => (y0 + d * ay).toFixed(1);
+    rideScale.current = 0.83 * u;
+    path.ownerSVGElement.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    path.setAttribute("d", `M${X(-0.25)},${Y(0)} C${X(10 / 360)},${Y(-50)} ${X(80 / 360)},${Y(60)} ${X(0.5)},${Y(20)} S${X(330 / 360)},${Y(-60)} ${X(1.25)},${Y(0)}`);
+    path.setAttribute("stroke-width", Math.min(4.6, 3.7 * u).toFixed(1));
+    path.setAttribute("stroke-dasharray", `1 ${(12 * u).toFixed(1)}`);
+  }
+  const riding = useRef(false);
+  const rideRefs = {
+    squash: useRef(null),
+    bob: useRef(null),
+    couple: useRef(null),
+    arm: useRef(null),
+    w1: useRef(null),
+    w2: useRef(null),
+    prevArm: useRef(null),
+    prevCouple: useRef(null),
+    curCouple: useRef(null),
+    sparkle: useRef(null)
+  };
+  function placeRideCar(q) {
+    const path = ridePathRef.current;
+    if (!path || !rideCarRef.current) return;
+    const L = path.getTotalLength();
+    const a = path.getPointAtLength(L * q),
+      b = path.getPointAtLength(Math.min(L, L * q + 6)),
+      c = path.getPointAtLength(Math.max(0, L * q - 6));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+    rideCarRef.current.setAttribute("transform", `translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) rotate(${(ang * .6).toFixed(1)}) scale(${rideScale.current.toFixed(3)})`);
+    const rot = (q * 2600 % 360).toFixed(1);
+    rideRefs.w1.current && rideRefs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`);
+    rideRefs.w2.current && rideRefs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
+  }
+  /* the logo page covers the screen for about 4.5 s (their ask, Dec 9) while the car drives the whole dotted path, off-screen to off-screen: `under` runs once it is fully in, `reveal` as it starts to fade, `done` at the end */
+  /* short: the cover-tap run, 2.7 s in all (their ask, Dec 9); the car starts off the page once the screen is fully in,
+     so it is seen driving in, as on Replay */
+  function ride(under, reveal, done, short) {
+    if (reduceMotion || !rideRef.current) {
+      under && under();
+      reveal && reveal();
+      done && done();
+      return;
+    }
+    riding.current = true;
+    const el = rideRef.current,
+      o = {
+        q: 0
+      };
+    sizeRide();
+    placeRideCar(o.q);
+    el.classList.add("on");
+    const tl = gsap.timeline({
+      onComplete: () => {
+        el.classList.remove("on");
+        riding.current = false;
+        done && done();
+      }
+    });
+    tl.fromTo(el, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 0.35,
+      ease: "power1.out"
+    }, 0);
+    const T = short ? {
+      car: 0.3,
+      dur: 2.4,
+      reveal: 2.2,
+      fade: 2.25
+    } : {
+      car: 0,
+      dur: 4.5,
+      reveal: 4.0,
+      fade: 4.1
+    };
+    tl.to(o, {
+      q: 1,
+      duration: T.dur,
+      ease: "none",
+      onUpdate: () => placeRideCar(o.q)
+    }, T.car);
+    if (under) tl.call(under, null, 0.4);
+    if (reveal) tl.call(reveal, null, T.reveal);
+    tl.to(el, {
+      autoAlpha: 0,
+      duration: 0.45,
+      ease: "power1.in"
+    }, T.fade);
+  }
   const lenRef = useRef(0);
   const facingRef = useRef(1);
   const busy = useRef(false);
@@ -2052,7 +2411,9 @@ function App() {
     const dx = b.x - a.x;
     if (Math.abs(dx) > 0.6) facingRef.current = dx > 0 ? 1 : -1;
     carRef.current.setAttribute("transform", `translate(${pt.x.toFixed(2)},${(pt.y + 8).toFixed(2)})`);
-    flipRef.current.setAttribute("transform", facingRef.current < 0 ? "scale(-1,1)" : "");
+    // front view: no mirror flip (it would swap the bride and groom); a slight lean toward the way the road turns
+    const lean = Math.max(-1, Math.min(1, dx / Math.max(0.01, Math.hypot(dx, b.y - a.y))));
+    flipRef.current.setAttribute("transform", `rotate(${(lean * 4).toFixed(2)})`);
     const rot = (len * 5) % 360;
     refs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`);
     refs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
@@ -2230,6 +2591,7 @@ function App() {
       return;
     }
     busy.current = true;
+    preloadAllBgs(i);
     hidePanels(() => {
       setPhase("driving");
       setCam(0.32);
@@ -2238,8 +2600,8 @@ function App() {
   }
 
   function openCover() {
-    if (phase !== "cover") return;
-    gsap.to(coverRef.current, { opacity: 0, scale: 1.04, duration: 0.8, ease: "power2.inOut", onComplete: () => setPhase("intro") });
+    if (phase !== "cover" || riding.current) return;
+    ride(() => coverRef.current && gsap.set(coverRef.current, { opacity: 0 }), () => setPhase("intro"), null, true);
   }
 
   function start() {
@@ -2258,11 +2620,25 @@ function App() {
     hidePanels(() => {
       setPhase("driving");
       setCam(0.3);
-      drive(geo.total, () => { burstAt(200, 2220, "#c8a04a"); setStop(-2); setPhase("finale"); busy.current = false; });
+      drive(geo.total, () => {
+        burstAt(200, 2220, "#c8a04a");
+        ride(null, () => { setStop(-2); setPhase("finale"); }, () => { busy.current = false; });
+      });
     });
   }
 
-  function replay() { skipped.current = false; setVisited([]); goTo(0); }
+  function replay() {
+    if (busy.current || riding.current) return;
+    skipped.current = false;
+    ride(() => {
+      // under the logo page: the venue page goes and the car is back at the start of the road
+      finaleRef.current && gsap.set(finaleRef.current, { opacity: 0 });
+      document.querySelectorAll(".petal").forEach((el) => el.remove());
+      setVisited([]);
+      setTint("morning", true);
+      placeCar(0);
+    }, () => goTo(0));
+  }
 
   function skip() {
     if (!geo || skipped.current) return;
@@ -2346,7 +2722,7 @@ function App() {
 
           <g ref={carRef}>
             <g ref={flipRef}>
-              <Car look={look} prevLook={prevLook} refs={refs} />
+              <CarFront look={look} prevLook={prevLook} refs={refs} />
             </g>
           </g>
         </svg>
@@ -2406,6 +2782,19 @@ function App() {
       {phase === "cover" && <Cover onOpen={openCover} coverRef={coverRef} />}
       {(phase === "cover" || phase === "finale") && <MusicBtn className="float" />}
       {phase === "cover" && <LangSwitch lang={lang} setLang={setLang} float />}
+      {/* portalled to <body>: inside the fixed .scene it could not rise above the falling petals */}
+      {ReactDOM.createPortal(
+        <div className="ride" ref={rideRef} aria-hidden="true">
+          <svg className="ridebg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
+            <path ref={ridePathRef} d="M-90,500 C10,450 80,560 180,520 S330,440 450,500" fill="none" stroke="#b8925a" strokeWidth={2.8} strokeDasharray="1 9" strokeLinecap="round" />
+            <g ref={rideCarRef} transform="translate(-200,0)">
+              <Car look={look} prevLook={null} refs={rideRefs} />
+            </g>
+          </svg>
+          <div className="logo-hl"><img src="img/logo.webp" alt="" width="300" height="300" /></div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

@@ -143,9 +143,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 canvas.fx{width:100%;height:100%}
 .fx-back{z-index:0}
 .fx-front{z-index:2}
-.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 30%,#27305a 0%,#141a33 60%,#0b0f22 100%)}
-.fx-fireworks .stopTag{color:#ecdcb4;text-shadow:0 0 6px #0b0f22,0 0 2px #0b0f22}
-.fx-fireworks button.primary{background:#ecdcb4;color:var(--ink)}
+.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 22%,#33447e 0%,#232c5a 42%,#2c1f4c 72%,#4a1f45 100%)} /* Dec 11: dusk, from the Reception image's sky blue to its magenta */
+.fx-fireworks .stopTag{color:#f6e7c8;text-shadow:0 0 6px #1b2148,0 0 2px #1b2148}
+.fx-fireworks button.primary{background:#f3e3c3;color:#2a2550}
 .puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
   background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
   animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
@@ -185,6 +185,37 @@ canvas.fx{width:100%;height:100%}
 .f4 .ftime{font-size:max(14px,4.5cqw)}
 .f4 .fvenue{font-size:max(13.5px,4.3cqw)}
 .fn .col{text-shadow:0 0 8px rgba(254,250,238,.9),0 0 2px rgba(254,250,238,.9)}
+/* Dec 11: the card's painted background fades and settles in once it has loaded */
+.fn img.fbg{opacity:0}
+.fn img.fbg.ld{animation:fbgIn 1.5s var(--ease-out) both}
+@keyframes fbgIn{from{opacity:0;transform:scale(1.07);filter:blur(3px)}35%{opacity:1;filter:none}to{opacity:1;transform:none;filter:none}}
+.fn:has(img.fbg:not(.ld)){background:linear-gradient(110deg,#f6ecd6 30%,#fbf5e5 50%,#f6ecd6 70%) 0 0/300% 100%;animation:fbgWait 1.4s linear infinite}
+@keyframes fbgWait{to{background-position:-300% 0}}
+@media (prefers-reduced-motion:reduce){.fn img.fbg.ld{animation:none;opacity:1}.fn:has(img.fbg:not(.ld)){animation:none}}
+/* v17 (Dec 11): every function card uses its own painted image as the background (their uploads); text sits in each image's open space */
+.f5,.f1,.f2,.f3,.f6{background:#fbf5e5}
+.f5 .col,.f1 .col,.f2 .col,.f3 .col,.f6 .col{transform:none;gap:1.6cqw}
+.f5 .col{top:8.5%}
+.f1 .col{top:26%}
+.f2 .col{left:8%;width:84%;top:20%}
+.f3 .col{top:6%}
+.f6 .col{left:19%;width:62%;top:25.5%;gap:1.2cqw}
+.f6 .fname{font-size:max(19px,7.4cqw)}
+.f6 .ftime{font-size:max(14px,4.5cqw)}
+.f6 .fvenue{font-size:max(13px,4.1cqw)}
+.fn.f3 .col{text-shadow:0 0 8px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+.f3 .fname{color:#1f2a52}
+.f3 .fdate,.f3 .fday{color:#7a1f3d}
+.f3 .ftime{color:#1f2a52}
+.f3 .fvenue{color:#33406b}
+.f2 .fname,.f2 .ftime{color:#4a1f3a}
+.f2 .fdate,.f2 .fday{color:#7a1f3d}
+.f2 .fvenue{color:#5a3348}
+.f6 .fname,.f6 .ftime{color:#4a1f3a}
+.f6 .fdate,.f6 .fday{color:#7a1f3d}
+.f6 .fvenue{color:#4c3040}
+.f1 .fname{color:#7a1424}
+.f1 .fdate,.f1 .fday{color:#9a5a12}
 .fn img.feather{inset:auto;height:auto;object-fit:contain}
 .fn .cardArt{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cardArt text{font-family:var(--f-deva);font-weight:600}
@@ -502,6 +533,16 @@ html[lang="hi"] .closing-msg{font-size:17px;line-height:1.6}
   font-size:13px;letter-spacing:.02em;min-height:24px}
 .sheetActions .scrollcue svg{width:18px;height:18px}
 .sheetActions .scrollcue.gone{opacity:0}
+/* ride: the logo with the car driving a dotted path, ~2 s between the cover and the welcome sheet,
+   Drive to the venue and the venue page, and Replay and the first celebration (from the cover preview's end page, Dec 9) */
+.ride{position:fixed;inset:0;z-index:45;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;
+  background:radial-gradient(120% 70% at 50% 40%,#fffaf0,var(--page))}
+.ride.on{pointer-events:auto}
+.ride .ridebg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+.ride .logo-hl{position:relative;display:grid;place-items:center;margin-top:-9vh}
+.ride .logo-hl img{width:min(40vw,26vh,300px);height:auto;mix-blend-mode:multiply;animation:hlLogo 2.4s ease-in-out infinite}
+@keyframes hlLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.ride .logo-hl img{animation:none}}
 /* v16: two routes on the How to reach map, one colour each */
 .reach-panel .ri{--c:#8e1b3a}
 .reach-panel .rm{--c:#1d6b73}

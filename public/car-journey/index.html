@@ -148,9 +148,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 canvas.fx{width:100%;height:100%}
 .fx-back{z-index:0}
 .fx-front{z-index:2}
-.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 30%,#27305a 0%,#141a33 60%,#0b0f22 100%)}
-.fx-fireworks .stopTag{color:#ecdcb4;text-shadow:0 0 6px #0b0f22,0 0 2px #0b0f22}
-.fx-fireworks button.primary{background:#ecdcb4;color:var(--ink)}
+.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 22%,#33447e 0%,#232c5a 42%,#2c1f4c 72%,#4a1f45 100%)} /* Dec 11: dusk, from the Reception image's sky blue to its magenta */
+.fx-fireworks .stopTag{color:#f6e7c8;text-shadow:0 0 6px #1b2148,0 0 2px #1b2148}
+.fx-fireworks button.primary{background:#f3e3c3;color:#2a2550}
 .puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
   background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
   animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
@@ -190,6 +190,37 @@ canvas.fx{width:100%;height:100%}
 .f4 .ftime{font-size:max(14px,4.5cqw)}
 .f4 .fvenue{font-size:max(13.5px,4.3cqw)}
 .fn .col{text-shadow:0 0 8px rgba(254,250,238,.9),0 0 2px rgba(254,250,238,.9)}
+/* Dec 11: the card's painted background fades and settles in once it has loaded */
+.fn img.fbg{opacity:0}
+.fn img.fbg.ld{animation:fbgIn 1.5s var(--ease-out) both}
+@keyframes fbgIn{from{opacity:0;transform:scale(1.07);filter:blur(3px)}35%{opacity:1;filter:none}to{opacity:1;transform:none;filter:none}}
+.fn:has(img.fbg:not(.ld)){background:linear-gradient(110deg,#f6ecd6 30%,#fbf5e5 50%,#f6ecd6 70%) 0 0/300% 100%;animation:fbgWait 1.4s linear infinite}
+@keyframes fbgWait{to{background-position:-300% 0}}
+@media (prefers-reduced-motion:reduce){.fn img.fbg.ld{animation:none;opacity:1}.fn:has(img.fbg:not(.ld)){animation:none}}
+/* v17 (Dec 11): every function card uses its own painted image as the background (their uploads); text sits in each image's open space */
+.f5,.f1,.f2,.f3,.f6{background:#fbf5e5}
+.f5 .col,.f1 .col,.f2 .col,.f3 .col,.f6 .col{transform:none;gap:1.6cqw}
+.f5 .col{top:8.5%}
+.f1 .col{top:26%}
+.f2 .col{left:8%;width:84%;top:20%}
+.f3 .col{top:6%}
+.f6 .col{left:19%;width:62%;top:25.5%;gap:1.2cqw}
+.f6 .fname{font-size:max(19px,7.4cqw)}
+.f6 .ftime{font-size:max(14px,4.5cqw)}
+.f6 .fvenue{font-size:max(13px,4.1cqw)}
+.fn.f3 .col{text-shadow:0 0 8px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+.f3 .fname{color:#1f2a52}
+.f3 .fdate,.f3 .fday{color:#7a1f3d}
+.f3 .ftime{color:#1f2a52}
+.f3 .fvenue{color:#33406b}
+.f2 .fname,.f2 .ftime{color:#4a1f3a}
+.f2 .fdate,.f2 .fday{color:#7a1f3d}
+.f2 .fvenue{color:#5a3348}
+.f6 .fname,.f6 .ftime{color:#4a1f3a}
+.f6 .fdate,.f6 .fday{color:#7a1f3d}
+.f6 .fvenue{color:#4c3040}
+.f1 .fname{color:#7a1424}
+.f1 .fdate,.f1 .fday{color:#9a5a12}
 .fn img.feather{inset:auto;height:auto;object-fit:contain}
 .fn .cardArt{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cardArt text{font-family:var(--f-deva);font-weight:600}
@@ -507,6 +538,16 @@ html[lang="hi"] .closing-msg{font-size:17px;line-height:1.6}
   font-size:13px;letter-spacing:.02em;min-height:24px}
 .sheetActions .scrollcue svg{width:18px;height:18px}
 .sheetActions .scrollcue.gone{opacity:0}
+/* ride: the logo with the car driving a dotted path, ~2 s between the cover and the welcome sheet,
+   Drive to the venue and the venue page, and Replay and the first celebration (from the cover preview's end page, Dec 9) */
+.ride{position:fixed;inset:0;z-index:45;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;
+  background:radial-gradient(120% 70% at 50% 40%,#fffaf0,var(--page))}
+.ride.on{pointer-events:auto}
+.ride .ridebg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+.ride .logo-hl{position:relative;display:grid;place-items:center;margin-top:-9vh}
+.ride .logo-hl img{width:min(40vw,26vh,300px);height:auto;mix-blend-mode:multiply;animation:hlLogo 2.4s ease-in-out infinite}
+@keyframes hlLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.ride .logo-hl img{animation:none}}
 /* v16: two routes on the How to reach map, one colour each */
 .reach-panel .ri{--c:#8e1b3a}
 .reach-panel .rm{--c:#1d6b73}
@@ -554,6 +595,7 @@ const FUNCS = [{
   scene: "ganesh",
   fx: "petals",
   cls: "f5",
+  bg: "img/f5-ganesh.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -583,6 +625,7 @@ const FUNCS = [{
   scene: "maayra",
   fx: "maayra",
   cls: "f1",
+  bg: "img/f1-maayra.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -610,6 +653,7 @@ const FUNCS = [{
   fx: "smoke",
   feathers: true,
   cls: "f2",
+  bg: "img/f2-raas.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -635,6 +679,7 @@ const FUNCS = [{
   scene: "reception",
   fx: "fireworks",
   cls: "f3",
+  bg: "img/f3-reception.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -660,6 +705,7 @@ const FUNCS = [{
   scene: "baraat",
   fx: "petals",
   cls: "f6",
+  bg: "img/f6-baraat.webp",
   d: "2",
   sfx: "nd",
   day: "Feb 2027, Tuesday",
@@ -1280,13 +1326,12 @@ const LOOKS = [{
   groomOnly: true,
   // Maayra is on the groom's side only, so the bride steps out from Ganesh Pujan to Maayra (Dec 4)
   groom: {
-    top: "#1f6b4f",
-    kind: "sherwani",
-    trim: "#e3a531",
-    head: "safa",
-    safa: "#b3202e",
-    stripes: "#f2b705"
+    top: "#1f4e8c",
+    kind: "kurta",
+    trim: "#c9a24a",
+    head: "hair"
   },
+  // Dec 11: matches the Maayra card image, a royal blue kurta and no turban
   bride: {
     dress: "#b3202e",
     border: "#e3a531",
@@ -1300,45 +1345,42 @@ const LOOKS = [{
   }
 }, {
   img: null,
+  // Dec 11: matches the Raas Leela card image, a powder blue bandhgala and a blush lehenga with mint
   groom: {
-    top: "#1a9aa0",
-    kind: "kediyu",
-    trim: "#c2185b",
-    yoke: "#f2b705",
+    top: "#a9c7d4",
+    kind: "bandhgala",
+    trim: "#e9eef0",
     head: "hair",
-    band: "#c2185b",
-    dandiya: true
+    pocket: "#f6f2ea"
   },
   bride: {
-    dress: "#c2185b",
-    border: "#f2b705",
-    pattern: "mirror",
+    dress: "#f0c6bf",
+    border: "#c98b78",
+    pattern: "zari",
     drape: "shoulder",
-    dupatta: "#1a9aa0",
-    edge: "#f2b705",
+    dupatta: "#d6e9e2",
+    sheer: true,
+    edge: "#c98b78",
     hair: "bun",
-    gajra: true,
     jewel: "light"
   }
 }, {
   img: null,
+  // Dec 11: matches the Reception card image, a black tuxedo and a deep magenta lehenga
   groom: {
-    top: "#1f2a52",
-    kind: "bandhgala",
-    trim: "#c9a24a",
-    head: "safa",
-    safa: "#6e1f2a",
-    stripes: "#c9a24a",
-    pocket: "#c9a24a"
+    top: "#18181c",
+    kind: "tux",
+    trim: "#f4f1ea",
+    head: "hair"
   },
   bride: {
-    dress: "#6e1f2a",
+    dress: "#8e1748",
     border: "#c9a24a",
     pattern: "zari",
     drape: "shoulder",
-    dupatta: "#c9a24a",
+    dupatta: "#a51f57",
     sheer: true,
-    edge: "#a8812f",
+    edge: "#c9a24a",
     hair: "open",
     jewel: "statement"
   }
@@ -1627,6 +1669,16 @@ function Couple({
       stroke: g.trim,
       strokeWidth: 0.4
     })));
+  } else if (g.kind === "tux") {
+    groom.push(P("M-4.2,-61.2 L0,-48 L4.2,-61.2 Z", g.trim, {
+      key: "shirt"
+    }), P("M-4.2,-61.2 L0,-48 L-6.6,-60.6 Z M4.2,-61.2 L0,-48 L6.6,-60.6 Z", "#2a2a30", {
+      key: "lapel"
+    }), C(0, -53.4, 0.5, "#2a2a30", {
+      key: "stud"
+    }), C(0, -50.8, 0.5, "#2a2a30", {
+      key: "stud2"
+    }));
   } else {
     const full = g.kind !== "kurta";
     groom.push(P(full ? "M0,-57 L0,-37" : "M0,-57.4 L0,-49", "none", {
@@ -1670,7 +1722,9 @@ function Couple({
     height: 5,
     fill: skin
   }));
-  groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, {
+  if (g.kind === "tux") groom.push(P("M-3.4,-60.9 L-3.4,-58 L0,-59.45 Z M3.4,-60.9 L3.4,-58 L0,-59.45 Z", "#111114", {
+    key: "bow"
+  }));else groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, {
     key: "col",
     stroke: g.kind === "bandhgala" ? g.trim : "none",
     strokeWidth: 0.5
@@ -3812,6 +3866,218 @@ function Car({
 }
 
 /* ---------- Card-opening effects: Raas Leela colour smoke, Reception fireworks ---------- */
+/* The same maroon-and-gold tourer seen from the front, for the drive on the map between celebrations, so the couple
+   ride toward the guest down the winding road instead of sliding along it side-on (their ask, Dec 9). It takes the
+   same refs as Car, so the bob, the outfit change, the waving arm and the sparkles all still work; the wheel refs are
+   empty groups because a tyre seen head-on does not turn. */
+function CarFront({
+  look,
+  prevLook,
+  refs
+}) {
+  const E = React.createElement;
+  const garland = [];
+  [[-44, 0], [0, 44]].forEach(([a, b], s) => {
+    for (let k = 0; k <= 9; k++) {
+      const t = k / 9,
+        x = a + (b - a) * t,
+        y = -35 + Math.sin(Math.PI * t) * 6;
+      garland.push(E("circle", {
+        key: `${s}-${k}`,
+        cx: x,
+        cy: y,
+        r: k % 9 === 0 ? 2.6 : 1.9,
+        fill: k % 9 === 0 ? "#d9536d" : k % 2 ? "#f2b705" : "#e8862a"
+      }));
+    }
+  });
+  const tyre = x => E("rect", {
+    key: "t" + x,
+    x: x - 7.5,
+    y: -22,
+    width: 15,
+    height: 22.5,
+    rx: 4.5,
+    fill: "#2b2418"
+  });
+  const lamp = x => E("g", {
+    key: "l" + x
+  }, E("circle", {
+    cx: x,
+    cy: -24,
+    r: 6.8,
+    fill: "url(#carChromeF)"
+  }), E("circle", {
+    cx: x,
+    cy: -24,
+    r: 4.5,
+    fill: "#fff6d5"
+  }), E("circle", {
+    cx: x - 1.4,
+    cy: -25.4,
+    r: 1.3,
+    fill: "#fffef6"
+  }));
+  return E("g", {
+    ref: refs.squash
+  }, E("defs", null, E("linearGradient", {
+    id: "carBodyF",
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: "1"
+  }, E("stop", {
+    offset: "0",
+    stopColor: "#a33a46"
+  }), E("stop", {
+    offset: "0.55",
+    stopColor: "#7d2230"
+  }), E("stop", {
+    offset: "1",
+    stopColor: "#561520"
+  })), E("linearGradient", {
+    id: "carChromeF",
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: "1"
+  }, E("stop", {
+    offset: "0",
+    stopColor: "#fbf3dc"
+  }), E("stop", {
+    offset: "1",
+    stopColor: "#b59a64"
+  }))), E("g", {
+    ref: refs.bob
+  }, E("ellipse", {
+    cx: 0,
+    cy: 1.5,
+    rx: 56,
+    ry: 4.2,
+    fill: "#3b3920",
+    opacity: 0.16
+  }), E("path", {
+    d: "M-44,-36 Q-44,-48 -34,-48 L34,-48 Q44,-48 44,-36 Z",
+    fill: "#c9a46a"
+  }), E("path", {
+    d: "M-40,-45 L40,-45",
+    stroke: "#a9834c",
+    strokeWidth: 0.8
+  }), E("g", {
+    clipPath: "url(#seatClip)"
+  }, E("g", {
+    transform: "translate(9.5,0)"
+  }, E("g", {
+    ref: refs.couple
+  }, E("g", {
+    ref: refs.prevCouple,
+    opacity: 0
+  }, prevLook != null && prevLook !== look && E(Couple, {
+    look: prevLook,
+    armRef: refs.prevArm
+  })), E("g", {
+    ref: refs.curCouple
+  }, E(Couple, {
+    look: look,
+    armRef: refs.arm
+  }))))), E("g", {
+    ref: refs.sparkle,
+    pointerEvents: "none"
+  }, Array.from({
+    length: 10
+  }, (_, k) => E("path", {
+    key: k,
+    d: "M0,-3.4 L0.8,-0.8 L3.4,0 L0.8,0.8 L0,3.4 L-0.8,0.8 L-3.4,0 L-0.8,-0.8 Z",
+    fill: k % 3 ? "#f3d98a" : "#fffaf0",
+    opacity: 0,
+    stroke: "#c8a04a",
+    strokeWidth: 0.3
+  }))), E("path", {
+    d: "M-31,-36 L-27,-57 L27,-57 L31,-36 Z",
+    fill: "rgba(210,228,232,.3)",
+    stroke: "url(#carChromeF)",
+    strokeWidth: 1.6,
+    strokeLinejoin: "round"
+  }), E("path", {
+    d: "M0,-57 L0,-36",
+    stroke: "url(#carChromeF)",
+    strokeWidth: 1.1
+  }), tyre(-41), tyre(41), E("path", {
+    d: "M-54,-13 C-55.5,-24 -53,-33 -44,-36.5 L44,-36.5 C53,-33 55.5,-24 54,-13 Z",
+    fill: "url(#carBodyF)"
+  }), E("path", {
+    d: "M-43,-34.6 L43,-34.6",
+    stroke: "rgba(255,240,220,.45)",
+    strokeWidth: 1,
+    strokeLinecap: "round"
+  }), E("rect", {
+    x: -12,
+    y: -31,
+    width: 24,
+    height: 16,
+    rx: 3.4,
+    fill: "url(#carChromeF)"
+  }), [-7, -3.5, 0, 3.5, 7].map(x => E("rect", {
+    key: "g" + x,
+    x: x - 0.55,
+    y: -28.5,
+    width: 1.1,
+    height: 11,
+    rx: 0.5,
+    fill: "#5e1a24",
+    opacity: 0.75
+  })), lamp(-32), lamp(32), E("circle", {
+    cx: -46.5,
+    cy: -18.5,
+    r: 1.9,
+    fill: "#f2b705"
+  }), E("circle", {
+    cx: 46.5,
+    cy: -18.5,
+    r: 1.9,
+    fill: "#f2b705"
+  }), E("rect", {
+    x: -57,
+    y: -15,
+    width: 114,
+    height: 4.4,
+    rx: 2.2,
+    fill: "url(#carChromeF)"
+  }), E("rect", {
+    x: -9,
+    y: -11.6,
+    width: 18,
+    height: 5.2,
+    rx: 1,
+    fill: "#fffaf0",
+    stroke: "#b59a64",
+    strokeWidth: 0.6
+  }), garland, E("circle", {
+    cx: 0,
+    cy: -36.5,
+    r: 3.4,
+    fill: "#d9536d"
+  }), E("circle", {
+    cx: -3.4,
+    cy: -35.5,
+    r: 2.4,
+    fill: "#f2b705"
+  }), E("circle", {
+    cx: 3.4,
+    cy: -35.5,
+    r: 2.4,
+    fill: "#e8862a"
+  }), E("circle", {
+    cx: 0,
+    cy: -36.5,
+    r: 1.2,
+    fill: "#a8304b"
+  }), E("g", {
+    ref: refs.w1
+  }), E("g", {
+    ref: refs.w2
+  })));
+}
 const GULAL = ["rgba(232,69,123,.68)", "rgba(243,156,18,.66)", "rgba(31,181,165,.58)", "rgba(247,208,56,.66)", "rgba(92,184,92,.52)", "rgba(59,130,246,.5)", "rgba(214,72,160,.56)"];
 const PUFFS = [[8, 12], [88, 10], [50, 2], [4, 58], [96, 52], [22, 96], [80, 94]];
 // Each source emits n puffs in a loop; each starts small, rises, swells and fades. Delays spread them so the stream never gaps.
@@ -3857,7 +4123,7 @@ function Smoke() {
     "aria-hidden": "true"
   }, plumes([[0, 1], [100, -1]], 5, 24)));
 }
-const SPARK = ["#ffd36b", "#ff7aa8", "#7fe3d6", "#fff4d6", "#ff9f43", "#c9a7ff"];
+const SPARK = ["#ffd36b", "#ff8fb8", "#bfe0ff", "#fff4d6", "#f7a8c4", "#e7c77a"]; // Dec 11: gold, rose, sky blue and white, to sit with the Reception image
 function Fireworks() {
   const ref = useRef(null);
   useEffect(() => {
@@ -3974,12 +4240,38 @@ function Fireworks() {
 }
 
 /* ---------- Function card (same layout as the invite) ---------- */
+/* Card backgrounds: fetched and decoded ahead, so a card never opens on a blank page (Dec 11) */
+const BG_READY = new Set();
+const BG_LOADING = {};
+function preloadBg(src) {
+  if (!src || BG_LOADING[src]) return;
+  const im = new Image();
+  im.decoding = "async";
+  im.src = src;
+  BG_LOADING[src] = im;
+  const done = () => BG_READY.add(src);
+  (im.decode ? im.decode() : Promise.reject()).then(done, () => {
+    im.complete ? done() : im.addEventListener("load", done, {
+      once: true
+    });
+  });
+}
+function preloadAllBgs(first) {
+  const order = FUNCS.map((f, k) => k);
+  if (first != null) order.sort((a, b) => (a < first) - (b < first) || a - b);
+  order.forEach(k => preloadBg(FUNCS[k].bg));
+}
 function FnCard({
   f
 }) {
+  const [bgOn, setBgOn] = useState(() => !f.bg || BG_READY.has(f.bg));
+  const bgRef = useRef(null);
+  useLayoutEffect(() => {
+    if (!bgOn && bgRef.current && bgRef.current.complete && bgRef.current.naturalWidth) setBgOn(true);
+  }, [f.bg]);
   return /*#__PURE__*/React.createElement("div", {
     className: `fn ${f.cls}`
-  }, f.feathers && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
+  }, f.feathers && !f.bg && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
     className: "feather tl",
     src: "img/feather-tl.webp",
     alt: "",
@@ -3992,12 +4284,18 @@ function FnCard({
     width: "211",
     height: "316"
   })), f.bg && /*#__PURE__*/React.createElement("img", {
-    className: "fbg",
+    className: bgOn ? "fbg ld" : "fbg",
+    ref: bgRef,
     src: f.bg,
     alt: "",
     width: "720",
-    height: "1280"
-  }), f.scene === "ganesh" && /*#__PURE__*/React.createElement("span", {
+    height: "1280",
+    decoding: "async",
+    onLoad: () => {
+      BG_READY.add(f.bg);
+      setBgOn(true);
+    }
+  }), f.scene === "ganesh" && !f.bg && /*#__PURE__*/React.createElement("span", {
     className: "gbg",
     "aria-hidden": "true"
   }), !f.bg && /*#__PURE__*/React.createElement("svg", {
@@ -4725,6 +5023,121 @@ function App() {
   };
   const armApply = useRef(() => {});
   useLayoutEffect(() => armApply.current(), [look, prevLook]);
+  const rideRef = useRef(null);
+  const ridePathRef = useRef(null);
+  const rideCarRef = useRef(null);
+  const rideScale = useRef(0.83);
+  useEffect(() => {
+    // decode the logo ahead, so the first run (the cover tap) does not stall while the phone unpacks it
+    const im = new Image();
+    im.src = "img/logo.webp";
+    im.decode && im.decode().catch(() => {});
+    // then the six card backgrounds, first card first, while the guest reads the cover and the invitation
+    const t = setTimeout(() => preloadAllBgs(0), 700);
+    return () => clearTimeout(t);
+  }, []);
+  /* the road is drawn in screen pixels for the screen at hand, so on a wide or landscape screen it stays in view:
+     it runs from a quarter-screen off the left edge to a quarter off the right, 78% of the way down,
+     and the car and the road's bends grow with the screen (a 393px phone is the base) */
+  function sizeRide() {
+    const path = ridePathRef.current;
+    if (!path) return;
+    const W = window.innerWidth,
+      H = window.innerHeight,
+      u = Math.min(W, H * 0.56) / 393,
+      ay = 1.33 * u,
+      y0 = H * 0.78,
+      X = f => (f * W).toFixed(1),
+      Y = d => (y0 + d * ay).toFixed(1);
+    rideScale.current = 0.83 * u;
+    path.ownerSVGElement.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    path.setAttribute("d", `M${X(-0.25)},${Y(0)} C${X(10 / 360)},${Y(-50)} ${X(80 / 360)},${Y(60)} ${X(0.5)},${Y(20)} S${X(330 / 360)},${Y(-60)} ${X(1.25)},${Y(0)}`);
+    path.setAttribute("stroke-width", Math.min(4.6, 3.7 * u).toFixed(1));
+    path.setAttribute("stroke-dasharray", `1 ${(12 * u).toFixed(1)}`);
+  }
+  const riding = useRef(false);
+  const rideRefs = {
+    squash: useRef(null),
+    bob: useRef(null),
+    couple: useRef(null),
+    arm: useRef(null),
+    w1: useRef(null),
+    w2: useRef(null),
+    prevArm: useRef(null),
+    prevCouple: useRef(null),
+    curCouple: useRef(null),
+    sparkle: useRef(null)
+  };
+  function placeRideCar(q) {
+    const path = ridePathRef.current;
+    if (!path || !rideCarRef.current) return;
+    const L = path.getTotalLength();
+    const a = path.getPointAtLength(L * q),
+      b = path.getPointAtLength(Math.min(L, L * q + 6)),
+      c = path.getPointAtLength(Math.max(0, L * q - 6));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+    rideCarRef.current.setAttribute("transform", `translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) rotate(${(ang * .6).toFixed(1)}) scale(${rideScale.current.toFixed(3)})`);
+    const rot = (q * 2600 % 360).toFixed(1);
+    rideRefs.w1.current && rideRefs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`);
+    rideRefs.w2.current && rideRefs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
+  }
+  /* the logo page covers the screen for about 4.5 s (their ask, Dec 9) while the car drives the whole dotted path, off-screen to off-screen: `under` runs once it is fully in, `reveal` as it starts to fade, `done` at the end */
+  /* short: the cover-tap run, 2.7 s in all (their ask, Dec 9); the car starts off the page once the screen is fully in,
+     so it is seen driving in, as on Replay */
+  function ride(under, reveal, done, short) {
+    if (reduceMotion || !rideRef.current) {
+      under && under();
+      reveal && reveal();
+      done && done();
+      return;
+    }
+    riding.current = true;
+    const el = rideRef.current,
+      o = {
+        q: 0
+      };
+    sizeRide();
+    placeRideCar(o.q);
+    el.classList.add("on");
+    const tl = gsap.timeline({
+      onComplete: () => {
+        el.classList.remove("on");
+        riding.current = false;
+        done && done();
+      }
+    });
+    tl.fromTo(el, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 0.35,
+      ease: "power1.out"
+    }, 0);
+    const T = short ? {
+      car: 0.3,
+      dur: 2.4,
+      reveal: 2.2,
+      fade: 2.25
+    } : {
+      car: 0,
+      dur: 4.5,
+      reveal: 4.0,
+      fade: 4.1
+    };
+    tl.to(o, {
+      q: 1,
+      duration: T.dur,
+      ease: "none",
+      onUpdate: () => placeRideCar(o.q)
+    }, T.car);
+    if (under) tl.call(under, null, 0.4);
+    if (reveal) tl.call(reveal, null, T.reveal);
+    tl.to(el, {
+      autoAlpha: 0,
+      duration: 0.45,
+      ease: "power1.in"
+    }, T.fade);
+  }
   const lenRef = useRef(0);
   const facingRef = useRef(1);
   const busy = useRef(false);
@@ -4746,7 +5159,9 @@ function App() {
     const dx = b.x - a.x;
     if (Math.abs(dx) > 0.6) facingRef.current = dx > 0 ? 1 : -1;
     carRef.current.setAttribute("transform", `translate(${pt.x.toFixed(2)},${(pt.y + 8).toFixed(2)})`);
-    flipRef.current.setAttribute("transform", facingRef.current < 0 ? "scale(-1,1)" : "");
+    // front view: no mirror flip (it would swap the bride and groom); a slight lean toward the way the road turns
+    const lean = Math.max(-1, Math.min(1, dx / Math.max(0.01, Math.hypot(dx, b.y - a.y))));
+    flipRef.current.setAttribute("transform", `rotate(${(lean * 4).toFixed(2)})`);
     const rot = len * 5 % 360;
     refs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`);
     refs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
@@ -5162,6 +5577,7 @@ function App() {
       return;
     }
     busy.current = true;
+    preloadAllBgs(i);
     hidePanels(() => {
       setPhase("driving");
       setCam(0.32);
@@ -5172,14 +5588,10 @@ function App() {
     });
   }
   function openCover() {
-    if (phase !== "cover") return;
-    gsap.to(coverRef.current, {
-      opacity: 0,
-      scale: 1.04,
-      duration: 0.8,
-      ease: "power2.inOut",
-      onComplete: () => setPhase("intro")
-    });
+    if (phase !== "cover" || riding.current) return;
+    ride(() => coverRef.current && gsap.set(coverRef.current, {
+      opacity: 0
+    }), () => setPhase("intro"), null, true);
   }
   function start() {
     if (busy.current) return;
@@ -5200,16 +5612,28 @@ function App() {
       setCam(0.3);
       drive(geo.total, () => {
         burstAt(200, 2220, "#c8a04a");
-        setStop(-2);
-        setPhase("finale");
-        busy.current = false;
+        ride(null, () => {
+          setStop(-2);
+          setPhase("finale");
+        }, () => {
+          busy.current = false;
+        });
       });
     });
   }
   function replay() {
+    if (busy.current || riding.current) return;
     skipped.current = false;
-    setVisited([]);
-    goTo(0);
+    ride(() => {
+      // under the logo page: the venue page goes and the car is back at the start of the road
+      finaleRef.current && gsap.set(finaleRef.current, {
+        opacity: 0
+      });
+      document.querySelectorAll(".petal").forEach(el => el.remove());
+      setVisited([]);
+      setTint("morning", true);
+      placeCar(0);
+    }, () => goTo(0));
   }
   function skip() {
     if (!geo || skipped.current) return;
@@ -5430,7 +5854,7 @@ function App() {
     ref: carRef
   }, /*#__PURE__*/React.createElement("g", {
     ref: flipRef
-  }, /*#__PURE__*/React.createElement(Car, {
+  }, /*#__PURE__*/React.createElement(CarFront, {
     look: look,
     prevLook: prevLook,
     refs: refs
@@ -5535,7 +5959,37 @@ function App() {
     lang: lang,
     setLang: setLang,
     float: true
-  }));
+  }), ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+    className: "ride",
+    ref: rideRef,
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("svg", {
+    className: "ridebg",
+    viewBox: "0 0 360 640",
+    preserveAspectRatio: "xMidYMid slice"
+  }, /*#__PURE__*/React.createElement("path", {
+    ref: ridePathRef,
+    d: "M-90,500 C10,450 80,560 180,520 S330,440 450,500",
+    fill: "none",
+    stroke: "#b8925a",
+    strokeWidth: 2.8,
+    strokeDasharray: "1 9",
+    strokeLinecap: "round"
+  }), /*#__PURE__*/React.createElement("g", {
+    ref: rideCarRef,
+    transform: "translate(-200,0)"
+  }, /*#__PURE__*/React.createElement(Car, {
+    look: look,
+    prevLook: null,
+    refs: rideRefs
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "logo-hl"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: "img/logo.webp",
+    alt: "",
+    width: "300",
+    height: "300"
+  }))), document.body));
 }
 if (reduceMotion) gsap.globalTimeline.timeScale(6);
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
