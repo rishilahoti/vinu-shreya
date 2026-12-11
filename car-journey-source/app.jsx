@@ -918,9 +918,17 @@ function LangSwitch({ lang, setLang, float }) {
     el.style.minWidth = "";
     if (lang !== "hi") return;
     // keep the pill as wide as it was with "English", so हिंदी grows into the room "EN" frees
-    const cs = getComputedStyle(el.querySelector("button")), font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const freed = textW("English", 0, font) - textW("EN", 0, font) + 5 * (parseFloat(cs.letterSpacing) || 0);
-    el.style.minWidth = el.getBoundingClientRect().width + freed + "px";
+    const measure = () => {
+      el.style.minWidth = "";
+      const cs = getComputedStyle(el.querySelector("button")), font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const freed = textW("English", 0, font) - textW("EN", 0, font) + 5 * (parseFloat(cs.letterSpacing) || 0);
+      el.style.minWidth = el.getBoundingClientRect().width + freed + "px";
+    };
+    measure();
+    // Hindi picked before Lora and Laila arrive would keep the fallback font's width, so measure again once they load
+    let live = true;
+    document.fonts && document.fonts.ready.then(() => live && measure());
+    return () => { live = false; };
   }, [lang]);
   return h("div", { ref, className: "lang" + (float ? " float" : ""), role: "group", "aria-label": "Language / भाषा", "data-noi18n": true },
     h("svg", { className: "globe", viewBox: "0 0 24 24", "aria-hidden": "true" },
