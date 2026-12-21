@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf5e5">
 <title>Vinamra &amp; Shreya's Wedding Ride</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Laila:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap">
 <style>
 /* Layout: one fixed screen. A cream watercolour map (the invite's own art) scrolls under a car on a winding path;
    each function card opens out of its pin. Single look, matching the printed invite, so colours are explicit. */
@@ -16,6 +16,7 @@
   --page:#fbf5e5;      /* cream baked into the PDF art */
   --paper:#fefaee;
   --ink:#3b3920;       /* olive ink */
+  --maroon:#8e1b3a;
   --ink-soft:#4c412d;
   --gold:#a6824f;
   --gold-light:#d9c49a;
@@ -26,11 +27,11 @@
   --f-text:"Lora",Georgia,"Times New Roman",serif;
   --f-deva:"Laila","Tiro Devanagari Hindi","Mangal",serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
-  color-scheme:light;
+  color-scheme:only light; /* "only" stops Chrome's auto-dark from inverting the painted invite */
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-html{background:var(--page)}
+html{background:var(--page);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--page);color:var(--ink);font-family:var(--f-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden;-webkit-tap-highlight-color:transparent}
 #root{height:100%}
 p{margin:0}
@@ -43,13 +44,13 @@ button{font-family:var(--f-text)}
 .tint-layer{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
 .tint-morning{background:linear-gradient(180deg,rgba(255,236,205,.18),rgba(255,236,205,0) 60%)}
 .tint-afternoon{background:linear-gradient(180deg,rgba(242,196,120,.22),rgba(242,196,120,.08))}
-.tint-night{background:linear-gradient(180deg,rgba(62,52,118,.34),rgba(110,31,42,.16))}
+.tint-night{background:linear-gradient(180deg,rgba(46,60,114,.22),rgba(46,60,114,.07))}
 .tint-midday{background:linear-gradient(180deg,rgba(255,232,190,.14),rgba(255,232,190,.04))}
 
 .svgLabel{fill:var(--ink);font:700 13px var(--f-display)}
 .svgSub{fill:var(--gold-ink);font:italic 700 13px var(--f-text);font-variant-numeric:lining-nums}
 .svgVenue{fill:var(--ink);font:700 13px var(--f-display)}
-.pinNum{fill:var(--ink);font:700 13px var(--f-display)}
+.pinNum{fill:var(--ink);font:700 13px var(--f-text)}
 .pin{cursor:pointer;outline:none}
 .pin:focus-visible .plabel{stroke:var(--ink);stroke-width:2}
 .vig .flame,.cardArt .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
@@ -89,12 +90,12 @@ button{font-family:var(--f-text)}
 .name.couple{font-weight:700;font-size:clamp(25px,7.6vw,30px)}
 .name.sm{font-weight:700;font-size:17px}
 .and{font-family:var(--f-text);font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;font-size:13px;font-weight:700;color:var(--gold-ink);margin:4px 0}
-button.primary{flex:1;font-weight:700;font-size:17px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
+button.primary{flex:1;font-weight:700;font-size:17px;color:#fffaf0;background:var(--maroon);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.ghost{font-weight:600;font-size:17px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.primary,button.ghost,.rs-opt,.rs-step,.rs-all,.wa-btn,.rs-send,.mapbtn{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
 button.primary:active,button.ghost:active,.rs-opt:active,.rs-step:active,.rs-all:active,.wa-btn:active,.rs-send:active,.mapbtn:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){
-  button.primary:hover,.rs-send:hover{background:#2c2a17}
+  button.primary:hover,.rs-send:not([aria-disabled="true"]):hover{background:#7a1424}
   .pin:hover .plabel{stroke:var(--gold)}
 }
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -125,7 +126,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .sheet{background:var(--paper) url(img/scroll-paper.png) repeat-y top left/100% auto;border-radius:22px 22px 0 0;border-top:1px solid var(--gold);
   box-shadow:0 -10px 30px -8px var(--shadow);display:flex;flex-direction:column;max-height:62vh;max-height:62dvh}
 .sheetScroll{overflow-y:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;
-  padding:18px max(22px,env(safe-area-inset-right,0px)) 10px max(22px,env(safe-area-inset-left,0px))}
+  padding:18px max(22px,env(safe-area-inset-right,0px)) 22px max(22px,env(safe-area-inset-left,0px));
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
 .sheet .logo{width:88px;height:auto;margin-bottom:4px;mix-blend-mode:multiply}
 .sheet .italic{font-size:17px;margin:4px 0}
 .datepill{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink);font-size:17px;border:1px solid var(--gold-light);border-radius:999px;padding:4px 14px;background:#fffaf0}
@@ -136,8 +138,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .sheetActions .primary{width:100%}
 
 /* stop: the function card opens from its pin */
-.stopLayer{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;align-items:stretch;
-  background:radial-gradient(120% 80% at 50% 40%,#f7efdb 0%,#efe3c6 100%)}
+.stopLayer{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;align-items:stretch}
+.stopLayer::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#f7efdb 0%,#efe3c6 100%);transition:opacity 250ms ease} /* on ::before so it can fade when the card is closed (gradients can't transition) */
 .stopInner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;max-width:520px;height:100%;
   padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
 .fnWrap{width:min(100%,calc((100dvh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px);flex:none}
@@ -148,9 +150,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 canvas.fx{width:100%;height:100%}
 .fx-back{z-index:0}
 .fx-front{z-index:2}
-.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 22%,#33447e 0%,#232c5a 42%,#2c1f4c 72%,#4a1f45 100%)} /* Dec 11: dusk, from the Reception image's sky blue to its magenta */
+.stopLayer.fx-fireworks::before{background:radial-gradient(120% 80% at 50% 22%,#2e3c72 0%,#1b2449 60%,#141a38 100%)} /* night navy, matching the Reception painting's sky */
 .fx-fireworks .stopTag{color:#f6e7c8;text-shadow:0 0 6px #1b2148,0 0 2px #1b2148}
 .fx-fireworks button.primary{background:#f3e3c3;color:#2a2550}
+.stopLayer.fx-fireworks:not(.shut):not(.shutting) button.ghost{background:transparent;color:#f6e7c8;border-color:rgba(246,231,200,.55)}
 .puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
   background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
   animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
@@ -198,7 +201,8 @@ canvas.fx{width:100%;height:100%}
 @keyframes fbgWait{to{background-position:-300% 0}}
 @media (prefers-reduced-motion:reduce){.fn img.fbg.ld{animation:none;opacity:1}.fn:has(img.fbg:not(.ld)){animation:none}}
 /* v17 (Dec 11): every function card uses its own painted image as the background (their uploads); text sits in each image's open space */
-.f5,.f1,.f2,.f3,.f6{background:#fbf5e5}
+.f5,.f1,.f2,.f6{background:#fbf5e5}
+.fn.f3:has(img.fbg:not(.ld)){background:linear-gradient(110deg,#1b2449 30%,#2e3c72 50%,#1b2449 70%) 0 0/300% 100%}
 /* text centred in each painting's open space (measured from the images), so it does not leave a gap above the art */
 .f5 .col,.f1 .col,.f2 .col,.f3 .col,.f6 .col{transform:translateY(-50%);gap:1.6cqw}
 .f5 .col{top:28.7%}
@@ -227,7 +231,7 @@ canvas.fx{width:100%;height:100%}
 .fn img.feather.br{right:0;bottom:0;width:36%}
 
 /* finale */
-.finale{position:fixed;inset:0;z-index:8;overflow-y:auto;background:rgba(251,245,229,.97);-webkit-overflow-scrolling:touch}
+.finale{position:fixed;inset:0;z-index:8;overflow-y:auto;background:var(--page);-webkit-overflow-scrolling:touch}
 .finaleInner{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:18px;
   padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(16px,env(safe-area-inset-left,0px))}
 .panel{position:relative;overflow:hidden;text-align:center;background:var(--page);border-radius:14px;padding:64px 20px 24px;
@@ -244,7 +248,7 @@ canvas.fx{width:100%;height:100%}
   padding:8px 20px;background:#fff9ec;text-decoration:none;margin-top:6px}
 .cd{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .cd .unit{width:58px;padding:9px 0 7px;border:1px solid var(--gold-light);border-radius:10px;background:rgba(255,250,238,.9)}
-.cd .num{display:block;font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.cd .num{display:block;font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
 .cd .lbl{display:block;margin-top:5px;font-weight:700;color:var(--gold-ink);font-size:13px;line-height:1}
 .cd-done{font-size:24px;margin-top:8px}
 .list{list-style:none;margin:12px 0 0;padding:0;width:100%;border-top:1px solid var(--gold-light);text-align:left}
@@ -266,7 +270,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .wa-btns{display:flex;flex-direction:column;gap:9px;align-items:center}
 .wa-btn{display:inline-flex;justify-content:center;align-items:center;gap:.28em;width:100%;font-weight:700;font-size:17px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
   border-radius:999px;padding:9px 18px;text-decoration:none}
-.wa-btn[aria-disabled="true"],.rs-send:disabled{opacity:.62;pointer-events:none}
+.wa-btn[aria-disabled="true"],.rs-send[aria-disabled="true"]{opacity:.62;cursor:default} /* still tappable: a tap shakes the line that says what is missing */
+.rs-send:disabled{pointer-events:none} /* sending: no hover, no pointer */
 .wa-note,.rs-hint{text-align:center;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:15px}
 .rs-form{padding:16px 14px;background:rgba(255,251,242,.94);border:1px solid var(--gold-light);border-radius:12px}
 .rs-q{display:block;font-weight:700;color:var(--ink);font-size:17px;margin:0 0 6px}
@@ -283,7 +288,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .rs-step{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold-light);background:#f6eedb;color:var(--ink);font-size:24px;cursor:pointer;padding:0}
 .rs-step:disabled{opacity:.4;cursor:default}
 .rs-count{min-width:84px;text-align:center;font-weight:700;font-size:17px}
-.rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:17px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px}
+.rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:17px;color:#fffaf0;background:var(--maroon);border-radius:10px;padding:12px}
 .rs-done{text-align:center;font-weight:700;font-size:17px;color:var(--ink);padding:10px 0}
 .rs-hint a{color:var(--ink)}
 .contacts{margin-top:18px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -376,7 +381,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .rmap .svgSub{fill:var(--gold-ink);font:italic 700 15px var(--f-text)}
 .rmap .svgNote{fill:var(--ink-soft);font:italic 600 15px var(--f-text)}
 .rmap .svgPlace{fill:var(--ink-soft);font:700 13px var(--f-display);letter-spacing:.04em}
-.rmap .svgNum{fill:var(--ink);font:700 13px var(--f-display)}
+.rmap .svgNum{fill:var(--ink);font:700 13px var(--f-text)}
 .rmap .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
 .rmap .rmtw{animation:rmtw .5s steps(2) infinite}
 @keyframes rmtw{to{opacity:.2}}
@@ -388,25 +393,26 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .rsteps{list-style:none;margin:4px 0 0;padding:0;width:100%;text-align:left;display:flex;flex-direction:column}
 .rsteps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--gold-light)}
 .rsteps li:first-child{border-top:0;padding-top:4px}
-.rsteps .n{width:28px;height:28px;border-radius:50%;border:1.4px solid var(--gold);background:#fffaf0;display:grid;place-items:center;font:700 13px var(--f-display);color:var(--ink);margin-top:1px}
+.rsteps .n{width:28px;height:28px;border-radius:50%;border:1.4px solid var(--gold);background:#fffaf0;display:grid;place-items:center;font:700 13px var(--f-text);color:var(--ink);margin-top:1px}
 .rsteps .t{min-width:0;font-weight:600;font-size:17px;line-height:1.32;color:var(--ink);text-wrap:pretty}
 .rsteps .t b{font-weight:700}
 .rsteps .t small{display:block;font-style:italic;font-weight:600;font-size:15px;color:var(--gold-ink);margin-top:2px}
 .reach-panel .fine{font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15px;line-height:1.35;text-wrap:balance;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.rmap .flame,.rmap .rmtw,.rmap .rmpulse{animation:none!important}.rmap .rmbubble{transition:none}}
 /* venue card: the Maps button with its "tap here to open" pointer */
-.mapcta{display:flex;flex-direction:column;align-items:center;margin-top:6px}
-.mapcta .mapbtn{margin-top:0;min-height:48px;padding:10px 24px;color:#fffaf0;background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 0 rgba(142,27,58,.35);animation:mapGlow 2.4s ease-out infinite}
+.mapcta{display:flex;flex-direction:column;align-items:center;margin-top:6px;isolation:isolate} /* keeps the glow ring above the panel's background */
+.mapcta .mapbtn{margin-top:0;min-height:48px;padding:10px 24px;color:#fffaf0;background:var(--maroon);border-color:var(--maroon);position:relative}
+.mapcta .mapbtn::after{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:rgba(142,27,58,.35);pointer-events:none;animation:mapGlow 2.4s ease-out infinite}
 .mapcta .mapbtn svg{width:20px;height:20px;flex:none}
-@media (hover:hover) and (pointer:fine){.mapcta .mapbtn:hover{background:#2c2a17}}
-@keyframes mapGlow{0%{box-shadow:0 0 0 0 rgba(142,27,58,.35)}70%,100%{box-shadow:0 0 0 12px rgba(142,27,58,0)}}
+@media (hover:hover) and (pointer:fine){.mapcta .mapbtn:hover{background:#7a1424}.mapcta .mapbtn:hover::after{animation:none;opacity:0}} /* a pressed button is its own stacking context, which would put the ring over its face */
+@keyframes mapGlow{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(1.09,1.5);opacity:0}}
 .tapnote{display:flex;align-items:flex-start;gap:2px;margin:4px 0 0 64px;color:#8e1b3a;font-style:italic;font-weight:700;font-size:17px;line-height:1;animation:tapBob 1.2s ease-in-out infinite}
 .tapnote svg{width:34px;height:26px;flex:none;margin-top:-2px}
 .tapnote span{padding-top:14px}
 @keyframes tapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .days-panel{padding-top:28px}
 .reach-panel>.italic{text-wrap:balance}
-@media (prefers-reduced-motion:reduce){.tapnote,.mapcta .mapbtn{animation:none}}
+@media (prefers-reduced-motion:reduce){.tapnote{animation:none}.mapcta .mapbtn::after{animation:none;opacity:0}}
 
 /* v11: scroll-up cue, Ganesh behind his board, firework pops; v12: the cover cue sits just under the idol */
 .c1 .tapcue{top:62.2%;bottom:auto}
@@ -430,11 +436,11 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
   color:var(--ink);background:#fffaf0;border:1px solid var(--gold);box-shadow:0 6px 16px -6px rgba(40,36,15,.5);transition:transform 160ms var(--ease-out)}
 .cardX svg{width:20px;height:20px}
 .cardX:active{transform:scale(.94)}
-.stopLayer.shut{background:none!important;pointer-events:none}
+.stopLayer.shut{pointer-events:none}
 .stopLayer.shut .fx,.stopLayer.shut .fnWrap,.stopLayer.shut .stopTag{display:none}
 .stopLayer.shut .stopInner{justify-content:flex-end}
 .stopLayer.shut .actions{pointer-events:auto}
-.stopLayer.shut.fx-fireworks button.primary{background:var(--ink);color:#fffaf0}
+.stopLayer.shut.fx-fireworks button.primary{background:var(--maroon);color:#fffaf0}
 .shutHint{margin:0;pointer-events:none;font-style:italic;font-weight:700;font-size:15px;color:var(--ink);background:rgba(254,250,238,.92);
   border:1px solid var(--gold-light);border-radius:999px;padding:5px 14px;text-align:center}
 
@@ -459,8 +465,8 @@ html[lang="hi"] .eyebrow,html[lang="hi"] .and,html[lang="hi"] .fn .fday{letter-s
 html[lang="hi"] #root *{font-style:normal}
 html[lang="hi"] .name{line-height:1.32}
 html[lang="hi"] .fn .fname{line-height:1.25}
-html[lang="hi"] .fn .fdate{font-family:var(--f-deva);font-weight:600}
-html[lang="hi"] .cd .lbl{font-size:12px}
+html[lang="hi"] .fn .fdate{font-family:"Lora",var(--f-deva);font-weight:600} /* Laila's 1 is a bare stroke that reads as l */
+html[lang="hi"] .eyebrow,html[lang="hi"] .sheet .and,html[lang="hi"] .calhint{font-size:15px}
 html[lang="hi"] *{font-feature-settings:"lnum"!important} /* an old-style 1 reads as a danda (।) beside Devanagari; forced because font: shorthands reset it */
 .shutHint{text-wrap:balance}
 .calwrap{display:flex;flex-direction:column;align-items:center;width:100%}
@@ -487,7 +493,7 @@ html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 .lang .globe{width:19px;height:19px;flex:none;color:var(--gold-ink);margin-right:3px}
 .lang button{height:34px;min-width:0;padding:0 13px;font:700 15px/1 var(--f-text);letter-spacing:.01em;color:var(--ink)}
 .lang button.hi{font:600 14.5px/1 var(--f-deva);padding:2px 12px 0}
-.lang button[aria-pressed="true"]{background:linear-gradient(180deg,#c3a061,#a6824f);color:#fffdf6;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.lang button[aria-pressed="true"]{background:linear-gradient(180deg,#8f6d3b,var(--gold-ink));color:#fffdf6;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 @media (max-width:520px){
   /* the bigger pill takes its own row under the names, at the right, across from the progress dots */
   .hud:not(.bare) .mono,.hud:not(.bare) .dots{display:none}
@@ -522,7 +528,9 @@ html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 .cf-love svg{width:17px;height:17px;flex:none}
 html[lang="hi"] .closing-msg{font-size:17px;line-height:1.6}
 /* v15: calmer chrome */
-.hud{background:linear-gradient(180deg,rgba(251,245,229,.92),rgba(251,245,229,.6) 70%,rgba(251,245,229,0))}
+.hud{background:none}
+.hud::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(251,245,229,.92),rgba(251,245,229,.6) 70%,rgba(251,245,229,0));transition:opacity 250ms ease} /* on ::before so it can fade as a card opens or leaves */
+.hud.bare::before{opacity:0}
 .hud .music.inhud,.skip{height:38px;min-height:38px}
 .hud .music.inhud{width:38px}
 .skip{padding:0 14px;font-size:15px}
@@ -571,9 +579,8 @@ html[lang="hi"] .reach-panel .routeh{font:600 16px/1.4 var(--f-deva)}
 
 /* Dec 17: the cover is now option 2 of the cover preview, "Straight to the gate" (their ask: "move the option 2 over to the invite").
    Their Ganesh page holds 5 s and turns by itself like a paper page onto their gate picture; Hop in drives the car up the road
-   and through the gate, and the logo page (with their side-view car) follows as before. Fonts are the ones approved in the preview. */
-.c2cover{--f-display:"Cinzel Decorative","Cinzel","Noto Serif Devanagari",Georgia,serif;--f-text:"Cormorant Garamond","Cormorant","Noto Serif Devanagari",Garamond,serif;
-  --f-deva:"Noto Serif Devanagari","Mangal",serif;--maroon:#8e1b3a;cursor:default;isolation:isolate}
+   and through the gate, and the logo page (with their side-view car) follows as before. Dec 18: it uses the page's own fonts (Cinzel, Lora, Laila) so the whole invite has one set. */
+.c2cover{cursor:default;isolation:isolate}
 /* full screen on phones: the 9:16 scene sits at the bottom and the plain sky above it fills whatever height is left */
 .cover:has(.c2cover){padding:0}
 .card.c2cover{width:100%;width:min(100%,calc(100vh * .5625));width:min(100%,calc(100dvh * .5625));height:100%;aspect-ratio:auto;border-radius:0;background:#fff6e5}
@@ -583,7 +590,7 @@ html[lang="hi"] .reach-panel .routeh{font:600 16px/1.4 var(--f-deva)}
 body:has(.c2cover) .lang.float{right:calc(max(0px,(100vw - 100dvh * .5625) / 2) + max(14px,env(safe-area-inset-right,0px)))}
 body:has(.c2cover) .music.float{right:calc(max(0px,(100vw - 100dvh * .5625) / 2) + max(14px,env(safe-area-inset-right,0px)))}
 .c2cover .s-kicker{font:700 15px var(--f-text);fill:var(--gold-ink);letter-spacing:.32em;text-transform:uppercase}
-.c2cover .s-head{font:italic 600 34px var(--f-text);fill:var(--maroon)}
+.c2cover .s-head{font:italic 600 31px var(--f-text);fill:var(--maroon)}
 .c2cover .s-rule{stroke:var(--gold);stroke-width:1.1;fill:none}
 .c2cover .s-gem{fill:var(--gold)}
 .c2cover .s-name{font:700 25px var(--f-display);fill:#8e1b3a}
@@ -600,7 +607,7 @@ html[lang="hi"] .c2cover .s-wdate{font:600 16px var(--f-deva);letter-spacing:.03
   padding:.45em 1.15em .5em;font-family:var(--f-text);font-style:italic;font-weight:700;font-size:max(16px,4.6cqw);color:var(--ink);cursor:pointer;
   box-shadow:0 6px 16px -8px rgba(78,66,30,.45);display:inline-flex;align-items:center;gap:.5em;line-height:1.2}
 .c2cover .s2tap>i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:dot 1.8s ease-in-out infinite}
-html[lang="hi"] .c2cover .s2tap{font:600 max(14px,3.9cqw)/1.2 var(--f-deva);font-style:normal;padding-top:.6em}
+html[lang="hi"] .c2cover .s2tap{font:600 max(16px,4.6cqw)/1.2 var(--f-deva);font-style:normal;padding-top:.6em}
 .c2cover .s2tap .nudge{position:absolute;right:.5em;bottom:-1.15em;width:1.45em;height:1.45em;fill:var(--sindoor);stroke:#fffaf0;stroke-width:1.6;stroke-linejoin:round;
   filter:drop-shadow(0 1px 1.5px rgba(78,66,30,.35));animation:s2nudge 1.5s ease-in-out .8s infinite;pointer-events:none}
 .c2cover .s2tap .ring{position:absolute;inset:-1.5px;border-radius:999px;border:1.5px solid var(--gold);opacity:0;animation:s2ring 1.5s ease-out .8s infinite;pointer-events:none}
@@ -618,8 +625,8 @@ html[lang="hi"] .c2cover .s2tap{font:600 max(14px,3.9cqw)/1.2 var(--f-deva);font
 .c2cover .s2intro .om{top:33.6cqw;font-family:var(--f-deva);font-weight:600;color:var(--sindoor);font-size:max(18px,5.4cqw)}
 .c2cover .s2intro .shloka{top:43.02cqw;font-family:var(--f-deva);font-weight:500;color:var(--sindoor);font-size:max(14px,4.1cqw);line-height:1.62;padding:0 9cqw}
 .c2cover .s2intro .w{display:inline-block;white-space:pre;opacity:0}
-.c2cover .s2intro.run .om{animation:word 1.1s ease both}
-.c2cover .s2intro.run .w{animation:word 1s ease both}
+.c2cover .s2intro.run .om{animation:word 1.1s var(--ease-out) both}
+.c2cover .s2intro.run .w{animation:word 1s var(--ease-out) both}
 /* the page turn, right to left */
 .c2cover .pf-band{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;opacity:0;will-change:transform,opacity}
 .c2cover .pf-cast{z-index:7;background:linear-gradient(to right,rgba(52,36,10,.42),rgba(52,36,10,.16) 35%,rgba(52,36,10,0))}
@@ -631,6 +638,31 @@ html[lang="hi"] .c2cover .s2tap{font:600 max(14px,3.9cqw)/1.2 var(--f-deva);font
 @media (prefers-reduced-motion:reduce){.c2cover .s2tap>i{animation:none}.c2cover .s2tap .nudge{animation:none;transform:none}.c2cover .s2tap .ring{animation:none;opacity:0}
   .c2cover .s2intro .s2art,.c2cover .s2intro .om,.c2cover .s2intro .w{animation:none!important;opacity:1}}
 .sr2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Dec 18 mobile pass (mobile-native + break-ui) */ html[lang="hi"] .fn .fday{font-size:max(13px,4.1cqw)} html[lang="hi"] .bless-box .and{font-size:max(13px,calc(var(--bs) * .8))} /* Devanagari at the 11.5px floor was too small to read on most phones */
+button,a,[role=button]{touch-action:manipulation} /* no double-tap zoom on fast taps such as the guest stepper */
+.pin,.c2cover svg{-webkit-user-select:none;user-select:none} /* a long press on a pin or the cover must not select its SVG text */
+.c2cover .s2tap{transition:transform 160ms var(--ease-out)}
+.c2cover .s2tap:active{transform:translateX(-50%) scale(.97)}
+.lang button,.pviewer .close{transition:transform 160ms var(--ease-out),background-color .2s ease,color .2s ease}
+.lang button:active,.pviewer .close:active{transform:scale(.96)}
+.pin:active,.contacts .tel:active,.scrollcue:active{opacity:.7}
+/* 1fr tracks cannot shrink below their longest word, so on 320px phones the tiles ran past the card */
+.rs-seg,.rs-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rs-tile span{white-space:normal}
+.rs-tile span i{font-style:normal;white-space:nowrap}
+@media (max-width:300px){.rs-seg,.rs-tiles,.teams{grid-template-columns:1fr}} /* Galaxy Fold cover screen */
+/* Dec 18 animation pass */
+.rmap svg.rmoff .flame,.rmap svg.rmoff .rmtw,.rmap svg.rmoff .rmpulse{animation-play-state:paused} /* route map scrolled away */
+.music,.calmenu a{transition:transform 160ms var(--ease-out)}
+.rs-done{animation:rsDone 420ms var(--ease-out) both}
+@keyframes rsDone{from{opacity:0;transform:translateY(6px) scale(.97)}}
+.rs-send[aria-busy="true"]{opacity:1} /* sending is not disabled-looking */
+.rs-send[aria-busy="true"]::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold-light);margin:auto .55em auto 0;animation:dot 1.2s ease-in-out infinite}
+.stopLayer.shut::before,.stopLayer.shutting::before{opacity:0}
+.stopLayer.shutting .fx{opacity:0;transition:opacity 250ms ease}
+.fx,.shutHint{animation:pvin 250ms ease}
+.rs-hint[role="alert"]{animation:rsDone 300ms var(--ease-out) both} /* a failed send arrives like the thank-you, not like a reset */
+@media (prefers-reduced-motion:reduce){.rs-done,.rs-hint[role="alert"]{animation:pvin 300ms ease both}.rs-send[aria-busy="true"]::before{animation:none}}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -797,7 +829,7 @@ const FUNCS = [{
     n: "The Golden Royal Hall",
     side: "bride"
   }],
-  dot: "#d4502a",
+  dot: "#7a1f3d",
   tint: "morning",
   anchor: {
     x: 110,
@@ -901,6 +933,7 @@ const MAP_ART = [{
 }]; /* Dec 18: their Gemini peony art replaces the wildflower garlands and the painted garden (whole sprays, transparent, no cut edges) */
 const TINTS = ["morning", "afternoon", "night", "midday"];
 const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const nudge = el => el && el.animate && el.animate(reduceMotion ? [{ opacity: 0.35 }, { opacity: 1 }] : [{ transform: "none" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "none" }], { duration: 300, easing: "ease-in-out" }); // a dimmed button was tapped: shake the hint that says what is missing
 
 // Stop marker: pin, the function's little scene beside it (away from the road), title card underneath.
 const VIG_DX = 78,
@@ -2098,6 +2131,8 @@ function PreWedding() {
   const [open, setOpen] = useState(-1);
   const closeRef = useRef(null);
   const lastFocus = useRef(null);
+  const viewRef = useRef(null),
+    leaving = useRef(false);
   const onScroll = () => {
     const row = rowRef.current;
     if (!row) return;
@@ -2125,8 +2160,21 @@ function PreWedding() {
     setOpen(k);
   };
   const close = () => {
-    setOpen(-1);
+    if (leaving.current) return; // a second tap or Escape while it fades
+    leaving.current = true;
+    const v = viewRef.current;
+    v.removeAttribute("aria-modal"); // while it fades it must not hold VoiceOver, or the focus below is lost
+    v.setAttribute("aria-hidden", "true");
     lastFocus.current && lastFocus.current.focus && lastFocus.current.focus();
+    gsap.to(v, {
+      opacity: 0,
+      duration: 0.2,
+      ease: "power2.out",
+      onComplete: () => {
+        leaving.current = false;
+        setOpen(-1);
+      }
+    }); // it faded in, so it fades out: no flash from dark to the cream page
   };
   const frame = (k, big) => PHOTOS[k] ? h("img", {
     src: PHOTOS[k],
@@ -2169,6 +2217,7 @@ function PreWedding() {
     alt: ""
   }), open >= 0 && ReactDOM.createPortal(h("div", {
     className: "pviewer",
+    ref: viewRef,
     role: "dialog",
     "aria-modal": "true",
     "aria-label": `Photo ${open + 1}`,
@@ -2317,6 +2366,8 @@ const HI = {
   "Write a message for the couple": "नव-दंपति के लिए संदेश लिखें",
   "Send to": "भेजें:",
   "Add your name and a message to send it.": "भेजने के लिए अपना नाम और संदेश लिखें।",
+  "Each button opens WhatsApp with your wish ready to send.": "हर बटन व्हाट्सऐप में आपकी शुभकामना तैयार करके खोलेगा।",
+  "Send it on WhatsApp instead": "इसके बजाय व्हाट्सऐप पर भेजें",
   "Your gracious presence will make our celebration truly special": "आपकी गरिमामयी उपस्थिति हमारे उत्सव को और भी ख़ास बना देगी",
   "RSVP": "कृपया सूचित करें",
   "Full name": "पूरा नाम",
@@ -3621,6 +3672,9 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
     if (lastT != null) elapsed += Math.min(100, now - lastT);
     lastT = now;
     const t = elapsed % CYCLE;
+    const f = Math.min(1, (CYCLE - t) / 300, elapsed >= CYCLE ? t / 300 : 1).toFixed(2); // fade out at the gate and in at the start, not a blink; solid on first view
+    car.setAttribute("opacity", f);
+    car2.setAttribute("opacity", f);
     const k = t < HOLD_START ? 0 : t > HOLD_START + DRIVE ? 1 : ease((t - HOLD_START) / DRIVE);
     placeCar(k * TL);
     placeCar2((t < HOLD_START ? 0 : t > HOLD_START + DRIVE2 ? 1 : ease((t - HOLD_START) / DRIVE2)) * PARK2);
@@ -3635,6 +3689,7 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
   };
   const io = new IntersectionObserver(es => {
     onScreen = es[es.length - 1].isIntersecting;
+    svg.classList.toggle("rmoff", !onScreen);
     run();
   }, {
     threshold: .12
@@ -4438,7 +4493,7 @@ const S2 = (() => {
     set(0);
     // the 5 s hold is kept in real time, also for anyone whose phone asks for less motion
     hold = setTimeout(() => {
-      if (reduceMotion) { fadeTw = gsap.to(el, { autoAlpha: 0, duration: .8 * 6, ease: "power1.inOut" }); return; }   // soft fade, no page turn
+      if (reduceMotion) { fadeTw = gsap.to(el, { autoAlpha: 0, duration: .8, ease: "power1.inOut" }); return; }   // soft fade, no page turn
       const o = { p: 0 };
       flipTw = gsap.to(o, { p: 1, duration: FLIP_S, ease: "power2.inOut", onUpdate: () => set(o.p), onComplete: () => set(1) });
     }, INTRO_MS);
@@ -4644,6 +4699,7 @@ function Wishes() {
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
   const ready = name.trim() && msg.trim();
+  const hint = e => !ready && nudge(e.currentTarget.closest("form").querySelector(".wa-note"));
   const href = num => "https://wa.me/" + num + "?text=" + encodeURIComponent(msg.trim() + "\n\n- " + name.trim());
   return /*#__PURE__*/React.createElement("section", {
     className: "panel"
@@ -4667,7 +4723,10 @@ function Wishes() {
     onChange: e => setName(e.target.value),
     placeholder: "Your name",
     maxLength: 80,
-    autoComplete: "name"
+    autoComplete: "name",
+    autoCapitalize: "words",
+    autoCorrect: "off",
+    spellCheck: false
   }), /*#__PURE__*/React.createElement("label", {
     htmlFor: "wishMsg",
     className: "sr"
@@ -4683,6 +4742,7 @@ function Wishes() {
     className: "wa-btn",
     href: ready ? href("917354513427") : undefined,
     "aria-disabled": !ready,
+    onClick: hint,
     target: "_blank",
     rel: "noopener"
   }, "Send to ", /*#__PURE__*/React.createElement("b", null, "Vinamra"), " ", /*#__PURE__*/React.createElement(SideTag, {
@@ -4691,6 +4751,7 @@ function Wishes() {
     className: "wa-btn",
     href: ready ? href("916262734181") : undefined,
     "aria-disabled": !ready,
+    onClick: hint,
     target: "_blank",
     rel: "noopener"
   }, "Send to ", /*#__PURE__*/React.createElement("b", null, "Shreya"), " ", /*#__PURE__*/React.createElement(SideTag, {
@@ -4716,7 +4777,8 @@ function Rsvp() {
   const [sent, setSent] = useState(""); // "", "sending", "done", "error"
   async function submit(e) {
     e.preventDefault();
-    if (!ready || sent === "sending") return;
+    if (!ready) return nudge(e.currentTarget.querySelector(".rs-hint:not([role=alert])")); // a tap on the dimmed Submit, or Enter, points at what is missing
+    if (sent === "sending" || sent === "done") return; // Enter in the name field would post a second row
     if (!RSVP_SHEET_URL) return window.open(href, "_blank", "noopener"); // shortcut: WhatsApp until the sheet URL is set, then the sheet
     setSent("sending");
     const ceremonies = going ? FUNCS.filter(f => cer.includes(f.name)).map(f => f.name).join(", ") : "";
@@ -4725,6 +4787,7 @@ function Rsvp() {
       await fetch(RSVP_SHEET_URL, {
         method: "POST",
         mode: "no-cors",
+        signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, // a stalled connection shows the WhatsApp fallback
         body: new URLSearchParams({
           name: name.trim(),
           attending: going ? "Yes" : "No",
@@ -4734,6 +4797,7 @@ function Rsvp() {
         })
       });
       setSent("done");
+      if (going) petals(14); // a small shower for a yes
     } catch {
       setSent("error");
     }
@@ -4760,7 +4824,11 @@ function Rsvp() {
     onChange: e => setName(e.target.value),
     placeholder: "Full name",
     maxLength: 80,
-    autoComplete: "name"
+    autoComplete: "name",
+    autoCapitalize: "words",
+    autoCorrect: "off",
+    spellCheck: false,
+    readOnly: sent === "done"
   })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "rs-q"
   }, "Will you be there?"), /*#__PURE__*/React.createElement("div", {
@@ -4811,7 +4879,7 @@ function Rsvp() {
     role: "checkbox",
     "aria-checked": cer.includes(f.name),
     onClick: () => toggle(f.name)
-  }, /*#__PURE__*/React.createElement("b", null, f.name), /*#__PURE__*/React.createElement("span", null, f.short.slice(0, 3), " ", f.t))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("b", null, f.name), /*#__PURE__*/React.createElement("span", null, f.short.slice(0, 3), " ", /*#__PURE__*/React.createElement("i", null, f.t)))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "rs-q",
     htmlFor: "rsNote"
   }, "A note for us (optional)"), /*#__PURE__*/React.createElement("textarea", {
@@ -4823,10 +4891,12 @@ function Rsvp() {
   })), sent === "done" ? /*#__PURE__*/React.createElement("p", {
     className: "rs-done",
     role: "status"
-  }, LANG === "hi" ? "धन्यवाद, " + name.trim().split(" ")[0] + "! आपका जवाब हमें मिल गया है।" : "Thank you, " + name.trim().split(" ")[0] + "! Your reply has reached us.") : /*#__PURE__*/React.createElement("button", {
+  }, LANG === "hi" ? "धन्यवाद, " + tnorm(name) + "! आपका जवाब हमें मिल गया है।" : "Thank you, " + tnorm(name) + "! Your reply has reached us.") : /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "rs-send",
-    disabled: !ready || sent === "sending"
+    disabled: sent === "sending",
+    "aria-disabled": !ready,
+    "aria-busy": sent === "sending"
   }, sent === "sending" ? "Sending…" : "Submit"), sent === "error" && /*#__PURE__*/React.createElement("p", {
     className: "rs-hint",
     role: "alert"
@@ -4834,7 +4904,7 @@ function Rsvp() {
     href: href,
     target: "_blank",
     rel: "noopener"
-  }, "Send it on WhatsApp instead"), "."), !sent && /*#__PURE__*/React.createElement("p", {
+  }, "Send it on WhatsApp instead"), "."), (!sent || sent === "error" && !ready) && /*#__PURE__*/React.createElement("p", {
     className: "rs-hint"
   }, ready ? "Your reply goes straight to the family." : going ? "Add your name and pick a ceremony to reply." : "Add your name to reply.")), /*#__PURE__*/React.createElement("div", {
     className: "contacts"
@@ -4864,6 +4934,7 @@ function Finale({
   setLang
 }) {
   const cd = useCountdown(WEDDING_AT);
+  const past = Date.now() > Date.parse(WEDDING_AT) + 864e5; // after 2 Feb the countdown panel keeps only the ceremony list
   const pad = v => String(v).padStart(2, "0");
   return /*#__PURE__*/React.createElement("div", {
     className: "finale",
@@ -4893,9 +4964,9 @@ function Finale({
     lang: lang
   }), /*#__PURE__*/React.createElement("section", {
     className: "panel days-panel"
-  }, /*#__PURE__*/React.createElement("p", {
+  }, !past && /*#__PURE__*/React.createElement("p", {
     className: "eyebrow"
-  }, "Counting down"), cd.done ? /*#__PURE__*/React.createElement("p", {
+  }, "Counting down"), past ? null : cd.done ? /*#__PURE__*/React.createElement("p", {
     className: "name cd-done"
   }, "The wedding day is here") : /*#__PURE__*/React.createElement("div", {
     className: "cd",
@@ -5267,7 +5338,7 @@ function App() {
   /* short: the cover-tap run; the car starts off the page once the screen is fully in, so it is seen driving in, as on Replay.
      Dec 12: it now carries the blessings, so it runs 5.6 s in all (was 2.7 s): the lines settle in by about 1.9 s and hold some 3.4 s to be read */
   function ride(under, reveal, done, short) {
-    if (reduceMotion || !rideRef.current) {
+    if (!rideRef.current || reduceMotion && !short) { // reduced motion keeps the cover-tap run, as fades, because it carries the blessings
       under && under();
       reveal && reveal();
       done && done();
@@ -5307,7 +5378,7 @@ function App() {
       reveal: 4.0,
       fade: 4.1
     };
-    tl.to(o, {
+    if (!reduceMotion) tl.to(o, {
       q: 1,
       duration: T.dur,
       ease: "none",
@@ -5315,7 +5386,7 @@ function App() {
     }, T.car);
     if (short) tl.fromTo(el.querySelectorAll(".bless-box > *"), {
       opacity: 0,
-      y: 10
+      y: reduceMotion ? 0 : 10
     }, {
       opacity: 1,
       y: 0,
@@ -5336,6 +5407,7 @@ function App() {
   const busy = useRef(false);
   const bobTween = useRef(null);
   const driveTween = useRef(null);
+  const armTw = useRef(null);
   const arriveTimer = useRef(0);
   const skipped = useRef(false);
   const cam = useRef({
@@ -5366,7 +5438,7 @@ function App() {
   }, []);
   const setCam = (r, instant) => {
     gsap.killTweensOf(cam.current);
-    if (instant) {
+    if (instant || reduceMotion) {
       cam.current.r = r;
       placeCar(lenRef.current);
       return;
@@ -5417,7 +5489,8 @@ function App() {
       r: 0
     };
     armApply.current = () => [refs.arm.current, refs.prevArm.current].forEach(el => el && el.setAttribute("transform", `rotate(${(7 + arm.r / 2).toFixed(2)} ${el.dataset.px} ${el.dataset.py})`));
-    gsap.to(arm, {
+    if (reduceMotion) armApply.current(); // rest at 7deg, no wave
+    armTw.current = reduceMotion ? null : gsap.to(arm, {
       r: -28,
       duration: 0.45,
       repeat: -1,
@@ -5427,12 +5500,21 @@ function App() {
     });
     const onResize = () => placeCar(lenRef.current);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      armTw.current && armTw.current.kill();
+    };
   }, [geo]);
+  // 2: the wave runs only while the map shows, not under the cover, an open card or the finale
+  const worldHidden = phase === "cover" || phase === "finale" || phase === "arrived" && !cardShut;
+  useEffect(() => {
+    armTw.current && armTw.current.paused(worldHidden);
+  }, [worldHidden, geo]);
 
   /* entrance of whichever panel is showing */
   useLayoutEffect(() => {
-    if (phase === "intro" && sheetRef.current) {
+    if (phase === "intro" && sheetRef.current && reduceMotion) gsap.fromTo(sheetRef.current, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }); // a fade, no slide
+    else if (phase === "intro" && sheetRef.current) {
       const el = sheetRef.current;
       gsap.fromTo(el, {
         yPercent: 100
@@ -5453,18 +5535,11 @@ function App() {
         ease: "expo.out"
       });
     }
-    if (phase === "arrived" && stopRef.current) {
+    if (phase === "arrived" && stopRef.current && reduceMotion) gsap.fromTo(stopRef.current, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }); // a fade, no flight from the pin
+    else if (phase === "arrived" && stopRef.current) {
       const el = stopRef.current;
       const card = el.querySelector(".fn");
-      const pin = pinRefs.current[stop];
-      let dx = 0,
-        dy = 0;
-      if (pin && card) {
-        const a = pin.getBoundingClientRect(),
-          b = card.getBoundingClientRect();
-        dx = a.left + a.width / 2 - (b.left + b.width / 2);
-        dy = a.top + a.height / 2 - (b.top + b.height / 2);
-      }
+      const [dx, dy] = pinDelta(card);
       const tl = gsap.timeline();
       tl.fromTo(el, {
         opacity: 0
@@ -5549,7 +5624,7 @@ function App() {
     if (phase === "finale" && finaleRef.current) {
       gsap.fromTo(finaleRef.current, {
         opacity: 0,
-        y: 24
+        y: reduceMotion ? 0 : 24
       }, {
         opacity: 1,
         y: 0,
@@ -5559,15 +5634,42 @@ function App() {
       document.querySelectorAll(".petal").forEach(el => el.remove()); // the last card's shower stops at the resort
     }
   }, [phase, stop]);
+  function pinDelta(node) {
+    // from node's centre to the current stop's pin, in px
+    const pin = pinRefs.current[stop];
+    if (!pin || !node) return [0, 0];
+    const a = pin.getBoundingClientRect(),
+      b = node.getBoundingClientRect();
+    return [a.left + a.width / 2 - (b.left + b.width / 2), a.top + a.height / 2 - (b.top + b.height / 2)];
+  }
   function closeCard() {
+    if (busy.current) return; // the card is already leaving
     const el = stopRef.current;
-    const parts = el ? el.querySelectorAll(".fnWrap, .stopTag") : [];
-    if (!parts.length) return setCardShut(true);
-    gsap.to(parts, {
+    const wrap = el && el.querySelector(".fnWrap");
+    if (!wrap) return setCardShut(true);
+    el.classList.add("shutting"); // the backdrop and smoke or fireworks fade with the card
+    gsap.to(el.querySelectorAll(".stopTag"), {
       opacity: 0,
-      scale: 0.92,
-      duration: 0.25,
-      ease: "power2.in",
+      duration: 0.2,
+      ease: "power2.out"
+    });
+    gsap.killTweensOf(wrap); // a second tap on the cross restarts the flight from where the card is
+    const open = wrap.getAnimations ? wrap.getAnimations() : []; // a close during the reopen starts from where the card is
+    if (open.length) {
+      const cs = getComputedStyle(wrap),
+        m = new DOMMatrix(cs.transform);
+      gsap.set(wrap, { x: m.e, y: m.f, scale: m.a, opacity: cs.opacity });
+      open.forEach(a => a.cancel());
+    }
+    const [dx, dy] = reduceMotion ? [0, 0] : pinDelta(wrap);
+    gsap.to(wrap, {
+      x: "+=" + dx,
+      y: "+=" + dy,
+      scale: reduceMotion ? 1 : 0.4,
+      opacity: 0,
+      duration: reduceMotion ? 0.2 : 0.25,
+      ease: "power2.out",
+      // back into its pin, the one the hint names
       onComplete: () => {
         wasShut.current = true;
         setCardShut(true);
@@ -5581,15 +5683,25 @@ function App() {
     if (cardShut || !wasShut.current || phase !== "arrived" || !stopRef.current) return;
     wasShut.current = false;
     const el = stopRef.current;
-    gsap.fromTo(el.querySelectorAll(".fnWrap, .stopTag"), {
-      opacity: 0,
-      scale: 0.92
+    const wrap = el.querySelector(".fnWrap");
+    gsap.set(wrap, { x: 0, y: 0, scale: 1, opacity: 1 }); // clear the close's flight before measuring; also where the flight lands
+    const [dx, dy] = reduceMotion ? [0, 0] : pinDelta(wrap);
+    gsap.fromTo(el.querySelectorAll(".stopTag"), {
+      opacity: 0
     }, {
       opacity: 1,
-      scale: 1,
       duration: 0.4,
       ease: "expo.out"
     });
+    // WAAPI, not GSAP: its clock starts at the first painted frame, so a phone's slow first paint of the card can't skip the flight
+    // gated on getAnimations, not animate: closeCard must be able to cancel it (Chrome < 84 has only animate; the card then just appears)
+    if (wrap.getAnimations) wrap.animate([{
+      transform: `translate(${dx}px,${dy}px) scale(${reduceMotion ? 1 : 0.4})`,
+      opacity: 0
+    }, {
+      transform: "translate(0px,0px) scale(1)",
+      opacity: 1
+    }], { duration: 400, easing: "cubic-bezier(0.16,1,0.3,1)" }); // back out of its pin, like the first open (expo.out)
     const x = el.querySelector(".cardX");
     if (x) x.focus({
       preventScroll: true
@@ -5609,13 +5721,14 @@ function App() {
     if (!els.length) return cb();
     gsap.to(els, {
       opacity: 0,
-      y: 16,
+      y: reduceMotion ? 0 : 16,
       duration: 0.2,
       ease: "power2.out",
       onComplete: cb
     });
   }
   function burstAt(x, y, color) {
+    if (reduceMotion) return;
     const g = burstRef.current;
     g.setAttribute("transform", `translate(${x},${y})`);
     const dots = g.querySelectorAll("circle");
@@ -5672,6 +5785,7 @@ function App() {
     const prev = refs.prevCouple.current,
       cur = refs.curCouple.current,
       both = refs.couple.current;
+    if (reduceMotion) { gsap.set(prev, { opacity: 0 }); gsap.set(cur, { opacity: 1 }); return cb(); } // a swap, no sparkles
     gsap.set(prev, {
       opacity: 1
     });
@@ -5711,6 +5825,7 @@ function App() {
   }
   function drive(to, cb) {
     if (skipped.current) return;
+    if (reduceMotion) { placeCar(to); return cb(); } // a cut, not a pan
     const from = lenRef.current;
     const dur = Math.min(3.6, Math.max(1.3, Math.abs(to - from) / 170));
     bobTween.current = gsap.to(refs.bob.current, {
@@ -5737,10 +5852,10 @@ function App() {
       }
     });
   }
-  function arrive(i) {
+  function arrive(i, again) {
     if (skipped.current) return;
     const f = FUNCS[i];
-    gsap.fromTo(refs.squash.current, {
+    if (!reduceMotion) gsap.fromTo(refs.squash.current, {
       scaleY: 0.92,
       scaleX: 1.03,
       transformOrigin: "50% 100%"
@@ -5761,7 +5876,7 @@ function App() {
       setStop(i);
       setPhase("arrived");
       busy.current = false;
-    }, reduceMotion ? 0 : 1250); // the pin finishes popping up before the card opens
+    }, reduceMotion ? 0 : again ? 750 : 1250); // the pin finishes popping up before the card opens; on a revisit only the camera settles
   }
   function goTo(i) {
     if (busy.current || !geo || phase === "cover") return;
@@ -5771,13 +5886,19 @@ function App() {
     }
     busy.current = true;
     preloadAllBgs(i);
+    const pin = pinRefs.current[i] && pinRefs.current[i].closest(".pin");
+    const again = !!pin && !pin.classList.contains("unseen"); // Back or a visited pin, read from the DOM (stale after Replay only under reduced motion, where it changes nothing)
     hidePanels(() => {
       setPhase("driving");
       setCam(0.32);
-      changeOutfit(i, () => {
+      const go = () => {
         setTint(FUNCS[i].tint);
-        drive(geo.stopLens[i], () => arrive(i));
-      });
+        drive(geo.stopLens[i], () => arrive(i, again));
+      };
+      if (again) {
+        changeOutfit(i, () => {}); // the outfit dissolves while the car drives
+        go();
+      } else changeOutfit(i, go);
     });
   }
   function openCover() {
@@ -5791,6 +5912,7 @@ function App() {
     busy.current = true;
     hidePanels(() => {
       setPhase("driving");
+      if (reduceMotion) return drive(geo.stopLens[0], () => arrive(0));
       const tl = gsap.timeline({
         onComplete: () => drive(geo.stopLens[0], () => arrive(0))
       });
@@ -6126,7 +6248,7 @@ function App() {
     onKeyDown: e => {
       if (e.key === "Escape" && !cardShut) closeCard();
     }
-  }, f.fx === "smoke" && /*#__PURE__*/React.createElement(Smoke, null), f.fx === "fireworks" && /*#__PURE__*/React.createElement(Fireworks, null), /*#__PURE__*/React.createElement("div", {
+  }, f.fx === "smoke" && /*#__PURE__*/React.createElement(Smoke, null), f.fx === "fireworks" && !cardShut && /*#__PURE__*/React.createElement(Fireworks, null), /*#__PURE__*/React.createElement("div", {
     className: "stopInner"
   }, /*#__PURE__*/React.createElement("p", {
     className: "stopTag",
@@ -6249,7 +6371,6 @@ function Blessings({
     className: "bl-n"
   }, t("Smt. Sarla Devi Ladha")));
 }
-if (reduceMotion) gsap.globalTimeline.timeScale(6);
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 </script>
 
