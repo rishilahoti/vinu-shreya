@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf5e5">
-<title>Vinamra &amp; Shreya's Wedding Ride</title>
+<title>Vinamra &amp; Shreya&#39;s Wedding Ride</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -295,6 +295,9 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .team{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
 .team-h{font-size:17px;color:var(--ink)}
+.team.ev{grid-column:1/-1}
+.team-co{margin-top:-8px;font-weight:700;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
+.ev-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .contacts .row{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
 .contacts .tel{color:var(--gold-ink);text-decoration:none;font-size:15px;white-space:nowrap;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:lining-nums}
 .endActions{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -347,27 +350,43 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .photos-panel{padding-top:88px;padding-bottom:0}
 .panel .corner.tr.wide{width:min(40%,160px)}
 .panel .corner.tr.garland{top:10px;right:12px;width:30px;transform:scaleX(-1)}
-.prow{align-self:stretch;margin:8px -20px 0;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-  padding:4px 23% 8px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.prow::-webkit-scrollbar{display:none}
-.photo{flex:0 0 100%; /* 100% of the row's padded box = 54% of the row, centred between the 23% paddings */aspect-ratio:3/4;scroll-snap-align:center;cursor:pointer;padding:0;font:inherit;border-radius:12px;overflow:hidden;border:0;background:none}
-.photo img,.pviewer .big img{display:block;width:100%;height:100%;object-fit:cover}
-.photo:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.ph-box{border:1.5px dashed var(--gold);background:rgba(255,252,242,.8);color:#6f5c3c;font-family:var(--f-text);font-style:italic;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.ph-box b{font-family:var(--f-display);font-weight:700;font-style:normal;color:var(--gold-ink);font-size:17px}
-.ph-box span{font-size:15px;font-weight:600;padding:0 10px}
-.ppager{display:flex;justify-content:center;gap:8px;margin-top:4px}
-.ppager i{width:7px;height:7px;border-radius:50%;background:var(--gold-light);transition:background .3s,transform .3s}
-.ppager i.on{background:var(--gold);transform:scale(1.3)}
-.phint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15px}
+/* postcards (their pick, Dec 23): a loose pile, swiped one at a time */
+.pw-deck{align-self:stretch;margin:12px -20px 0;touch-action:pan-y}
+.pw-card{position:absolute;left:50%;top:50%;background:#fffdf7;padding:9px 9px 0;border:0;border-radius:3px;cursor:grab;text-align:left;color:inherit;font:inherit;
+  box-shadow:0 0 0 1px rgba(120,96,50,.16),0 8px 20px -8px rgba(60,44,12,.42);will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pw-card.held{cursor:grabbing}
+.pw-card:focus-visible,.pw-nav button:focus-visible,.pw-reel:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pw-ph{display:block;width:100%;background:#e9dfc6}
+.pw-ph img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pw-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;padding:0 2px 0 4px}
+.pw-foot>*{transition:opacity .25s ease}
+.pw-card[aria-hidden="true"] .pw-foot>*{opacity:0}
+.pw-cap{font:italic 500 16px/1.25 var(--f-text);color:var(--ink-soft);min-width:0}
+.pw-stamp{flex:none;width:52px;height:40px;padding:4px;background:#f6e6d6;display:grid;place-items:center;
+  -webkit-mask:radial-gradient(circle 1.7px,#0000 96%,#000) -2.6px -2.6px/5.2px 5.2px,linear-gradient(#000 0 0) center/calc(100% - 5px) calc(100% - 5px) no-repeat;
+  mask:radial-gradient(circle 1.7px,#0000 96%,#000) -2.6px -2.6px/5.2px 5.2px,linear-gradient(#000 0 0) center/calc(100% - 5px) calc(100% - 5px) no-repeat}
+.pw-stamp img{width:40px;height:auto;display:block}
+.pw-nav{display:flex;align-items:center;gap:14px;margin-top:8px}
+.pw-nav button,.pviewer .pw-step{width:52px;height:44px;padding:0;border-radius:10px;border:1px solid var(--gold-light);background:#fffaf0;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--ease-out)}
+.pw-nav button:active,.pviewer .pw-step:active{transform:scale(.96)}
+.pw-nav svg,.pw-step svg{width:20px;height:20px}
+.pw-count{min-width:104px;font-weight:700;font-size:15px;font-variant-numeric:lining-nums}
+.pw-hint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15px;line-height:1.4;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.pw-foot>*,.pw-nav button,.pviewer .pw-step{transition:none}}
 .plotus{display:block;width:92%;height:auto;margin-top:6px}
 .pviewer{position:fixed;inset:0;z-index:60;background:rgba(43,39,20,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   display:flex;align-items:center;justify-content:center;animation:pvin .3s ease;
   padding:calc(env(safe-area-inset-top,0px) + 64px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
 @keyframes pvin{from{opacity:0}}
-.pviewer .big{width:min(100%,calc((100dvh - 110px) * .75),520px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--page)}
-.pviewer .big b{font-size:24px}
+.pw-reel{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.pw-reel::-webkit-scrollbar{display:none}
+.pw-reel div{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 68px) 14px calc(env(safe-area-inset-bottom,0px) + 68px)}
+.pw-reel img{display:block;max-width:100%;max-height:100%;border-radius:4px}
+.pviewer .pw-step{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+.pviewer .pw-step.pv{left:max(16px,env(safe-area-inset-left,0px))}
+.pviewer .pw-step.nx{right:max(16px,env(safe-area-inset-right,0px))}
+.pw-of{position:absolute;left:80px;right:80px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);height:44px;display:grid;place-items:center;color:#fff9ec;font-weight:600;font-size:15px}
 .pviewer .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;
   border:1px solid rgba(255,250,236,.6);background:rgba(255,250,236,.12);color:#fff9ec;font:300 28px/1 var(--f-text);cursor:pointer}
 .pviewer .close:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
@@ -406,13 +425,13 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .mapcta .mapbtn svg{width:20px;height:20px;flex:none}
 @media (hover:hover) and (pointer:fine){.mapcta .mapbtn:hover{background:#7a1424}.mapcta .mapbtn:hover::after{animation:none;opacity:0}} /* a pressed button is its own stacking context, which would put the ring over its face */
 @keyframes mapGlow{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(1.09,1.5);opacity:0}}
-.tapnote{display:flex;align-items:flex-start;gap:2px;margin:4px 0 0 64px;color:#8e1b3a;font-style:italic;font-weight:700;font-size:17px;line-height:1;animation:tapBob 1.2s ease-in-out infinite}
-.tapnote svg{width:34px;height:26px;flex:none;margin-top:-2px}
-.tapnote span{padding-top:14px}
-@keyframes tapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.tapnote{display:flex;align-items:flex-start;gap:6px;margin:-12px 0 0;position:relative;pointer-events:none;color:#8e1b3a;font-style:italic;font-weight:700;font-size:17px;line-height:1}
+.tapnote svg{width:34px;height:34px;flex:none;fill:#fffaf0;stroke:#8e1b3a;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;transform-origin:40% 10%;animation:tapBob 1.5s ease-in-out infinite} /* the same tapping hand as on Hop in */
+.tapnote span{padding-top:19px}
+@keyframes tapBob{0%,100%{transform:translateY(5px)}42%{transform:translateY(-1px)}50%{transform:translateY(-1px) scale(.88)}60%{transform:none}}
 .days-panel{padding-top:28px}
 .reach-panel>.italic{text-wrap:balance}
-@media (prefers-reduced-motion:reduce){.tapnote{animation:none}.mapcta .mapbtn::after{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.tapnote svg{animation:none}.mapcta .mapbtn::after{animation:none;opacity:0}}
 
 /* v11: scroll-up cue, Ganesh behind his board, firework pops; v12: the cover cue sits just under the idol */
 .c1 .tapcue{top:62.2%;bottom:auto}
@@ -614,19 +633,26 @@ html[lang="hi"] .tk-sb{font:600 14.5px/1.2 var(--f-deva)}
 @keyframes hlLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @media (prefers-reduced-motion:reduce){.ride .logo-hl img{animation:none}}
 /* Dec 12: the blessings moved from the welcome sheet onto the first ride (the cover tap) only: logo, then the two couples, the car's road low on the screen */
-.ride .ride-mid{position:relative;display:flex;flex-direction:column;align-items:center}
+.ride .ride-mid{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
 .ride .bless-box{display:none}
 .ride.bless .ride-mid{margin-top:-17vh;margin-top:-17dvh}
 .ride.bless .logo-hl{margin-top:0}
 .ride.bless .logo-hl img{width:min(30vw,15vh,190px)}
 .ride.bless .bless-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1em;margin-top:clamp(6px,1.6vh,18px);
-  padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));max-width:640px;--bs:clamp(15px,min(4.3vw,2.6vh),23px)}
-.bless-box .bl-h{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--ink-soft);font-size:calc(var(--bs) * 1.06);line-height:1.3;margin:0 0 .45em}
-.bless-box .bl-n{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:var(--bs);line-height:1.22;text-wrap:balance;margin:0}
-.bless-box .and{font-size:calc(var(--bs) * .74);margin:.15em 0}
-.bless-box .pair-gap{margin:.75em auto}
-html[lang="hi"] .bless-box .bl-h{font-style:normal;font-family:var(--f-deva)}
-html[lang="hi"] .bless-box .bl-n{line-height:1.4}
+  width:100%;padding:0 max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));max-width:640px;--bs:clamp(15px,min(4.3vw,2.6vh),23px)}
+/* Dec 23, their pick "Side by side": one family on each side of a gold hairline; titles and "and" step back so the names lead */
+.bless-box .bl-h{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--maroon);font-size:calc(var(--bs) * 1.55);line-height:1.25;margin:0 0 .8em}
+.bless-box .bl-two{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);width:100%;max-width:470px}
+.bless-box .bl-ln{background:linear-gradient(180deg,transparent,var(--gold) 14%,var(--gold) 86%,transparent)}
+.bless-box .bl-n{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:var(--bs);line-height:1.28;margin:0}
+.bless-box .bl-n span{display:block;white-space:nowrap}
+.bless-box .bl-n .bl-t{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--gold-ink);font-size:.86em;margin-bottom:.1em}
+.bless-box .bl-a{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--gold-ink);font-size:calc(var(--bs) * .92);line-height:1.2;margin:.5em 0 .45em}
+html[lang="hi"] .bless-box *{font-family:var(--f-deva);font-style:normal}
+html[lang="hi"] .bless-box .bl-h{font-weight:600;font-size:calc(var(--bs) * 1.7);margin-bottom:.6em}
+html[lang="hi"] .bless-box .bl-n{font-size:calc(var(--bs) * 1.16);line-height:1.34}
+html[lang="hi"] .bless-box .bl-n .bl-t{font-family:var(--f-deva);font-style:normal;font-size:.9em}
+@media (max-height:440px){.bless-box .bl-n span:not(.bl-t){display:inline}.bless-box .bl-h{margin-bottom:.35em!important}.bless-box .bl-a{margin:.15em 0}} /* a phone held sideways: each name on one line, to stay clear of the car */
 /* v16: two routes on the How to reach map, one colour each */
 .reach-panel .ri{--c:#8e1b3a}
 .reach-panel .rm{--c:#1d6b73}
@@ -662,13 +688,13 @@ html[lang="hi"] .c2cover .s-name{font:700 34px var(--f-deva)}
 html[lang="hi"] .c2cover .s-amp{font:600 22px var(--f-deva);font-style:normal}
 .c2cover .s-ord{font-size:10px;text-transform:none;letter-spacing:.03em}
 html[lang="hi"] .c2cover .s-wdate{font:600 16px var(--f-deva);letter-spacing:.03em;text-transform:none}
-/* Hop in: in the plain sky under the date, clear of the car; a small pointer taps at it and a soft ring goes out on each tap */
+/* Hop in: in the plain sky under the date, clear of the car; a small hand taps at it and a soft ring goes out on each tap */
 .c2cover .s2tap{position:absolute;left:50%;top:48%;transform:translateX(-50%);margin:0;white-space:nowrap;border:1.2px solid var(--gold);background:#fffaf0;border-radius:999px;
   padding:.45em 1.15em .5em;font-family:var(--f-text);font-style:italic;font-weight:700;font-size:max(16px,4.6cqw);color:var(--ink);cursor:pointer;
   box-shadow:0 6px 16px -8px rgba(78,66,30,.45);display:inline-flex;align-items:center;gap:.5em;line-height:1.2}
 .c2cover .s2tap>i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:dot 1.8s ease-in-out infinite}
 html[lang="hi"] .c2cover .s2tap{font:600 max(16px,4.6cqw)/1.2 var(--f-deva);font-style:normal;padding-top:.6em}
-.c2cover .s2tap .nudge{position:absolute;right:.5em;bottom:-1.15em;width:1.45em;height:1.45em;fill:var(--sindoor);stroke:#fffaf0;stroke-width:1.6;stroke-linejoin:round;
+.c2cover .s2tap .nudge{position:absolute;right:.45em;bottom:-1.5em;width:1.9em;height:1.9em;fill:#fffaf0;stroke:var(--sindoor);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;transform-origin:40% 10%;
   filter:drop-shadow(0 1px 1.5px rgba(78,66,30,.35));animation:s2nudge 1.5s ease-in-out .8s infinite;pointer-events:none}
 .c2cover .s2tap .ring{position:absolute;inset:-1.5px;border-radius:999px;border:1.5px solid var(--gold);opacity:0;animation:s2ring 1.5s ease-out .8s infinite;pointer-events:none}
 @keyframes s2nudge{0%,100%{transform:translate(.2em,.35em)}42%{transform:translate(-.05em,-.05em)}50%{transform:translate(-.05em,-.05em) scale(.88)}60%{transform:translate(0,0)}}
@@ -698,7 +724,7 @@ html[lang="hi"] .c2cover .s2tap{font:600 max(16px,4.6cqw)/1.2 var(--f-deva);font
 @media (prefers-reduced-motion:reduce){.c2cover .s2tap>i{animation:none}.c2cover .s2tap .nudge{animation:none;transform:none}.c2cover .s2tap .ring{animation:none;opacity:0}
   .c2cover .s2intro .s2art,.c2cover .s2intro .om,.c2cover .s2intro .w{animation:none!important;opacity:1}}
 .sr2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* Dec 18 mobile pass (mobile-native + break-ui) */ html[lang="hi"] .fn .fday{font-size:max(13px,4.1cqw)} html[lang="hi"] .bless-box .and{font-size:max(13px,calc(var(--bs) * .8))} /* Devanagari at the 11.5px floor was too small to read on most phones */
+/* Dec 18 mobile pass (mobile-native + break-ui) */ html[lang="hi"] .fn .fday{font-size:max(13px,4.1cqw)}
 button,a,[role=button]{touch-action:manipulation} /* no double-tap zoom on fast taps such as the guest stepper */
 .pin,.c2cover svg{-webkit-user-select:none;user-select:none} /* a long press on a pin or the cover must not select its SVG text */
 .c2cover .s2tap{transition:transform 160ms var(--ease-out)}
@@ -753,6 +779,7 @@ const MAPS_URL = "https://www.google.com/maps/place/Heaven+sppace+resort/data=!4
 const RSVP_NUM = "917354513427";
 const RSVP_SHEET_URL = "https://script.google.com/macros/s/AKfycbyOca49kNm4bAesxob0rS1MSyFqWotZp7i8zOKKjtvTbXG9uRp9JiR2xmwVOtQQ9zVclg/exec"; // the Apps Script web app's /exec URL, see car-journey-source/rsvp-sheet.gs
 const TEAMS = [["groom", [["Nilesh Ji Rathi", "98930 00518"], ["Nitin Ji Rathi", "98260 95010"]]], ["bride", [["Madhav Ji Ladha", "87188 04645"], ["Balkrishna Ji Ladha", "98672 40136"]]]];
+const EVENT_TEAM = { company: "Knotty Event", people: [["Nikhil Sewkani", "99770 14991"], ["Harshit", "83492 05193"]] }; // the event company, under the two families (their ask, Dec 23)
 const VARMAALA_AT = "2027-02-02T12:45:00+05:30"; // Varmaala at 12:45 PM (their change, Dec 21; was 1 PM)
 const WEDDING_AT = "2027-02-02T00:00:00+05:30"; // the countdown ends at 12 AM on 2 Feb, as the user asked (Dec 4)
 
@@ -2184,41 +2211,260 @@ function MusicBtn({
   }, P("M4 9v6h4l5 4V5L8 9H4z", "#a6824f"), on ? P("M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12", "none") : P("M17 9l5 6M22 9l-5 6", "none")));
 }
 
-/* ---------- Pre-wedding shoot (from the wedding guide): frames wait for the photos ---------- */
-const PHOTOS = [null, null, null, null, null]; // put each photo's path here, e.g. "img/pre-1.jpg"
-function PreWedding() {
-  const rowRef = useRef(null);
-  const [cur, setCur] = useState(0);
-  const [open, setOpen] = useState(-1);
-  const closeRef = useRef(null);
-  const lastFocus = useRef(null);
-  const viewRef = useRef(null),
-    leaving = useRef(false);
-  const onScroll = () => {
-    const row = rowRef.current;
-    if (!row) return;
-    const mid = row.scrollLeft + row.clientWidth / 2;
-    let best = 0,
-      bd = 1e9;
-    [...row.children].forEach((c, k) => {
-      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
-      if (d < bd) {
-        bd = d;
-        best = k;
-      }
-    });
-    setCur(best);
+/* ---------- Pre-wedding shoot: a loose pile of postcards (Dec 23). The card stays off the page while PHOTOS is empty. ----------
+   Add one line per photo, in the order guests should see them. w and h are the photo's own pixel size, so nothing is cropped.
+   cap (English) and hi (Hindi) are the line under the photo; leave them out for none. Example:
+   { src: "img/pre-1.jpg", w: 900, h: 1200, cap: "Our first road trip", hi: "हमारी पहली रोड ट्रिप" }, */
+const PHOTOS = [
+  { src: "img/pre-1.jpg", w: 950, h: 1267 },
+  { src: "img/pre-2.jpg", w: 630, h: 840 },
+  { src: "img/pre-3.jpg", w: 960, h: 1280 },
+  { src: "img/pre-4.jpg", w: 1050, h: 1400 },
+  { src: "img/pre-5.jpg", w: 1050, h: 1400 }
+];
+const PW_TILT = [-2.2, 2.6, -3.4, 3.2, -1.2];
+const pwArrow = d => h("svg", {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": "true"
+}, h("path", {
+  d: d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"
+}));
+function PreWedding({
+  lang
+}) {
+  const hi = lang === "hi",
+    n = PHOTOS.length;
+  const T = hi ? {
+    of: i => `फ़ोटो ${i} / ${n}`,
+    open: i => `फ़ोटो ${i} खोलें`,
+    prev: "पिछली फ़ोटो",
+    next: "अगली फ़ोटो",
+    close: "बंद करें",
+    all: "प्री-वेडिंग फ़ोटो"
+  } : {
+    of: i => `Photo ${i} of ${n}`,
+    open: i => `Open photo ${i}`,
+    prev: "Previous photo",
+    next: "Next photo",
+    close: "Close",
+    all: "Pre-wedding photos"
   };
+  const deckRef = useRef(null),
+    countRef = useRef(null),
+    pile = useRef(null),
+    ofRef = useRef(T.of);
+  const [open, setOpen] = useState(-1),
+    [at, setAt] = useState(0);
+  const viewRef = useRef(null),
+    reelRef = useRef(null),
+    closeRef = useRef(null),
+    lastFocus = useRef(null),
+    leaving = useRef(false);
+  ofRef.current = T.of;
+
+  /* The pile is moved by hand, outside React: React draws the cards once and this effect places them. */
+  useLayoutEffect(() => {
+    const deck = deckRef.current,
+      cards = [...deck.children];
+    let order = cards.map((_, i) => i),
+      W = 0,
+      pend = null,
+      timer = 0,
+      left = n > 1 ? n : 0,
+      g = null,
+      moved = false;
+    const tilt = i => PW_TILT[i % PW_TILT.length];
+    const put = (c, x, deg, ms, ease = "var(--ease-out)") => {
+      c.style.transition = ms && !reduceMotion ? `transform ${ms}ms ${ease}` : "none";
+      c.style.transform = `translate(-50%,-50%) translate3d(${x}px,0,0) rotate(${deg}deg)`;
+    };
+    const size = () => {
+      W = deck.clientWidth;
+      let H = 0;
+      cards.forEach((c, i) => {
+        const p = PHOTOS[i],
+          r = p.w / p.h || .75,
+          w = Math.min(W * (r < 1 ? .72 : .88), r < 1 ? 300 : 380),
+          ph = (w - 18) / r;
+        c.style.width = w + "px";
+        c.firstChild.style.height = ph + "px";
+        H = Math.max(H, ph + 65);
+      });
+      deck.style.height = H + 34 + "px";
+    };
+    const lay = ms => {
+      order.forEach((i, d) => {
+        const c = cards[i];
+        c.style.zIndex = n - d;
+        c.tabIndex = d ? -1 : 0;
+        c.setAttribute("aria-hidden", d ? "true" : "false");
+        put(c, 0, tilt(i) * (d ? 1.25 : .5), ms);
+      });
+      if (countRef.current) countRef.current.textContent = ofRef.current(order[0] + 1);
+    };
+    const settle = () => {
+      if (!pend) return;
+      clearTimeout(pend);
+      pend = null;
+      order.push(order.shift());
+      lay(420);
+    };
+    const next = (dir = -1) => {
+      settle();
+      if (n < 2) return lay(360);
+      if (reduceMotion) {
+        order.push(order.shift());
+        return lay(0);
+      }
+      put(cards[order[0]], dir * W * .82, dir * 11, 260, "cubic-bezier(.3,.6,.6,1)"); // off to the side, then back in under the pile
+      pend = setTimeout(settle, 250);
+    };
+    const prev = () => {
+      settle();
+      const i = order.pop(),
+        c = cards[i];
+      order.unshift(i);
+      if (!reduceMotion) {
+        c.style.zIndex = n + 1;
+        put(c, -W * .82, -11, 0);
+        c.getBoundingClientRect();
+      }
+      lay(420);
+    };
+    const quiet = () => { // any touch ends the one round it turns by itself
+      clearInterval(timer);
+      timer = left = 0;
+    };
+    const down = e => {
+      if (e.button || g) return;
+      quiet();
+      settle();
+      moved = false;
+      const c = cards[order[0]];
+      if (c.contains(e.target)) g = {
+        c,
+        x: e.clientX,
+        y: e.clientY,
+        id: e.pointerId,
+        dx: 0,
+        v: 0,
+        t: e.timeStamp,
+        live: false
+      };
+    };
+    const move = e => {
+      if (!g || e.pointerId !== g.id) return;
+      const dx = e.clientX - g.x;
+      if (!g.live) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - g.y)) return; // a vertical move stays a page scroll
+        g.live = moved = true;
+        g.c.setPointerCapture(g.id);
+        g.c.classList.add("held");
+      }
+      const dt = e.timeStamp - g.t;
+      if (dt > 0) g.v = .6 * g.v + .4 * (dx - g.dx) / dt;
+      g.dx = dx;
+      g.t = e.timeStamp;
+      put(g.c, dx, tilt(order[0]) * .5 + dx * .035, 0);
+    };
+    const drop = e => {
+      if (!g || e.pointerId !== g.id) return;
+      const q = g;
+      g = null;
+      q.c.classList.remove("held");
+      if (!q.live) return;
+      if (e.timeStamp - q.t > 90) q.v = 0;
+      if (e.type === "pointerup" && (Math.abs(q.dx) > W * .22 || Math.abs(q.v) > .45 && q.v * q.dx > 0)) next(Math.sign(q.dx));else lay(360);
+    };
+    const click = e => {
+      if (moved) {
+        moved = false;
+        return;
+      }
+      if (e.target.closest(".pw-card")) {
+        quiet();
+        settle();
+        pile.current.show(order[0]);
+      }
+    };
+    const key = e => {
+      if (n < 2 || e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      quiet();
+      if (e.key === "ArrowRight") {
+        next();
+        settle();
+      } else prev();
+      cards[order[0]].focus({
+        preventScroll: true
+      });
+    };
+    const fit = () => {
+      if (deck.clientWidth !== W) {
+        size();
+        lay(0);
+      }
+    };
+    const on = [["pointerdown", down], ["pointermove", move], ["pointerup", drop], ["pointercancel", drop], ["click", click], ["keydown", key]];
+    on.forEach(([k, f]) => deck.addEventListener(k, f));
+    window.addEventListener("resize", fit);
+    const io = new IntersectionObserver(([x]) => { // turns through every photo once while in view, then rests on the first
+      clearInterval(timer);
+      if (x.isIntersecting && left > 0 && !reduceMotion) timer = setInterval(() => {
+        if (left-- > 0) next();
+        if (left <= 0) clearInterval(timer);
+      }, 2800);
+    }, {
+      threshold: .7
+    });
+    io.observe(deck);
+    pile.current = {
+      next: () => {
+        quiet();
+        next();
+      },
+      prev: () => {
+        quiet();
+        prev();
+      },
+      quiet,
+      say: () => countRef.current && (countRef.current.textContent = ofRef.current(order[0] + 1)),
+      top: () => cards[order[0]]
+    };
+    size();
+    lay(0);
+    return () => {
+      quiet();
+      clearTimeout(pend);
+      io.disconnect();
+      window.removeEventListener("resize", fit);
+      on.forEach(([k, f]) => deck.removeEventListener(k, f));
+    };
+  }, []);
   useEffect(() => {
-    if (open < 0) return;
-    closeRef.current && closeRef.current.focus();
-    const onKey = e => e.key === "Escape" && close();
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
-  const show = k => {
-    lastFocus.current = document.activeElement;
-    setOpen(k);
+    pile.current.say();
+  }, [lang]);
+  useLayoutEffect(() => {
+    pile.current.show = k => {
+      lastFocus.current = pile.current.top();
+      setAt(k);
+      setOpen(k);
+    };
+  }, []);
+
+  /* full screen: every photo whole, swiped sideways */
+  const step = d => {
+    const r = reelRef.current,
+      k = Math.round(r.scrollLeft / r.clientWidth) + d;
+    if (k >= 0 && k < n) r.scrollTo({
+      left: k * r.clientWidth,
+      behavior: reduceMotion ? "auto" : "smooth"
+    });
   };
   const close = () => {
     if (leaving.current) return; // a second tap or Escape while it fades
@@ -2226,7 +2472,9 @@ function PreWedding() {
     const v = viewRef.current;
     v.removeAttribute("aria-modal"); // while it fades it must not hold VoiceOver, or the focus below is lost
     v.setAttribute("aria-hidden", "true");
-    lastFocus.current && lastFocus.current.focus && lastFocus.current.focus();
+    lastFocus.current && lastFocus.current.focus({
+      preventScroll: true
+    });
     gsap.to(v, {
       opacity: 0,
       duration: 0.2,
@@ -2237,10 +2485,27 @@ function PreWedding() {
       }
     }); // it faded in, so it fades out: no flash from dark to the cream page
   };
-  const frame = (k, big) => PHOTOS[k] ? h("img", {
-    src: PHOTOS[k],
-    alt: `Pre-wedding photo ${k + 1}`
-  }) : h(React.Fragment, null, h("b", null, "Photo ", k + 1), h("span", null, big ? "Pre-wedding photo to be added" : "to be added"));
+  useLayoutEffect(() => {
+    if (open < 0) return;
+    const r = reelRef.current;
+    r.scrollLeft = open * r.clientWidth;
+    closeRef.current.focus();
+    const onKey = e => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        step(e.key === "ArrowRight" ? 1 : -1);
+      }
+      if (e.key === "Tab") { // keep focus inside the viewer
+        const f = [...viewRef.current.querySelectorAll("button")],
+          k = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   return h("section", {
     className: "panel photos-panel"
   }, h("img", {
@@ -2254,25 +2519,50 @@ function PreWedding() {
   }, "Pre-wedding Shoot"), h("p", {
     className: "italic"
   }, "A few moments from before the big day"), h("div", {
-    className: "prow",
-    ref: rowRef,
-    onScroll,
-    "aria-label": "Pre-wedding photos, swipe sideways"
-  }, PHOTOS.map((_, k) => h("button", {
+    className: "pw-deck",
+    ref: deckRef,
+    role: "group",
+    "aria-label": T.all,
+    "data-noi18n": true
+  }, PHOTOS.map((p, k) => h("button", {
     key: k,
     type: "button",
-    className: `photo${PHOTOS[k] ? "" : " ph-box"}`,
-    onClick: () => show(k),
-    "aria-label": PHOTOS[k] ? `Open photo ${k + 1}` : `Photo ${k + 1}, to be added`
-  }, frame(k)))), h("div", {
-    className: "ppager",
-    "aria-hidden": "true"
-  }, PHOTOS.map((_, k) => h("i", {
-    key: k,
-    className: k === cur ? "on" : ""
-  }))), h("p", {
-    className: "phint"
-  }, "Swipe sideways \xB7 tap a photo to open it"), h("img", {
+    className: "pw-card",
+    "aria-label": T.open(k + 1)
+  }, h("span", {
+    className: "pw-ph"
+  }, h("img", {
+    src: p.src,
+    alt: "",
+    draggable: false,
+    decoding: "async"
+  })), h("span", {
+    className: "pw-foot"
+  }, h("span", {
+    className: "pw-cap"
+  }, (hi && p.hi || p.cap) || ""), h("span", {
+    className: "pw-stamp"
+  }, h("img", {
+    src: "img/s2-car.webp",
+    alt: "",
+    draggable: false
+  })))))), n > 1 && h("div", {
+    className: "pw-nav",
+    "data-noi18n": true
+  }, h("button", {
+    type: "button",
+    "aria-label": T.prev,
+    onClick: () => pile.current.prev()
+  }, pwArrow(-1)), h("span", {
+    className: "pw-count",
+    ref: countRef
+  }), h("button", {
+    type: "button",
+    "aria-label": T.next,
+    onClick: () => pile.current.next()
+  }, pwArrow(1))), n > 1 && h("p", {
+    className: "pw-hint"
+  }, "Swipe for the next photo, tap to open it"), h("img", {
     className: "plotus",
     src: "img/fl-d-row.webp",
     alt: ""
@@ -2281,16 +2571,37 @@ function PreWedding() {
     ref: viewRef,
     role: "dialog",
     "aria-modal": "true",
-    "aria-label": `Photo ${open + 1}`,
-    onClick: e => e.target === e.currentTarget && close()
-  }, h("button", {
+    "aria-label": T.all,
+    "data-noi18n": true
+  }, h("div", {
+    className: "pw-reel",
+    ref: reelRef,
+    onScroll: e => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth)),
+    onClick: e => e.target.tagName !== "IMG" && close()
+  }, PHOTOS.map((p, k) => h("div", {
+    key: k
+  }, h("img", {
+    src: p.src,
+    alt: (hi && p.hi || p.cap) || T.of(k + 1)
+  })))), h("button", {
     className: "close",
     ref: closeRef,
+    type: "button",
     onClick: close,
-    "aria-label": "Close"
-  }, "\xD7"), h("div", {
-    className: `big${PHOTOS[open] ? "" : " ph-box"}`
-  }, frame(open, true))), document.body));
+    "aria-label": T.close
+  }, "\xD7"), n > 1 && h("button", {
+    className: "pw-step pv",
+    type: "button",
+    onClick: () => step(-1),
+    "aria-label": T.prev
+  }, pwArrow(-1)), n > 1 && h("div", {
+    className: "pw-of"
+  }, T.of(at + 1)), n > 1 && h("button", {
+    className: "pw-step nx",
+    type: "button",
+    onClick: () => step(1),
+    "aria-label": T.next
+  }, pwArrow(1))), document.body));
 }
 /* ---------- How to reach: the hand-drawn map of the last 2 km (from the map-design page "Finding Heaven Space", Dec 2 version: starts from Indore, 5 steps) ----------
    Built once into its own svg; ids are prefixed rm so they don't clash with the journey map. */
@@ -2419,7 +2730,7 @@ const HI = {
   "Photo": "फ़ोटो",
   "to be added": "जल्द जोड़ी जाएगी",
   "Pre-wedding photo to be added": "प्री-वेडिंग फ़ोटो जल्द जोड़ी जाएगी",
-  "Swipe sideways · tap a photo to open it": "बगल में स्वाइप करें · खोलने के लिए फ़ोटो पर टैप करें",
+  "Swipe for the next photo, tap to open it": "अगली फ़ोटो के लिए स्वाइप करें, खोलने के लिए टैप करें",
   "For": "प्रिय",
   "Send Your Wishes": "अपनी शुभकामनाएँ भेजें",
   "Your name": "आपका नाम",
@@ -2464,6 +2775,9 @@ const HI = {
   "Nitin Ji Rathi": "नितिन जी राठी",
   "Madhav Ji Ladha": "माधव जी लड्ढा",
   "Balkrishna Ji Ladha": "बालकृष्ण जी लड्ढा",
+  "Event Team": "इवेंट टीम",
+  "Nikhil Sewkani": "निखिल सेवकानी",
+  "Harshit": "हर्षित",
   "Replay the journey": "यात्रा दोबारा देखें",
   "We can't wait to celebrate love, laughter and memories to keep with our dear family and friends.": "अपने प्रिय परिवार और मित्रों के साथ प्रेम, हँसी और यादगार पलों का उत्सव मनाने की हमें प्रतीक्षा है।",
   "With warm regards from the Rathi & Ladha families": "राठी एवं लड्ढा परिवार की ओर से सप्रेम अभिवादन",
@@ -3849,20 +4163,12 @@ function MapsCta() {
     className: "tapnote",
     "aria-hidden": "true"
   }, h("svg", {
-    viewBox: "0 0 40 30"
+    viewBox: "0 0 24 24"
   }, h("path", {
-    d: "M30,27 C22,25 14,19 12,5",
-    fill: "none",
-    stroke: "#8e1b3a",
-    strokeWidth: 2,
-    strokeLinecap: "round"
+    d: "M8 12.6V3.6a1.7 1.7 0 0 1 3.4 0v5.6a1.6 1.6 0 0 1 3.1.4 1.6 1.6 0 0 1 3 .8 1.5 1.5 0 0 1 2.9.6v4.6c0 3.7-2.3 6.2-5.8 6.2h-1.4c-2.1 0-3.6-.8-4.8-2.4l-4.6-6a1.65 1.65 0 0 1 2.5-2.1z"
   }), h("path", {
-    d: "M6.5,10.5 L12,4 L16.5,10.8",
-    fill: "none",
-    stroke: "#8e1b3a",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round"
+    d: "M11.4 9.2v3.4M14.5 9.6v3M17.5 10.4v2.4",
+    fill: "none"
   })), h("span", null, "tap here to open")));
 }
 
@@ -4492,7 +4798,7 @@ const S2 = (() => {
   <g id="s2GateFront" style="visibility:hidden" clip-path="url(#s2GateClip)"><image href="img/s2-bg.webp" x="0" y="0" width="360" height="640" preserveAspectRatio="none"/></g>
 </g>
 </svg>
-<button type="button" class="s2tap" id="s2Tap"><i></i><span id="s2TapT"></span><b class="ring" aria-hidden="true"></b><svg class="nudge" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5V19l4.3-3.9 2.9 6.6 3-1.3-2.9-6.5 5.9-.3z"/></svg></button>
+<button type="button" class="s2tap" id="s2Tap"><i></i><span id="s2TapT"></span><b class="ring" aria-hidden="true"></b><svg class="nudge" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.6V3.6a1.7 1.7 0 0 1 3.4 0v5.6a1.6 1.6 0 0 1 3.1.4 1.6 1.6 0 0 1 3 .8 1.5 1.5 0 0 1 2.9.6v4.6c0 3.7-2.3 6.2-5.8 6.2h-1.4c-2.1 0-3.6-.8-4.8-2.4l-4.6-6a1.65 1.65 0 0 1 2.5-2.1z"/><path d="M11.4 9.2v3.4M14.5 9.6v3M17.5 10.4v2.4" fill="none"/></svg></button>
 </div>
 <i class="pf-band pf-cast" aria-hidden="true"></i>
 <div class="s2intro" id="s2Intro" aria-hidden="true"><div class="s2art"><i class="s2top"></i><i class="s2bot"></i></div><span class="center om" lang="hi">ॐ श्री गणेशाय नमः</span><span class="center shloka" lang="hi"></span><i class="pf-band pf-bend"></i></div>
@@ -5023,6 +5329,40 @@ function Rsvp() {
   }, n, /*#__PURE__*/React.createElement("a", {
     className: "tel",
     href: "tel:+91" + tel.replace(/ /g, "")
+  }, "+91 ", tel))))), h("div", {
+    className: "team ev"
+  }, h("p", {
+    className: "team-h"
+  }, h("span", {
+    className: "side"
+  }, h("svg", {
+    viewBox: "0 0 20 20",
+    "aria-hidden": "true"
+  }, h("path", {
+    d: "M4.5 4.5h11v13h-11z",
+    fill: "#fffaf0",
+    stroke: "#a6824f",
+    strokeWidth: 1.5,
+    strokeLinejoin: "round"
+  }), h("path", {
+    d: "M7.5 2.8h5v3h-5z",
+    fill: "#a6824f"
+  }), h("path", {
+    d: "M7 9.5h6M7 12h6M7 14.5h3.6",
+    fill: "none",
+    stroke: "#8e1b3a",
+    strokeWidth: 1.3,
+    strokeLinecap: "round"
+  })), "Event Team")), h("p", {
+    className: "team-co"
+  }, EVENT_TEAM.company), h("div", {
+    className: "ev-row"
+  }, EVENT_TEAM.people.map(([n, tel]) => h("p", {
+    className: "row",
+    key: tel
+  }, n, h("a", {
+    className: "tel",
+    href: "tel:+91" + tel.replace(/ /g, "")
   }, "+91 ", tel))))))));
 }
 function Finale({
@@ -5087,7 +5427,9 @@ function Finale({
     className: "ln"
   }, /*#__PURE__*/React.createElement("b", null, f.name), /*#__PURE__*/React.createElement("small", null, venueLines(f, true))), /*#__PURE__*/React.createElement("span", {
     className: "when"
-  }, f.short, /*#__PURE__*/React.createElement("small", null, f.t)))))), /*#__PURE__*/React.createElement(PreWedding, null), /*#__PURE__*/React.createElement(Wishes, null), /*#__PURE__*/React.createElement(Rsvp, null), /*#__PURE__*/React.createElement(Closing, {
+  }, f.short, /*#__PURE__*/React.createElement("small", null, f.t)))))), /*#__PURE__*/React.createElement(Rsvp, null), PHOTOS.length > 0 && /*#__PURE__*/React.createElement(PreWedding, {
+    lang: lang
+  }), /*#__PURE__*/React.createElement(Wishes, null), /*#__PURE__*/React.createElement(Closing, {
     onReplay: onReplay,
     lang: lang
   })));
@@ -5504,7 +5846,7 @@ function App() {
   }
   /* the logo page covers the screen for about 4.5 s (their ask, Dec 9) while the car drives the whole dotted path, off-screen to off-screen: `under` runs once it is fully in, `reveal` as it starts to fade, `done` at the end */
   /* short: the cover-tap run; the car starts off the page once the screen is fully in, so it is seen driving in, as on Replay.
-     Dec 12: it now carries the blessings, so it runs 5.6 s in all (was 2.7 s): the lines settle in by about 1.9 s and hold some 3.4 s to be read */
+     Dec 12: it now carries the blessings, so it runs 5.6 s in all (was 2.7 s): the heading and the two families settle in by about 1.2 s and hold some 4 s to be read */
   function ride(under, reveal, done, short) {
     if (!rideRef.current || reduceMotion && !short) { // reduced motion keeps the cover-tap run, as fades, because it carries the blessings
       under && under();
@@ -6516,28 +6858,29 @@ function App() {
 function Blessings({
   lang
 }) {
-  const t = s => lang === "hi" && HI[s] ? HI[s] : s;
   const e = React.createElement;
+  const hi = lang === "hi";
+  const t = s => hi && HI[s] ? HI[s] : s;
+  /* [title of respect, name, surname]; joined, each reads exactly as before */
+  const families = hi ? [[["स्व. श्री", "गोविंद नारायण", "राठी"], ["श्रीमती", "शशि बाला", "राठी"]], [["श्री", "गोपाल जी", "लड्ढा"], ["श्रीमती", "सरला देवी", "लड्ढा"]]] : [[["Lt. Shri", "Govind Narayan", "Rathi"], ["Smt.", "Shashi Bala", "Rathi"]], [["Shri", "Gopal Ji", "Ladha"], ["Smt.", "Sarla Devi", "Ladha"]]];
+  const name = ([title, first, last]) => e("p", {
+    className: "bl-n"
+  }, e("span", {
+    className: "bl-t"
+  }, title), " ", e("span", null, first), " ", e("span", null, last));
+  const side = ([his, hers]) => e("div", null, name(his), e("p", {
+    className: "bl-a"
+  }, t("and")), name(hers));
   return e("div", {
     className: "bless-box"
   }, e("p", {
     className: "bl-h"
-  }, t("With the blessings of")), e("p", {
-    className: "bl-n"
-  }, t("Lt. Shri Govind Narayan Rathi")), e("p", {
-    className: "and"
-  }, t("and")), e("p", {
-    className: "bl-n"
-  }, t("Smt. Shashi Bala Rathi")), e("span", {
-    className: "pair-gap",
+  }, t("With the blessings of")), e("div", {
+    className: "bl-two"
+  }, side(families[0]), e("i", {
+    className: "bl-ln",
     "aria-hidden": "true"
-  }), e("p", {
-    className: "bl-n"
-  }, t("Shri Gopal Ji Ladha")), e("p", {
-    className: "and"
-  }, t("and")), e("p", {
-    className: "bl-n"
-  }, t("Smt. Sarla Devi Ladha")));
+  }), side(families[1])));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 </script>
