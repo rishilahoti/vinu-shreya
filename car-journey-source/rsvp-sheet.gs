@@ -1,7 +1,7 @@
 /** @OnlyCurrentDoc */
 // RSVP sheet for Vinamra & Shreya's wedding invite. The line above limits the script to this one sheet.
 // One row per guest: when the same phone number sends again, its row is updated instead of a new row being added.
-// Until the invite sends a phone number, a repeat with the same name updates that name's row.
+// A reply without a phone number updates the row with the same name, if that row has no phone either.
 // Setup: in the Google Sheet, Extensions > Apps Script, paste this file in, then Deploy > New deployment > Web app,
 // Execute as: Me, Who has access: Anyone. Copy the /exec URL into RSVP_SHEET_URL in public/car-journey/index.html.
 // Changing it later: Deploy > Manage deployments > Edit > Version: New version keeps the same /exec URL.
@@ -21,26 +21,26 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = (SHEET_NAME && ss.getSheetByName(SHEET_NAME)) || ss.getSheets()[0];
     const col = headers_(sheet);
-    const width = sheet.getLastColumn();
     const rowNum = findRow_(sheet, col, phone, name);
+    const times = rowNum ? Number(sheet.getRange(rowNum, col['times sent'] + 1).getValue()) || 1 : 0;
+    const vals = {
+      'timestamp': new Date(),
+      'name': safe_(name),
+      'attending': safe_(clean_(p.attending, 10)),
+      'guests': Number(p.guests) || 0,
+      'ceremonies': safe_(clean_(p.ceremonies, 300)),
+      'note': safe_(clean_(p.note, 600)),
+      'times sent': times + 1
+    };
+    if (phone) vals['phone'] = "'" + phone; // keeps it as text
 
-    let row = new Array(width).fill('');
-    let times = 0;
-    if (rowNum) {
-      row = sheet.getRange(rowNum, 1, 1, width).getValues()[0];
-      times = Number(row[col['times sent']]) || 1;
+    if (rowNum) { // only these columns, so a formula the family adds beside them stays a formula
+      for (const h in vals) sheet.getRange(rowNum, col[h] + 1).setValue(vals[h]);
+    } else {
+      const row = new Array(sheet.getLastColumn()).fill('');
+      for (const h in vals) row[col[h]] = vals[h];
+      sheet.appendRow(row);
     }
-    row[col['timestamp']] = new Date();
-    row[col['name']] = safe_(name);
-    if (phone) row[col['phone']] = "'" + phone; // keeps it as text
-    row[col['attending']] = safe_(clean_(p.attending, 10));
-    row[col['guests']] = Number(p.guests) || 0;
-    row[col['ceremonies']] = safe_(clean_(p.ceremonies, 300));
-    row[col['note']] = safe_(clean_(p.note, 600));
-    row[col['times sent']] = times + 1;
-
-    if (rowNum) sheet.getRange(rowNum, 1, 1, width).setValues([row]);
-    else sheet.appendRow(row);
     return reply_(rowNum ? 'updated' : 'added');
   } finally {
     lock.releaseLock();
@@ -51,7 +51,7 @@ function doGet() {
   return reply_('RSVP script is running');
 }
 
-// Finds the guest's row: same phone first, then the same name on a row with no phone yet. 0 = new guest.
+// Finds the guest's row: by phone, or by name alone only when neither the reply nor the row has a phone. 0 = new guest.
 function findRow_(sheet, col, phone, name) {
   const last = sheet.getLastRow();
   if (last < 2) return 0;
@@ -61,6 +61,12 @@ function findRow_(sheet, col, phone, name) {
     for (let i = 0; i < data.length; i++) {
       if (phone_(data[i][col['phone']]) === phone) return i + 2;
     }
+    // the same guest with and without a country code: same last 10 digits and same name
+    const tail = v => v.replace('+', '').slice(-10);
+    for (let i = 0; i < data.length; i++) {
+      if (tail(phone_(data[i][col['phone']])) === tail(phone) && norm_(data[i][col['name']]) === key) return i + 2;
+    }
+    return 0;
   }
   for (let i = data.length - 1; i >= 0; i--) {
     if (!phone_(data[i][col['phone']]) && norm_(data[i][col['name']]) === key) return i + 2;
@@ -85,7 +91,8 @@ function headers_(sheet) {
 }
 
 function phone_(v) {
-  const d = String(v == null ? '' : v).replace(/\D/g, '');
+  const s = String(v == null ? '' : v).trim(), d = s.replace(/\D/g, '');
+  if (s[0] === '+' && d.slice(0, 2) !== '91') return d.length >= 8 ? '+' + d.slice(0, 15) : ''; // abroad: keep the country code
   return d.length >= 10 ? d.slice(-10) : ''; // last 10 digits, so +91 98... and 098... match 98...
 }
 function norm_(v) { return String(v == null ? '' : v).trim().replace(/\s+/g, ' ').toLowerCase(); }

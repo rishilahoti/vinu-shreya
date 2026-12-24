@@ -289,15 +289,15 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .rs-step:disabled{opacity:.4;cursor:default}
 .rs-count{min-width:84px;text-align:center;font-weight:700;font-size:17px}
 .rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:17px;color:#fffaf0;background:var(--maroon);border-radius:10px;padding:12px}
-.rs-done{text-align:center;font-weight:700;font-size:17px;color:var(--ink);padding:10px 0}
+.rs-done{overflow-wrap:anywhere;text-align:center;font-weight:700;font-size:17px;color:var(--ink);padding:10px 0}
 .rs-hint a{color:var(--ink)}
 .contacts{margin-top:18px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
-.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.teams,.ev-row{display:flex;flex-wrap:wrap;gap:12px;width:100%} /* side by side while the numbers fit, stacked when they do not (large text) */
+.team,.ev-row .row{flex:1 1 0;min-width:min-content}
 .team{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
 .team-h{font-size:17px;color:var(--ink)}
-.team.ev{grid-column:1/-1}
+.team.ev{flex-basis:100%}
 .team-co{margin-top:-8px;font-weight:700;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
-.ev-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .contacts .row{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
 .contacts .tel{color:var(--gold-ink);text-decoration:none;font-size:15px;white-space:nowrap;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:lining-nums}
 .endActions{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -351,7 +351,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .panel .corner.tr.wide{width:min(40%,160px)}
 .panel .corner.tr.garland{top:10px;right:12px;width:30px;transform:scaleX(-1)}
 /* postcards (their pick, Dec 23): a loose pile, swiped one at a time */
-.pw-deck{align-self:stretch;margin:12px -20px 0;touch-action:pan-y}
+.pw-deck{align-self:stretch;margin:12px -20px 0;touch-action:pan-y pinch-zoom}
 .pw-card{position:absolute;left:50%;top:50%;background:#fffdf7;padding:9px 9px 0;border:0;border-radius:3px;cursor:grab;text-align:left;color:inherit;font:inherit;
   box-shadow:0 0 0 1px rgba(120,96,50,.16),0 8px 20px -8px rgba(60,44,12,.42);will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pw-card.held{cursor:grabbing}
@@ -383,7 +383,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .pw-reel div{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;
   padding:calc(env(safe-area-inset-top,0px) + 68px) 14px calc(env(safe-area-inset-bottom,0px) + 68px)}
 .pw-reel img{display:block;max-width:100%;max-height:100%;border-radius:4px}
-.pviewer .pw-step{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+.pviewer .pw-step{position:absolute;z-index:1;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+.pviewer .pw-step::after{content:"";position:absolute;inset:-16px} /* a near miss still turns the photo; on the reel behind it would close the viewer */
 .pviewer .pw-step.pv{left:max(16px,env(safe-area-inset-left,0px))}
 .pviewer .pw-step.nx{right:max(16px,env(safe-area-inset-right,0px))}
 .pw-of{position:absolute;left:80px;right:80px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);height:44px;display:grid;place-items:center;color:#fff9ec;font-weight:600;font-size:15px}
@@ -573,7 +574,7 @@ html[lang="hi"] .tk-route .tk-v{font:600 17px/1.3 var(--f-deva)}
 .tk-end.a{left:12px}.tk-end.b{right:12px}
 .tk-path svg{position:absolute;left:0;bottom:7px;width:64px;height:auto;overflow:visible;will-change:transform;z-index:2}
 .tk-who{padding:13px 16px 12px;border-bottom:1px solid var(--gold-light)}
-.tk-names{margin:0;font:700 25px/1.1 var(--f-display);color:var(--maroon);letter-spacing:.01em}
+.tk-names{display:flex;flex-wrap:wrap;align-items:baseline;margin:0;font:700 25px/1.1 var(--f-display);color:var(--maroon);letter-spacing:.01em}
 .tk-names i{font:italic 500 21px var(--f-text);color:var(--gold-ink);margin:0 .18em}
 html[lang="hi"] .tk-names{font:600 24px/1.3 var(--f-deva)}
 html[lang="hi"] .tk-names i{font:500 19px var(--f-deva)}
@@ -736,7 +737,7 @@ button,a,[role=button]{touch-action:manipulation} /* no double-tap zoom on fast 
 .rs-seg,.rs-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rs-tile span{white-space:normal}
 .rs-tile span i{font-style:normal;white-space:nowrap}
-@media (max-width:300px){.rs-seg,.rs-tiles,.teams{grid-template-columns:1fr}} /* Galaxy Fold cover screen */
+@media (max-width:300px){.rs-seg,.rs-tiles{grid-template-columns:1fr}} /* Galaxy Fold cover screen */
 /* Dec 18 animation pass */
 .rmap svg.rmoff .flame,.rmap svg.rmoff .rmtw,.rmap svg.rmoff .rmpulse{animation-play-state:paused} /* route map scrolled away */
 .music,.calmenu a{transition:transform 160ms var(--ease-out)}
@@ -2263,7 +2264,6 @@ function PreWedding({
   const viewRef = useRef(null),
     reelRef = useRef(null),
     closeRef = useRef(null),
-    lastFocus = useRef(null),
     leaving = useRef(false);
   ofRef.current = T.of;
 
@@ -2340,14 +2340,22 @@ function PreWedding({
       clearInterval(timer);
       timer = left = 0;
     };
+    const vv = window.visualViewport,
+      zoomed = () => vv && vv.scale > 1.01,
+      pan = () => deck.style.touchAction = zoomed() ? "manipulation" : "";
     const down = e => {
-      if (e.button || g) return;
+      if (e.button) return;
+      if (g) { // a second finger: a pinch, not a swipe
+        g.c.classList.remove("held");
+        g = null;
+        return lay(360);
+      }
       quiet();
       settle();
       moved = false;
-      const c = cards[order[0]];
-      if (c.contains(e.target)) g = {
-        c,
+      if (zoomed()) return; // zoomed in, one finger looks around the photo
+      g = { // from anywhere on the pile, not only on the photo
+        c: cards[order[0]],
         x: e.clientX,
         y: e.clientY,
         id: e.pointerId,
@@ -2359,6 +2367,7 @@ function PreWedding({
     };
     const move = e => {
       if (!g || e.pointerId !== g.id) return;
+      if (e.pointerType === "mouse" && !e.buttons) return drop(e); // let go outside the pile
       const dx = e.clientX - g.x;
       if (!g.live) {
         if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - g.y)) return; // a vertical move stays a page scroll
@@ -2413,6 +2422,7 @@ function PreWedding({
     const on = [["pointerdown", down], ["pointermove", move], ["pointerup", drop], ["pointercancel", drop], ["click", click], ["keydown", key]];
     on.forEach(([k, f]) => deck.addEventListener(k, f));
     window.addEventListener("resize", fit);
+    vv && vv.addEventListener("resize", pan);
     const io = new IntersectionObserver(([x]) => { // turns through every photo once while in view, then rests on the first
       clearInterval(timer);
       if (x.isIntersecting && left > 0 && !reduceMotion) timer = setInterval(() => {
@@ -2433,6 +2443,12 @@ function PreWedding({
         prev();
       },
       quiet,
+      to: k => {
+        settle();
+        const a = order.indexOf(k);
+        order = order.slice(a).concat(order.slice(0, a));
+        lay(0);
+      },
       say: () => countRef.current && (countRef.current.textContent = ofRef.current(order[0] + 1)),
       top: () => cards[order[0]]
     };
@@ -2443,6 +2459,7 @@ function PreWedding({
       clearTimeout(pend);
       io.disconnect();
       window.removeEventListener("resize", fit);
+      vv && vv.removeEventListener("resize", pan);
       on.forEach(([k, f]) => deck.removeEventListener(k, f));
     };
   }, []);
@@ -2451,7 +2468,7 @@ function PreWedding({
   }, [lang]);
   useLayoutEffect(() => {
     pile.current.show = k => {
-      lastFocus.current = pile.current.top();
+      if (leaving.current) return; // a second Enter on the cross lands on the card
       setAt(k);
       setOpen(k);
     };
@@ -2466,13 +2483,16 @@ function PreWedding({
       behavior: reduceMotion ? "auto" : "smooth"
     });
   };
-  const close = () => {
+  const close = e => {
     if (leaving.current) return; // a second tap or Escape while it fades
     leaving.current = true;
-    const v = viewRef.current;
+    if ((!e || e.type !== "popstate") && history.state && history.state.pw) history.back(); // closed by hand: take the viewer's entry back out
+    const v = viewRef.current,
+      r = reelRef.current;
     v.removeAttribute("aria-modal"); // while it fades it must not hold VoiceOver, or the focus below is lost
     v.setAttribute("aria-hidden", "true");
-    lastFocus.current && lastFocus.current.focus({
+    pile.current.to(Math.round(r.scrollLeft / r.clientWidth)); // the pile shows the photo last looked at
+    pile.current.top().focus({
       preventScroll: true
     });
     gsap.to(v, {
@@ -2504,7 +2524,14 @@ function PreWedding({
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    history.pushState({
+      pw: 1
+    }, ""); // the phone's Back closes the photo, not the invite
+    window.addEventListener("popstate", close);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", close);
+    };
   }, [open]);
   return h("section", {
     className: "panel photos-panel"
@@ -2767,6 +2794,7 @@ const HI = {
   "10-digit mobile number": "10 अंकों का मोबाइल नंबर",
   "Add your name, phone number and pick a ceremony to reply.": "जवाब देने के लिए अपना नाम और फ़ोन नंबर लिखें और कोई रस्म चुनें।",
   "Add your name and phone number to reply.": "जवाब देने के लिए अपना नाम और फ़ोन नंबर लिखें।",
+  "Check the phone number: 10 digits, or + and the country code if outside India.": "फ़ोन नंबर जाँच लें: 10 अंक, या भारत से बाहर का नंबर हो तो + और देश का कोड।",
   "Or call us": "या हमें फ़ोन करें",
   "Team": "",
   "Groom": "वर पक्ष",
@@ -5146,18 +5174,26 @@ const IN_PREVIEW = (() => {
     return true;
   }
 })();
+// the number as the sheet keeps it: an Indian one as its 10 digits, any other as + and its country code, "" while it isn't a full number
+function fullPhone(s) {
+  const abroad = /^[\s-]*(\+|00)/.test(s),
+    d = s.replace(/\D/g, "").replace(/^00(11)?/, ""); // 0011 is how Australia dials abroad
+  const inr = d.match(abroad ? /^910?([1-9]\d{9})$/ : /^(?:0?910?|0)?([1-9]\d{9})$/);
+  if (inr) return inr[1];
+  // shortcut: a local 0 after the country code (+44 07911…) is dropped only for these countries, add one if a guest needs it; Italy keeps its 0
+  return abroad && /^(?!91)[1-9]\d{7,14}$/.test(d) ? "+" + d.replace(/^(971|966|977|880|353|254|44|61|64|49|41|46|33|31|27|60|66|81|94)0/, "$1") : "";
+}
 function Rsvp() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState(""); // the sheet keeps one row per phone number (Dec 21)
-  const phoneDigits = phone.replace(/\D/g, "");
-  const phoneOk = phoneDigits.length >= 10 && phoneDigits.length <= 13;
+  const phoneFull = fullPhone(phone);
   const [going, setGoing] = useState(true);
   const [count, setCount] = useState(1);
   const [cer, setCer] = useState([]);
   const [note, setNote] = useState("");
   const toggle = n => setCer(c => c.includes(n) ? c.filter(x => x !== n) : [...c, n]);
   const allPicked = FUNCS.every(f => cer.includes(f.name));
-  const ready = name.trim() && phoneOk && (!going || cer.length);
+  const ready = name.trim() && phoneFull && (!going || cer.length);
   const lines = ["RSVP for the wedding of Vinamra & Shreya", "Name: " + name.trim(), "Phone: " + phone.trim()];
   if (going) {
     lines.push("Attending: Yes", "Guests: " + count, "Ceremonies: " + FUNCS.filter(f => cer.includes(f.name)).map(f => f.name).join(", "));
@@ -5180,7 +5216,7 @@ function Rsvp() {
         signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, // a stalled connection shows the WhatsApp fallback
         body: new URLSearchParams({
           name: name.trim(),
-          phone: phoneDigits,
+          phone: phoneFull,
           attending: going ? "Yes" : "No",
           guests: going ? count : 0,
           ceremonies,
@@ -5228,9 +5264,8 @@ function Rsvp() {
     type: "tel",
     inputMode: "tel",
     value: phone,
-    onChange: e => setPhone(e.target.value.replace(/[^\d+\s-]/g, "")),
+    onChange: e => setPhone(e.target.value.replace(/[०-९]/g, c => c.charCodeAt(0) - 0x966).replace(/[^\d+\s-]/g, "")), // no maxLength: it cut pasted numbers short
     placeholder: "10-digit mobile number",
-    maxLength: 16,
     autoComplete: "tel",
     readOnly: sent === "done"
   })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
@@ -5310,7 +5345,7 @@ function Rsvp() {
     rel: "noopener"
   }, "Send it on WhatsApp instead"), "."), (!sent || sent === "error" && !ready) && /*#__PURE__*/React.createElement("p", {
     className: "rs-hint"
-  }, ready ? "Your reply goes straight to the family." : going ? "Add your name, phone number and pick a ceremony to reply." : "Add your name and phone number to reply.")), /*#__PURE__*/React.createElement("div", {
+  }, ready ? "Your reply goes straight to the family." : phone.trim() && !phoneFull ? "Check the phone number: 10 digits, or + and the country code if outside India." : going ? "Add your name, phone number and pick a ceremony to reply." : "Add your name and phone number to reply.")), /*#__PURE__*/React.createElement("div", {
     className: "contacts"
   }, /*#__PURE__*/React.createElement("p", {
     className: "eyebrow"
