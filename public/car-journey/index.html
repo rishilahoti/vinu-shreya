@@ -292,12 +292,9 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .rs-done{overflow-wrap:anywhere;text-align:center;font-weight:700;font-size:17px;color:var(--ink);padding:10px 0}
 .rs-hint a{color:var(--ink)}
 .contacts{margin-top:18px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
-.teams,.ev-row{display:flex;flex-wrap:wrap;gap:12px;width:100%} /* side by side while the numbers fit, stacked when they do not (large text) */
-.team,.ev-row .row{flex:1 1 0;min-width:min-content}
-.team{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
+.teams{display:flex;flex-wrap:wrap;gap:12px;width:100%} /* side by side while the numbers fit, stacked when they do not (large text) */
+.team{flex:1 1 0;min-width:min-content;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
 .team-h{font-size:17px;color:var(--ink)}
-.team.ev{flex-basis:100%}
-.team-co{margin-top:-8px;font-weight:700;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
 .contacts .row{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
 .contacts .tel{color:var(--gold-ink);text-decoration:none;font-size:15px;white-space:nowrap;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:lining-nums}
 .endActions{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -372,6 +369,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .pw-nav svg,.pw-step svg{width:20px;height:20px}
 .pw-count{min-width:104px;font-weight:700;font-size:15px;font-variant-numeric:lining-nums}
 .pw-hint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15px;line-height:1.4;text-wrap:balance}
+.pw-hint b{color:var(--maroon)}
 @media (prefers-reduced-motion:reduce){.pw-foot>*,.pw-nav button,.pviewer .pw-step{transition:none}}
 .plotus{display:block;width:92%;height:auto;margin-top:6px}
 .pviewer{position:fixed;inset:0;z-index:60;background:rgba(43,39,20,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
@@ -401,6 +399,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .rmap .svgSub{fill:var(--gold-ink);font:italic 700 15px var(--f-text)}
 .rmap .svgNote{fill:var(--ink-soft);font:italic 600 15px var(--f-text)}
 .rmap .svgPlace{fill:var(--ink-soft);font:700 13px var(--f-display);letter-spacing:.04em}
+html[lang="hi"] .rmap .svgPlace{letter-spacing:0}
 .rmap .svgNum{fill:var(--ink);font:700 13px var(--f-text)}
 .rmap .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
 .rmap .rmtw{animation:rmtw .5s steps(2) infinite}
@@ -474,7 +473,9 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .lang button.hi{flex-grow:1;font-family:var(--f-deva);font-size:14px;letter-spacing:0;line-height:1;padding-top:4px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fffaf0}
 .lang button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-.lang.float{position:fixed;z-index:31;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px))}
+.topR{position:fixed;z-index:46;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px} /* above .ride, so Skip also works while the first ride plays */
+.topR .lang{transition:opacity .35s,visibility .35s}
+body:has(.ride.on) .topR .lang{opacity:0;visibility:hidden}
 @media (max-width:520px){
   .hud:not(.bare) .dots{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 62px)}
   .hudR{gap:8px}
@@ -576,6 +577,7 @@ html[lang="hi"] .tk-route .tk-v{font:600 17px/1.3 var(--f-deva)}
 .tk-who{padding:13px 16px 12px;border-bottom:1px solid var(--gold-light)}
 .tk-names{display:flex;flex-wrap:wrap;align-items:baseline;margin:0;font:700 25px/1.1 var(--f-display);color:var(--maroon);letter-spacing:.01em}
 .tk-names i{font:italic 500 21px var(--f-text);color:var(--gold-ink);margin:0 .18em}
+.tk-tag{margin:6px 0 0;font:italic 600 17px/1.2 var(--f-text);color:var(--gold-ink)}
 html[lang="hi"] .tk-names{font:600 24px/1.3 var(--f-deva)}
 html[lang="hi"] .tk-names i{font:500 19px var(--f-deva)}
 .tk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -673,7 +675,7 @@ html[lang="hi"] .reach-panel .routeh{font:600 16px/1.4 var(--f-deva)}
 .c2cover .s2stage{position:absolute;left:0;right:0;bottom:0;height:177.78cqw}
 .c2cover svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 /* the language switch and the sound button sit over the scene; on wide screens they move in to the edges of the centred frame */
-body:has(.c2cover) .lang.float{right:calc(max(0px,(100vw - 100dvh * .5625) / 2) + max(14px,env(safe-area-inset-right,0px)))}
+body:has(.c2cover) .topR{right:calc(max(0px,(100vw - 100dvh * .5625) / 2) + max(14px,env(safe-area-inset-right,0px)))}
 body:has(.c2cover) .music.float{right:calc(max(0px,(100vw - 100dvh * .5625) / 2) + max(14px,env(safe-area-inset-right,0px)))}
 .c2cover .s-kicker{font:700 15px var(--f-text);fill:var(--gold-ink);letter-spacing:.32em;text-transform:uppercase}
 .c2cover .s-head{font:italic 600 31px var(--f-text);fill:var(--maroon)}
@@ -683,14 +685,15 @@ body:has(.c2cover) .music.float{right:calc(max(0px,(100vw - 100dvh * .5625) / 2)
 .c2cover .s-amp{font:italic 600 26px var(--f-text);fill:var(--gold-ink)}
 /* wedding date under the names: lining figures so the digits stand as tall as the capitals */
 .c2cover .s-wdate{font:700 16px var(--f-text);fill:var(--ink);letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
-html[lang="hi"] .c2cover .s-kicker{font:600 17px var(--f-deva);letter-spacing:.02em}
+.c2cover .s-tag{font:italic 600 17px var(--f-text);fill:var(--gold-ink)}
+html[lang="hi"] .c2cover .s-kicker{font:600 17px var(--f-deva);letter-spacing:0} /* Hindi in SVG text takes no letter-spacing: Safari then draws each vowel sign apart */
 html[lang="hi"] .c2cover .s-head{font:700 30px var(--f-deva);font-style:normal}
 html[lang="hi"] .c2cover .s-name{font:700 34px var(--f-deva)}
 html[lang="hi"] .c2cover .s-amp{font:600 22px var(--f-deva);font-style:normal}
 .c2cover .s-ord{font-size:10px;text-transform:none;letter-spacing:.03em}
-html[lang="hi"] .c2cover .s-wdate{font:600 16px var(--f-deva);letter-spacing:.03em;text-transform:none}
+html[lang="hi"] .c2cover .s-wdate{font:600 16px var(--f-deva);letter-spacing:0;text-transform:none}
 /* Hop in: in the plain sky under the date, clear of the car; a small hand taps at it and a soft ring goes out on each tap */
-.c2cover .s2tap{position:absolute;left:50%;top:48%;transform:translateX(-50%);margin:0;white-space:nowrap;border:1.2px solid var(--gold);background:#fffaf0;border-radius:999px;
+.c2cover .s2tap{position:absolute;left:50%;top:50.5%;transform:translateX(-50%);margin:0;white-space:nowrap;border:1.2px solid var(--gold);background:#fffaf0;border-radius:999px;
   padding:.45em 1.15em .5em;font-family:var(--f-text);font-style:italic;font-weight:700;font-size:max(16px,4.6cqw);color:var(--ink);cursor:pointer;
   box-shadow:0 6px 16px -8px rgba(78,66,30,.45);display:inline-flex;align-items:center;gap:.5em;line-height:1.2}
 .c2cover .s2tap>i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:dot 1.8s ease-in-out infinite}
@@ -780,7 +783,7 @@ const MAPS_URL = "https://www.google.com/maps/place/Heaven+sppace+resort/data=!4
 const RSVP_NUM = "917354513427";
 const RSVP_SHEET_URL = "https://script.google.com/macros/s/AKfycbyOca49kNm4bAesxob0rS1MSyFqWotZp7i8zOKKjtvTbXG9uRp9JiR2xmwVOtQQ9zVclg/exec"; // the Apps Script web app's /exec URL, see car-journey-source/rsvp-sheet.gs
 const TEAMS = [["groom", [["Nilesh Ji Rathi", "98930 00518"], ["Nitin Ji Rathi", "98260 95010"]]], ["bride", [["Madhav Ji Ladha", "87188 04645"], ["Balkrishna Ji Ladha", "98672 40136"]]]];
-const EVENT_TEAM = { company: "Knotty Event", people: [["Nikhil Sewkani", "99770 14991"], ["Harshit", "83492 05193"]] }; // the event company, under the two families (their ask, Dec 23)
+const HASHTAG = "#JabVMetS";
 const VARMAALA_AT = "2027-02-02T12:45:00+05:30"; // Varmaala at 12:45 PM (their change, Dec 21; was 1 PM)
 const WEDDING_AT = "2027-02-02T00:00:00+05:30"; // the countdown ends at 12 AM on 2 Feb, as the user asked (Dec 4)
 
@@ -909,6 +912,7 @@ const FUNCS = [{
   time: "10:00 AM onwards",
   t: "10:00 AM",
   noCardVenue: true, // their ask Dec 21: the card shows no "from ... hall / to ... hall" lines
+  tag: "#VinamraKiBaraat",
   venues: [{
     w: "from",
     n: "The Elegant Hall",
@@ -2589,7 +2593,10 @@ function PreWedding({
     onClick: () => pile.current.next()
   }, pwArrow(1))), n > 1 && h("p", {
     className: "pw-hint"
-  }, "Swipe for the next photo, tap to open it"), h("img", {
+  }, "Swipe for the next photo, tap to open it"), h("p", {
+    className: "pw-hint",
+    "data-noi18n": true
+  }, hi ? "अपनी फ़ोटो " : "Share your photos with ", h("b", null, HASHTAG), hi && " के साथ शेयर करें"), h("img", {
     className: "plotus",
     src: "img/fl-d-row.webp",
     alt: ""
@@ -2803,9 +2810,6 @@ const HI = {
   "Nitin Ji Rathi": "नितिन जी राठी",
   "Madhav Ji Ladha": "माधव जी लड्ढा",
   "Balkrishna Ji Ladha": "बालकृष्ण जी लड्ढा",
-  "Event Team": "इवेंट टीम",
-  "Nikhil Sewkani": "निखिल सेवकानी",
-  "Harshit": "हर्षित",
   "Replay the journey": "यात्रा दोबारा देखें",
   "We can't wait to celebrate love, laughter and memories to keep with our dear family and friends.": "अपने प्रिय परिवार और मित्रों के साथ प्रेम, हँसी और यादगार पलों का उत्सव मनाने की हमें प्रतीक्षा है।",
   "With warm regards from the Rathi & Ladha families": "राठी एवं लड्ढा परिवार की ओर से सप्रेम अभिवादन",
@@ -2962,8 +2966,7 @@ function textW(s, fallback, font = "700 14px 'Laila', 'Cinzel', serif") {
 }
 function LangSwitch({
   lang,
-  setLang,
-  float
+  setLang
 }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
@@ -2989,7 +2992,7 @@ function LangSwitch({
   }, [lang]);
   return h("div", {
     ref,
-    className: "lang" + (float ? " float" : ""),
+    className: "lang",
     role: "group",
     "aria-label": "Language / भाषा",
     "data-noi18n": true
@@ -3340,14 +3343,12 @@ function buildRouteMap(svg) {
     fill: "#5b3b1e",
     opacity: .18
   }, sideG);
-  el("path", {
-    id: "rmHasalpurText",
-    d: "M12,428 C70,432 120,436 176,438",
-    fill: "none"
-  }, sideG);
-  el("text", {
+  el("text", { // tilted along the road, not a textPath: Safari breaks Hindi letters apart on a path
+    x: 14,
+    y: 428,
+    transform: "rotate(3.6 14 428)",
     class: "svgNote"
-  }, sideG, "<textPath href='#rmHasalpurText' startOffset='2'>" + T("Hasalpur Rd") + "</textPath>");
+  }, sideG, T("Hasalpur Rd"));
   el("text", {
     x: (roadLeft(under[1]) - 8).toFixed(1),
     y: (under[1] - 13).toFixed(1),
@@ -3412,7 +3413,7 @@ function buildRouteMap(svg) {
   // legend: one colour per route
   el("g", {
     transform: "translate(12,58)"
-  }, topG, `<rect width='170' height='56' rx='10' fill='#fffaf0' stroke='#d9c49a' stroke-width='1.2'/>
+  }, topG, `<rect width='188' height='56' rx='10' fill='#fffaf0' stroke='#d9c49a' stroke-width='1.2'/>
    <path d='M14,19 H46' stroke='#8e1b3a' stroke-width='3.2' stroke-dasharray='1 6.5' stroke-linecap='round'/>
    <text x='56' y='23.6' style='font:italic 700 14.5px var(--f-text);fill:#3b3920'>${T("From Indore")}</text>
    <path d='M14,39 H46' stroke='#1d6b73' stroke-width='3.2' stroke-dasharray='1 6.5' stroke-linecap='round'/>
@@ -4764,7 +4765,10 @@ function FnCard({
   }, f.time), !f.noCardVenue && /*#__PURE__*/React.createElement("span", {
     className: "fvenue",
     "data-in": true
-  }, venueLines(f))));
+  }, venueLines(f)), f.tag && h("span", {
+    className: "fvenue",
+    "data-in": true
+  }, f.tag)));
 }
 
 /* ---------- Cover: Shri Ganesh ---------- */
@@ -4789,11 +4793,11 @@ const S2 = (() => {
   // the gate's front, less its opening (background picture px): drawn again over the car once it is through
   const S_GATE = [[400, 455], [864, 455], [864, 886], [696, 866], [696, 702], [684, 676], [664, 660], [640, 651], [620, 648], [598, 651], [576, 660], [557, 677], [545, 702], [545, 848], [400, 841]];
   const TX = {
-    en: { kick: "Buckle Up,", head: "We're Getting Married", a: "Vinamra", amp: "&", b: "Shreya", date: "1st & 2nd February 2027", tap: "Hop in, let's go to the shaadi" },
-    hi: { kick: "सीट बेल्ट बाँध लीजिए,", head: "हमारी शादी है", a: "विनम्र", amp: "एवं", b: "श्रेया", date: "1 और 2 फ़रवरी 2027", tap: "बैठ जाइए, शादी में चलते हैं" }
+    en: { kick: "Buckle Up,", head: "We're Getting Married", a: "Vinamra", amp: "&", b: "Shreya", date: "1st & 2nd February 2027", tag: HASHTAG, tap: "Hop in, let's go to the shaadi" },
+    hi: { kick: "सीट बेल्ट बाँध लीजिए,", head: "हमारी शादी है", a: "विनम्र", amp: "एवं", b: "श्रेया", date: "1 और 2 फ़रवरी 2027", tag: HASHTAG, tap: "बैठ जाइए, शादी में चलते हैं" }
   };
   // Hindi names are set larger, so the three lines and the date sit a little further apart
-  const YS = [["s2NameA", "a", 194, 190], ["s2Amp", "amp", 218, 221], ["s2NameB", "b", 244, 253], ["s2Date", "date", 276, 286]];
+  const YS = [["s2NameA", "a", 194, 190], ["s2Amp", "amp", 218, 221], ["s2NameB", "b", 244, 253], ["s2Date", "date", 276, 286], ["s2Tag", "tag", 301, 309]];
   const SHLOKA = ["वक्रतुण्ड", "महाकाय", "सूर्यकोटि", "समप्रभ।", null, "निर्विघ्नं", "कुरु", "मे", "देव", "सर्वकार्येषु", "सर्वदा॥"];
   const INTRO_MS = 3300, FLIP_S = 1.4, S_DRIVE = 4.2, S_ARCH = 1.1;
   const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
@@ -4819,6 +4823,7 @@ const S2 = (() => {
   <text id="s2Amp" x="180" y="218" text-anchor="middle" class="s-amp"></text>
   <text id="s2NameB" x="208" y="244" text-anchor="middle" class="s-name"></text>
   <text id="s2Date" x="180" y="276" text-anchor="middle" class="s-wdate"></text>
+  <text id="s2Tag" x="180" y="301" text-anchor="middle" class="s-tag"></text>
   <g id="s2Car">
     <ellipse cx="250" cy="226" rx="215" ry="30" transform="rotate(-12 250 226)" fill="#7a6440" opacity=".2" filter="url(#s2ShadowBlur)"/>
     <image href="img/s2-car.webp" x="0" y="0" width="${SC.w}" height="${SC.h}"/>
@@ -4850,7 +4855,7 @@ const S2 = (() => {
     // "1st & 2nd" (their ask, Dec 21): the st and nd sit small and raised, in lower case
     if (cur === "en") $("s2Date").innerHTML = '1<tspan class="s-ord" baseline-shift="super">st</tspan> &amp; 2<tspan class="s-ord" baseline-shift="super">nd</tspan> February 2027';
     $("s2TapT").textContent = T.tap;
-    $("s2Sr").textContent = `${T.kick} ${T.head}. ${T.a} ${T.amp} ${T.b}, ${T.date}.`;
+    $("s2Sr").textContent = `${T.kick} ${T.head}. ${T.a} ${T.amp} ${T.b}, ${T.date}. ${T.tag}`;
   }
   function pageFlip(intro) {
     const flap = card.querySelector(".pf-flap"), back = flap.querySelector(".pf-back");
@@ -5364,40 +5369,6 @@ function Rsvp() {
   }, n, /*#__PURE__*/React.createElement("a", {
     className: "tel",
     href: "tel:+91" + tel.replace(/ /g, "")
-  }, "+91 ", tel))))), h("div", {
-    className: "team ev"
-  }, h("p", {
-    className: "team-h"
-  }, h("span", {
-    className: "side"
-  }, h("svg", {
-    viewBox: "0 0 20 20",
-    "aria-hidden": "true"
-  }, h("path", {
-    d: "M4.5 4.5h11v13h-11z",
-    fill: "#fffaf0",
-    stroke: "#a6824f",
-    strokeWidth: 1.5,
-    strokeLinejoin: "round"
-  }), h("path", {
-    d: "M7.5 2.8h5v3h-5z",
-    fill: "#a6824f"
-  }), h("path", {
-    d: "M7 9.5h6M7 12h6M7 14.5h3.6",
-    fill: "none",
-    stroke: "#8e1b3a",
-    strokeWidth: 1.3,
-    strokeLinecap: "round"
-  })), "Event Team")), h("p", {
-    className: "team-co"
-  }, EVENT_TEAM.company), h("div", {
-    className: "ev-row"
-  }, EVENT_TEAM.people.map(([n, tel]) => h("p", {
-    className: "row",
-    key: tel
-  }, n, h("a", {
-    className: "tel",
-    href: "tel:+91" + tel.replace(/ /g, "")
   }, "+91 ", tel))))))));
 }
 function Finale({
@@ -5479,7 +5450,7 @@ function inviteUrl() {
   return INVITE_FALLBACK_URL;
 }
 function shareText() {
-  return LANG === "hi" ? "विनम्र एवं श्रेया के विवाह में आप सादर आमंत्रित हैं। 1–2 फ़रवरी 2027, हेवन स्पेस रिसॉर्ट, इंदौर। निमंत्रण यहाँ देखें: " + inviteUrl() : "You're invited to Vinamra & Shreya's wedding, 1–2 February 2027 at Heaven Space Resort, Indore. Open the invitation: " + inviteUrl();
+  return LANG === "hi" ? "विनम्र एवं श्रेया के विवाह में आप सादर आमंत्रित हैं। 1–2 फ़रवरी 2027, हेवन स्पेस रिसॉर्ट, इंदौर। निमंत्रण यहाँ देखें: " + inviteUrl() + "\n\n" + HASHTAG : "You're invited to Vinamra & Shreya's wedding, 1–2 February 2027 at Heaven Space Resort, Indore. Open the invitation: " + inviteUrl() + "\n\n" + HASHTAG;
 }
 function copyText(s) {
   const legacy = () => {
@@ -5718,7 +5689,9 @@ function Closing({
     className: "tk-k"
   }, L("Travelling with", "सहयात्री")), h("p", {
     className: "tk-names"
-  }, L("Vinamra", "विनम्र"), h("i", null, L("&", "एवं")), L("Shreya", "श्रेया"))), h("div", {
+  }, L("Vinamra", "विनम्र"), h("i", null, L("&", "एवं")), L("Shreya", "श्रेया")), h("p", {
+    className: "tk-tag"
+  }, HASHTAG)), h("div", {
     className: "tk-grid"
   }, kv(L("Date", "तिथि"), L("2 February 2027", "2 फ़रवरी 2027")), kv(L("Varmaala", "वरमाला"), L("12:45 PM", "दोपहर 12:45")), kv(L("Venue", "स्थान"), L("Heaven Space Resort, Indore", "हेवन स्पेस रिसॉर्ट, इंदौर")), h("div", {
     className: "tk-stampc"
@@ -5835,6 +5808,7 @@ function App() {
     path.setAttribute("stroke-dasharray", `1 ${(12 * u).toFixed(1)}`);
   }
   const riding = useRef(false);
+  const rideTl = useRef(null);
   const rideRefs = {
     squash: useRef(null),
     bob: useRef(null),
@@ -5898,7 +5872,7 @@ function App() {
     sizeRide();
     placeRideCar(o.q);
     el.classList.add("on");
-    const tl = gsap.timeline({
+    const tl = rideTl.current = gsap.timeline({
       onComplete: () => {
         el.classList.remove("on");
         riding.current = false;
@@ -6447,7 +6421,7 @@ function App() {
     });
   }
   function openCover() {
-    if (phase !== "cover" || riding.current) return;
+    if (phase !== "cover" || riding.current || skipped.current) return;
     ride(() => coverRef.current && gsap.set(coverRef.current, {
       opacity: 0
     }), () => setPhase("intro"), null, true);
@@ -6501,14 +6475,32 @@ function App() {
     if (driveTween.current) driveTween.current.kill();
     if (bobTween.current) bobTween.current.kill();
     clearTimeout(arriveTimer.current);
-    hidePanels(() => {
+    const toVenue = () => {
       setCam(0.3, true);
       placeCar(geo.total);
       setVisited(FUNCS.map((_, i) => i));
       setStop(-2);
       setPhase("finale");
       busy.current = false;
-    });
+    };
+    if (riding.current) { // stop the ride, or it would open the welcome sheet at its end; it fades off the venue page
+      rideTl.current.kill();
+      toVenue();
+      gsap.to(rideRef.current, {
+        autoAlpha: 0,
+        duration: 0.45,
+        ease: "power1.in",
+        onComplete: () => {
+          rideRef.current.classList.remove("on");
+          riding.current = false;
+        }
+      });
+    } else if (coverRef.current) gsap.to(coverRef.current, {
+      opacity: 0,
+      duration: 0.2,
+      ease: "power2.out",
+      onComplete: toVenue
+    });else hidePanels(toVenue);
   }
   const onPinKey = i => e => {
     if (e.key === "Enter" || e.key === " ") {
@@ -6517,6 +6509,12 @@ function App() {
     }
   };
   const f = stop >= 0 ? FUNCS[stop] : null;
+  const skipBtn = h("button", {
+    type: "button",
+    className: "skip",
+    onClick: skip,
+    "aria-label": "Skip to the venue and RSVP"
+  }, tx("Skip")); // tx: the word swap doesn't reach the cover's copy, outside #root
   return /*#__PURE__*/React.createElement("div", {
     className: "scene",
     ref: sceneRef
@@ -6769,11 +6767,7 @@ function App() {
     className: `d ${visited.includes(i) ? "on" : ""} ${stop === i ? "cur" : ""}`
   }))), phase !== "arrived" && /*#__PURE__*/React.createElement(MusicBtn, {
     className: "inhud"
-  }), /*#__PURE__*/React.createElement("button", {
-    className: "skip",
-    onClick: skip,
-    "aria-label": "Skip to the venue and RSVP"
-  }, "Skip"), /*#__PURE__*/React.createElement(LangSwitch, {
+  }), skipBtn, /*#__PURE__*/React.createElement(LangSwitch, {
     lang: lang,
     setLang: setLang
   }))), phase === "intro" && /*#__PURE__*/React.createElement("div", {
@@ -6844,11 +6838,12 @@ function App() {
     lang: lang
   }), (phase === "cover" || phase === "finale") && /*#__PURE__*/React.createElement(MusicBtn, {
     className: "float"
-  }), phase === "cover" && /*#__PURE__*/React.createElement(LangSwitch, {
-    lang: lang,
-    setLang: setLang,
-    float: true
-  }), ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+  }), phase === "cover" && ReactDOM.createPortal(h("div", { // outside .scene, whose layer the ride covers
+    className: "topR"
+  }, skipBtn, h(LangSwitch, {
+    lang,
+    setLang
+  })), document.body), ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
     className: "ride",
     ref: rideRef,
     "aria-hidden": "true"
