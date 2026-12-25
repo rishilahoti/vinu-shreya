@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vinamra &amp; Shreya's Wedding Ride</title>
+<meta name="theme-color" content="#fbf5e5">
+<title>Vinamra &amp; Shreya&#39;s Wedding Ride</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Laila:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one fixed screen. A cream watercolour map (the invite's own art) scrolls under a car on a winding path;
    each function card opens out of its pin. Single look, matching the printed invite, so colours are explicit. */
@@ -15,21 +16,22 @@
   --page:#fbf5e5;      /* cream baked into the PDF art */
   --paper:#fefaee;
   --ink:#3b3920;       /* olive ink */
+  --maroon:#8e1b3a;
   --ink-soft:#4c412d;
   --gold:#a6824f;
   --gold-light:#d9c49a;
   --gold-ink:#7f6032;  /* deeper gold for small text, so it holds up on phones */
   --sindoor:#6e4330;
   --shadow:rgba(78,66,30,.16);
-  --f-display:"Cinzel Decorative","Cinzel","Trajan Pro",Georgia,serif;
-  --f-text:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
-  --f-deva:"Noto Serif Devanagari","Tiro Devanagari Hindi","Mangal",serif;
+  --f-display:"Cinzel","Trajan Pro",Georgia,serif;
+  --f-text:"Lora",Georgia,"Times New Roman",serif;
+  --f-deva:"Laila","Tiro Devanagari Hindi","Mangal",serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
-  color-scheme:light;
+  color-scheme:only light; /* "only" stops Chrome's auto-dark from inverting the painted invite */
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-html{background:var(--page)}
+html{background:var(--page);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--page);color:var(--ink);font-family:var(--f-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden;-webkit-tap-highlight-color:transparent}
 #root{height:100%}
 p{margin:0}
@@ -42,13 +44,13 @@ button{font-family:var(--f-text)}
 .tint-layer{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
 .tint-morning{background:linear-gradient(180deg,rgba(255,236,205,.18),rgba(255,236,205,0) 60%)}
 .tint-afternoon{background:linear-gradient(180deg,rgba(242,196,120,.22),rgba(242,196,120,.08))}
-.tint-night{background:linear-gradient(180deg,rgba(62,52,118,.34),rgba(110,31,42,.16))}
+.tint-night{background:linear-gradient(180deg,rgba(46,60,114,.22),rgba(46,60,114,.07))}
 .tint-midday{background:linear-gradient(180deg,rgba(255,232,190,.14),rgba(255,232,190,.04))}
 
-.svgLabel{fill:var(--ink);font:700 14px var(--f-display)}
-.svgSub{fill:var(--gold-ink);font:italic 700 14px var(--f-text);font-variant-numeric:tabular-nums}
+.svgLabel{fill:var(--ink);font:700 13px var(--f-display)}
+.svgSub{fill:var(--gold-ink);font:italic 700 13px var(--f-text);font-variant-numeric:lining-nums}
 .svgVenue{fill:var(--ink);font:700 13px var(--f-display)}
-.pinNum{fill:var(--ink);font:700 13px var(--f-display)}
+.pinNum{fill:var(--ink);font:700 13px var(--f-text)}
 .pin{cursor:pointer;outline:none}
 .pin:focus-visible .plabel{stroke:var(--ink);stroke-width:2}
 .vig .flame,.cardArt .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
@@ -69,12 +71,12 @@ button{font-family:var(--f-text)}
   padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:linear-gradient(180deg,rgba(251,245,229,.96),rgba(251,245,229,.75) 65%,rgba(251,245,229,0));pointer-events:none}
-.mono{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
-.mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:18px}
+.mono{font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--ink)}
+.mono i{font-style:normal;color:var(--gold-ink);font-family:var(--f-text);font-weight:600;font-size:17px}
 .dots{display:flex;gap:6px}
 .hud.bare{background:none;justify-content:flex-end}
 .hudR{display:flex;align-items:center;gap:12px}
-.skip{pointer-events:auto;font-weight:700;font-size:16px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;
+.skip{pointer-events:auto;font-weight:700;font-size:15px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;
   transition:transform 160ms var(--ease-out)}
 .skip:active{transform:scale(.97)}
 .dots .d{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:background-color .25s ease,transform .35s var(--ease-out)}
@@ -82,26 +84,27 @@ button{font-family:var(--f-text)}
 .dots .d.cur{transform:scale(1.35)}
 
 /* shared type */
-.eyebrow{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.22em;padding-left:.22em;font-size:13.5px;line-height:1.3}
-.italic{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--ink-soft);font-size:19px;line-height:1.36}
+.eyebrow{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.22em;padding-left:.22em;font-size:13px;line-height:1.3}
+.italic{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--ink-soft);font-size:17px;line-height:1.36;text-wrap:balance}
 .name{font-family:var(--f-display);font-weight:400;color:var(--ink);line-height:1.12;text-wrap:balance;margin:0}
 .name.couple{font-weight:700;font-size:clamp(25px,7.6vw,30px)}
 .name.sm{font-weight:700;font-size:17px}
 .and{font-family:var(--f-text);font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;font-size:13px;font-weight:700;color:var(--gold-ink);margin:4px 0}
-button.primary{flex:1;font-weight:700;font-size:18px;color:#fffaf0;background:var(--ink);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
+button.primary{flex:1;font-weight:700;font-size:17px;color:#fffaf0;background:var(--maroon);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.ghost{font-weight:600;font-size:17px;color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
 button.primary,button.ghost,.rs-opt,.rs-step,.rs-all,.wa-btn,.rs-send,.mapbtn{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
 button.primary:active,button.ghost:active,.rs-opt:active,.rs-step:active,.rs-all:active,.wa-btn:active,.rs-send:active,.mapbtn:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){
-  button.primary:hover,.rs-send:hover{background:#2c2a17}
+  button.primary:hover,.rs-send:not([aria-disabled="true"]):hover{background:#7a1424}
   .pin:hover .plabel{stroke:var(--gold)}
 }
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* cover: Shri Ganesh, as card 1 of the invite */
 .cover{position:fixed;inset:0;z-index:20;background:var(--page);display:flex;align-items:center;justify-content:center;
-  padding:calc(env(safe-area-inset-top,0px) + 12px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(12px,env(safe-area-inset-left,0px))}
-.card{position:relative;display:block;width:min(100%,calc((100dvh - 24px) * .5625),460px);aspect-ratio:9/16;background:var(--page);
+  /* top/bottom leave room for the language switch (52px) and the sound button (62px), so they never sit on the art */
+  padding:calc(env(safe-area-inset-top,0px) + 60px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 68px) max(12px,env(safe-area-inset-left,0px))}
+.card{position:relative;display:block;width:min(100%,calc((100dvh - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),460px);aspect-ratio:9/16;background:var(--page);
   border-radius:3.2cqw;overflow:hidden;container-type:inline-size;border:0;padding:0;cursor:pointer;color:inherit;
   box-shadow:0 1px 2px var(--shadow),0 14px 34px -14px var(--shadow)}
 .card .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;animation:grow 2.4s cubic-bezier(.2,.7,.2,1) both}
@@ -123,20 +126,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .sheet{background:var(--paper) url(img/scroll-paper.png) repeat-y top left/100% auto;border-radius:22px 22px 0 0;border-top:1px solid var(--gold);
   box-shadow:0 -10px 30px -8px var(--shadow);display:flex;flex-direction:column;max-height:62vh;max-height:62dvh}
 .sheetScroll{overflow-y:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;
-  padding:18px max(22px,env(safe-area-inset-right,0px)) 10px max(22px,env(safe-area-inset-left,0px))}
+  padding:18px max(22px,env(safe-area-inset-right,0px)) 22px max(22px,env(safe-area-inset-left,0px));
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
 .sheet .logo{width:88px;height:auto;margin-bottom:4px;mix-blend-mode:multiply}
-.sheet .italic{font-size:18px;margin:4px 0}
-.datepill{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink);font-size:18px;border:1px solid var(--gold-light);border-radius:999px;padding:4px 14px;background:#fffaf0}
-.venue{font-weight:600;color:var(--ink);font-size:18px;line-height:1.35;margin-top:6px}
-.blessings{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--gold-light);width:100%;display:flex;flex-direction:column;align-items:center}
+.sheet .italic{font-size:17px;margin:4px 0}
+.datepill{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink);font-size:17px;border:1px solid var(--gold-light);border-radius:999px;padding:4px 14px;background:#fffaf0}
+.venue{font-weight:600;color:var(--ink);font-size:17px;line-height:1.35;margin-top:6px}
 .pair-gap{display:block;width:44px;border-top:1px solid var(--gold);opacity:.55;margin:12px auto}
 .sheetActions{display:flex;flex-direction:column;align-items:center;gap:6px;border-top:1px solid rgba(166,130,79,.25);
   padding:12px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(20px,env(safe-area-inset-left,0px))}
 .sheetActions .primary{width:100%}
 
 /* stop: the function card opens from its pin */
-.stopLayer{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;align-items:stretch;
-  background:radial-gradient(120% 80% at 50% 40%,#f7efdb 0%,#efe3c6 100%)}
+.stopLayer{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;align-items:stretch}
+.stopLayer::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#f7efdb 0%,#efe3c6 100%);transition:opacity 250ms ease} /* on ::before so it can fade when the card is closed (gradients can't transition) */
 .stopInner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;max-width:520px;height:100%;
   padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
 .fnWrap{width:min(100%,calc((100dvh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625),470px);flex:none}
@@ -147,9 +150,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 canvas.fx{width:100%;height:100%}
 .fx-back{z-index:0}
 .fx-front{z-index:2}
-.stopLayer.fx-fireworks{background:radial-gradient(120% 80% at 50% 30%,#27305a 0%,#141a33 60%,#0b0f22 100%)}
-.fx-fireworks .stopTag{color:#ecdcb4;text-shadow:0 0 6px #0b0f22,0 0 2px #0b0f22}
-.fx-fireworks button.primary{background:#ecdcb4;color:var(--ink)}
+.stopLayer.fx-fireworks::before{background:radial-gradient(120% 80% at 50% 22%,#2e3c72 0%,#1b2449 60%,#141a38 100%)} /* night navy, matching the Reception painting's sky */
+.fx-fireworks .stopTag{color:#f6e7c8;text-shadow:0 0 6px #1b2148,0 0 2px #1b2148}
+.fx-fireworks button.primary{background:#f3e3c3;color:#2a2550}
+.stopLayer.fx-fireworks:not(.shut):not(.shutting) button.ghost{background:transparent;color:#f6e7c8;border-color:rgba(246,231,200,.55)}
 .puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
   background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
   animation:puffIn 1.8s var(--ease-out) var(--d) forwards,drift var(--t) ease-in-out var(--d) infinite alternate}
@@ -166,12 +170,12 @@ canvas.fx{width:100%;height:100%}
   container-type:inline-size;box-shadow:0 1px 2px var(--shadow),0 18px 36px -14px rgba(78,66,30,.35);text-align:center}
 .fn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .fn .col{position:absolute;left:10%;width:80%;top:47%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
-.fn .fname{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:max(22px,9.4cqw);line-height:1.05;text-wrap:balance;margin:1cqw 0}
-.fn .fdate{font-family:var(--f-display);font-weight:700;color:var(--gold-ink);font-size:max(22px,9cqw);line-height:1}
+.fn .fname{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:max(20px,8cqw);line-height:1.05;text-wrap:balance;margin:1cqw 0}
+.fn .fdate{font-family:var(--f-display);font-weight:700;color:var(--gold-ink);font-size:max(20px,7.8cqw);line-height:1}
 .fn .fdate sup{font-size:.55em;vertical-align:.55em;margin-left:.05em}
-.fn .fday{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;font-size:max(11.5px,4.2cqw);margin-top:-1cqw}
-.fn .ftime{font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:max(15px,5.8cqw);line-height:1.15}
-.fn .fvenue{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--ink-soft);font-size:max(14.5px,5.4cqw);line-height:1.25;text-wrap:balance}
+.fn .fday{font-family:var(--f-text);font-weight:700;color:var(--gold-ink);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;font-size:max(11.5px,3.7cqw);margin-top:-1cqw}
+.fn .ftime{font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:max(15px,5cqw);line-height:1.15}
+.fn .fvenue{font-family:var(--f-text);font-style:italic;font-weight:600;color:var(--ink-soft);font-size:max(14px,4.6cqw);line-height:1.25;text-wrap:balance}
 .f2 .col{left:8%;width:84%;top:34%;transform:none}
 .f3{background:radial-gradient(130% 70% at 50% 0%,#2e3c72,#1b2449 60%,#141a38)}
 .fn.f3 .col{text-shadow:none}
@@ -179,16 +183,45 @@ canvas.fx{width:100%;height:100%}
 .f3 .fdate,.f3 .fday{color:#e3c46b}
 .f3 .ftime{color:#f3ead2}
 .f3 .fvenue{color:#d9cdb0}
-.f5 .fname{font-size:max(24px,11cqw)}
-.f5 .fday{font-size:max(12px,4.4cqw)}
+.f5 .fname{font-size:max(22px,9.4cqw)}
+.f5 .fday{font-size:max(12px,3.9cqw)}
 /* Varmaala & Phere: painted mandap image, text in its cream top */
 .f4{background:#fcefdf}
 .f4 .col{top:4.2%;transform:none;gap:1.5cqw}
-.f4 .fname{font-size:max(20px,8.4cqw);margin:.4cqw 0}
-.f4 .fdate{font-size:max(20px,8.4cqw)}
-.f4 .ftime{font-size:max(14px,5.2cqw)}
-.f4 .fvenue{font-size:max(14px,5cqw)}
+.f4 .fname{font-size:max(19px,7.2cqw);margin:.4cqw 0}
+.f4 .fdate{font-size:max(19px,7.2cqw)}
+.f4 .ftime{font-size:max(14px,4.5cqw)}
+.f4 .fvenue{font-size:max(13.5px,4.3cqw)}
 .fn .col{text-shadow:0 0 8px rgba(254,250,238,.9),0 0 2px rgba(254,250,238,.9)}
+/* Dec 11: the card's painted background fades and settles in once it has loaded */
+.fn img.fbg{opacity:0}
+.fn img.fbg.ld{animation:fbgIn 1.5s var(--ease-out) both}
+@keyframes fbgIn{from{opacity:0;transform:scale(1.07);filter:blur(3px)}35%{opacity:1;filter:none}to{opacity:1;transform:none;filter:none}}
+.fn:has(img.fbg:not(.ld)){background:linear-gradient(110deg,#f6ecd6 30%,#fbf5e5 50%,#f6ecd6 70%) 0 0/300% 100%;animation:fbgWait 1.4s linear infinite}
+@keyframes fbgWait{to{background-position:-300% 0}}
+@media (prefers-reduced-motion:reduce){.fn img.fbg.ld{animation:none;opacity:1}.fn:has(img.fbg:not(.ld)){animation:none}}
+/* v17 (Dec 11): every function card uses its own painted image as the background (their uploads); text sits in each image's open space */
+.f5,.f1,.f2,.f6{background:#fbf5e5}
+.fn.f3:has(img.fbg:not(.ld)){background:linear-gradient(110deg,#1b2449 30%,#2e3c72 50%,#1b2449 70%) 0 0/300% 100%}
+/* text centred in each painting's open space (measured from the images), so it does not leave a gap above the art */
+.f5 .col,.f1 .col,.f2 .col,.f3 .col,.f6 .col{transform:translateY(-50%);gap:1.6cqw}
+.f5 .col{top:28.7%}
+.f1 .col{top:45.8%}
+.f2 .col{left:8%;width:84%;top:34.2%}
+.f3 .col{top:24.1%}
+.f6 .col{left:19%;width:62%;top:43.4%;gap:1.2cqw}
+.f6 .fname{font-size:max(19px,7.4cqw)}
+.f6 .ftime{font-size:max(14px,4.5cqw)}
+.f6 .fvenue{font-size:max(13px,4.1cqw)}
+.fn.f3 .col{text-shadow:0 0 10px rgba(12,16,40,.85),0 1px 2px rgba(12,16,40,.9)}
+.f2 .fname,.f2 .ftime{color:#4a1f3a}
+.f2 .fdate,.f2 .fday{color:#7a1f3d}
+.f2 .fvenue{color:#5a3348}
+.f6 .fname,.f6 .ftime{color:#4a1f3a}
+.f6 .fdate,.f6 .fday{color:#7a1f3d}
+.f6 .fvenue{color:#4c3040}
+.f1 .fname{color:#7a1424}
+.f1 .fdate,.f1 .fday{color:#9a5a12}
 .fn img.feather{inset:auto;height:auto;object-fit:contain}
 .fn .cardArt{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cardArt text{font-family:var(--f-deva);font-weight:600}
@@ -198,7 +231,7 @@ canvas.fx{width:100%;height:100%}
 .fn img.feather.br{right:0;bottom:0;width:36%}
 
 /* finale */
-.finale{position:fixed;inset:0;z-index:8;overflow-y:auto;background:rgba(251,245,229,.97);-webkit-overflow-scrolling:touch}
+.finale{position:fixed;inset:0;z-index:8;overflow-y:auto;background:var(--page);-webkit-overflow-scrolling:touch}
 .finaleInner{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:18px;
   padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(16px,env(safe-area-inset-left,0px))}
 .panel{position:relative;overflow:hidden;text-align:center;background:var(--page);border-radius:14px;padding:64px 20px 24px;
@@ -210,59 +243,60 @@ canvas.fx{width:100%;height:100%}
 .venue-panel{padding-top:40px}
 .venue-panel>.eyebrow,.venue-panel>.vname,.venue-panel>.addr{padding-right:17%;padding-left:17%}
 .vname{font-weight:700;font-size:24px;margin-top:4px}
-.addr{font-weight:600;color:var(--ink-soft);font-size:19px;line-height:1.4}
-.mapbtn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--ink);border:1px solid var(--gold);border-radius:999px;
+.addr{font-weight:600;color:var(--ink-soft);font-size:17px;line-height:1.4}
+.mapbtn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:var(--ink);border:1px solid var(--gold);border-radius:999px;
   padding:8px 20px;background:#fff9ec;text-decoration:none;margin-top:6px}
 .cd{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .cd .unit{width:58px;padding:9px 0 7px;border:1px solid var(--gold-light);border-radius:10px;background:rgba(255,250,238,.9)}
-.cd .num{display:block;font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.cd .num{display:block;font-family:var(--f-text);font-weight:700;color:var(--ink);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
 .cd .lbl{display:block;margin-top:5px;font-weight:700;color:var(--gold-ink);font-size:13px;line-height:1}
-.cd-done{font-size:20px;margin-top:8px}
+.cd-done{font-size:24px;margin-top:8px}
 .list{list-style:none;margin:12px 0 0;padding:0;width:100%;border-top:1px solid var(--gold-light);text-align:left}
 .list li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--gold-light)}
 .list .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);justify-self:center;align-self:start;margin-top:6px}
 .list .ln{min-width:0}
-.list b{display:block;font-family:var(--f-display);font-weight:700;font-size:15.5px;color:var(--ink)}
-.list small{display:block;font-style:italic;font-weight:600;font-size:16.5px;color:var(--ink-soft)}
-.list .when{text-align:right;font-weight:700;font-size:16.5px;font-variant-numeric:lining-nums tabular-nums}
-.title{font-weight:700;font-size:25px;margin-top:4px}
+.list b{display:block;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--ink)}
+.list small{display:block;font-style:italic;font-weight:600;font-size:15px;color:var(--ink-soft)}
+.list .when{text-align:right;font-weight:700;font-size:15px;font-variant-numeric:lining-nums}
+.title{font-weight:700;font-size:24px;margin-top:4px}
 .rsvp{font-weight:700;font-size:40px;margin:4px 0 6px}
 .wish-form,.rs-form{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:8px}
-.wish-form input,.wish-form textarea,.rs-form input,.rs-form textarea{width:100%;font-family:var(--f-text);font-size:18px;font-weight:600;color:var(--ink);
+.wish-form input,.wish-form textarea,.rs-form input,.rs-form textarea{width:100%;font-family:var(--f-text);font-size:17px;font-weight:600;color:var(--ink);
   background:#fffbf2;border:1px solid var(--gold-light);border-radius:10px;padding:9px 12px;outline:none;-webkit-appearance:none;appearance:none}
 .wish-form textarea{height:84px;resize:none}
 .rs-form textarea{height:72px;resize:none}
 input::placeholder,textarea::placeholder{color:#8f7f60;font-style:italic;font-weight:500}
 input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,130,79,.15)}
 .wa-btns{display:flex;flex-direction:column;gap:9px;align-items:center}
-.wa-btn{display:inline-flex;justify-content:center;align-items:center;gap:.28em;width:100%;font-weight:700;font-size:18px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
+.wa-btn{display:inline-flex;justify-content:center;align-items:center;gap:.28em;width:100%;font-weight:700;font-size:17px;color:var(--ink);background:#f3ead6;border:1px solid var(--gold);
   border-radius:999px;padding:9px 18px;text-decoration:none}
-.wa-btn[aria-disabled="true"],.rs-send:disabled{opacity:.62;pointer-events:none}
-.wa-note,.rs-hint{text-align:center;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:16.5px}
+.wa-btn[aria-disabled="true"],.rs-send[aria-disabled="true"]{opacity:.62;cursor:default} /* still tappable: a tap shakes the line that says what is missing */
+.rs-send:disabled{pointer-events:none} /* sending: no hover, no pointer */
+.wa-note,.rs-hint{text-align:center;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:15px}
 .rs-form{padding:16px 14px;background:rgba(255,251,242,.94);border:1px solid var(--gold-light);border-radius:12px}
-.rs-q{display:block;font-weight:700;color:var(--ink);font-size:17.5px;margin:0 0 6px}
+.rs-q{display:block;font-weight:700;color:var(--ink);font-size:17px;margin:0 0 6px}
 .rs-seg,.rs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rs-opt{font-weight:700;font-size:17px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:10px;padding:10px 6px;cursor:pointer;line-height:1.2}
 .rs-opt[aria-pressed="true"],.rs-opt[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fffaf0}
 .rs-tile{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:9px 11px}
-.rs-tile b{display:block;font-size:17px}
-.rs-tile span{display:block;margin-top:auto;padding-top:3px;font-variant-numeric:lining-nums;font-weight:600;font-size:15.5px;opacity:.9}
+.rs-tile b{display:block;font-size:15px}
+.rs-tile span{display:block;margin-top:auto;padding-top:3px;font-variant-numeric:lining-nums;font-weight:600;font-size:13px;white-space:nowrap;opacity:.9}
 .rs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:6px}
 .rs-head .rs-q{margin:0}
 .rs-all{font-weight:700;font-size:15px;color:var(--ink);background:#f6eedb;border:1px solid var(--gold-light);border-radius:999px;padding:4px 12px;cursor:pointer}
 .rs-stepper{display:flex;align-items:center;gap:12px}
-.rs-step{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold-light);background:#f6eedb;color:var(--ink);font-size:22px;cursor:pointer;padding:0}
+.rs-step{width:42px;height:42px;border-radius:10px;border:1px solid var(--gold-light);background:#f6eedb;color:var(--ink);font-size:24px;cursor:pointer;padding:0}
 .rs-step:disabled{opacity:.4;cursor:default}
-.rs-count{min-width:84px;text-align:center;font-weight:700;font-size:18px}
-.rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:19px;color:#fffaf0;background:var(--ink);border-radius:10px;padding:12px}
-.rs-done{text-align:center;font-weight:700;font-size:18px;color:var(--ink);padding:10px 0}
+.rs-count{min-width:84px;text-align:center;font-weight:700;font-size:17px}
+.rs-send{display:flex;justify-content:center;width:100%;border:0;cursor:pointer;font-weight:700;font-size:17px;color:#fffaf0;background:var(--maroon);border-radius:10px;padding:12px}
+.rs-done{overflow-wrap:anywhere;text-align:center;font-weight:700;font-size:17px;color:var(--ink);padding:10px 0}
 .rs-hint a{color:var(--ink)}
 .contacts{margin-top:18px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
-.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
-.team{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
+.teams{display:flex;flex-wrap:wrap;gap:12px;width:100%} /* side by side while the numbers fit, stacked when they do not (large text) */
+.team{flex:1 1 0;min-width:min-content;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--gold-light)}
 .team-h{font-size:17px;color:var(--ink)}
 .contacts .row{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;color:var(--ink);font-size:17px;line-height:1.25;text-align:center}
-.contacts .tel{color:var(--gold-ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:lining-nums tabular-nums}
+.contacts .tel{color:var(--gold-ink);text-decoration:none;font-size:15px;white-space:nowrap;font-weight:600;border-bottom:1px solid var(--gold-light);font-variant-numeric:lining-nums}
 .endActions{display:flex;flex-direction:column;align-items:center;gap:8px}
 .endActions .primary{width:100%;max-width:360px}
 
@@ -296,8 +330,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .side{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap;font-style:normal;font-weight:700;font-size:.84em;line-height:1}
 .side svg{width:1.3em;height:1.3em;flex:none}
 .side.bride{color:#a3184f}
-.side.groom{color:#9a3d14}
-.list small{font-size:16px;line-height:1.3}
+.side.groom{color:#1b2f6b}
+.list small{font-size:15px;line-height:1.3}
 /* song: round speaker button, from the wedding guide */
 .music{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:999px;color:var(--ink);background:#fffaf0;
   border:1px solid var(--gold-light);box-shadow:0 8px 20px -10px rgba(40,36,15,.55);cursor:pointer;pointer-events:auto;flex:none}
@@ -312,27 +346,46 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 /* pre-wedding shoot, from the wedding guide */
 .photos-panel{padding-top:88px;padding-bottom:0}
 .panel .corner.tr.wide{width:min(40%,160px)}
-.prow{align-self:stretch;margin:8px -20px 0;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-  padding:4px 23% 8px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.prow::-webkit-scrollbar{display:none}
-.photo{flex:0 0 54%;aspect-ratio:3/4;scroll-snap-align:center;cursor:pointer;padding:0;font:inherit;border-radius:12px;overflow:hidden;border:0;background:none}
-.photo img,.pviewer .big img{display:block;width:100%;height:100%;object-fit:cover}
-.photo:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.ph-box{border:1.5px dashed var(--gold);background:rgba(255,252,242,.8);color:#6f5c3c;font-family:var(--f-text);font-style:italic;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.ph-box b{font-family:var(--f-display);font-weight:700;font-style:normal;color:var(--gold-ink);font-size:17px}
-.ph-box span{font-size:16.5px;font-weight:600;padding:0 10px}
-.ppager{display:flex;justify-content:center;gap:8px;margin-top:4px}
-.ppager i{width:7px;height:7px;border-radius:50%;background:var(--gold-light);transition:background .3s,transform .3s}
-.ppager i.on{background:var(--gold);transform:scale(1.3)}
-.phint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:16px}
+.panel .corner.tr.garland{top:10px;right:12px;width:30px;transform:scaleX(-1)}
+/* postcards (their pick, Dec 23): a loose pile, swiped one at a time */
+.pw-deck{align-self:stretch;margin:12px -20px 0;touch-action:pan-y pinch-zoom}
+.pw-card{position:absolute;left:50%;top:50%;background:#fffdf7;padding:9px 9px 0;border:0;border-radius:3px;cursor:grab;text-align:left;color:inherit;font:inherit;
+  box-shadow:0 0 0 1px rgba(120,96,50,.16),0 8px 20px -8px rgba(60,44,12,.42);will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pw-card.held{cursor:grabbing}
+.pw-card:focus-visible,.pw-nav button:focus-visible,.pw-reel:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pw-ph{display:block;width:100%;background:#e9dfc6}
+.pw-ph img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pw-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;padding:0 2px 0 4px}
+.pw-foot>*{transition:opacity .25s ease}
+.pw-card[aria-hidden="true"] .pw-foot>*{opacity:0}
+.pw-cap{font:italic 500 16px/1.25 var(--f-text);color:var(--ink-soft);min-width:0}
+.pw-stamp{flex:none;width:52px;height:40px;padding:4px;background:#f6e6d6;display:grid;place-items:center;
+  -webkit-mask:radial-gradient(circle 1.7px,#0000 96%,#000) -2.6px -2.6px/5.2px 5.2px,linear-gradient(#000 0 0) center/calc(100% - 5px) calc(100% - 5px) no-repeat;
+  mask:radial-gradient(circle 1.7px,#0000 96%,#000) -2.6px -2.6px/5.2px 5.2px,linear-gradient(#000 0 0) center/calc(100% - 5px) calc(100% - 5px) no-repeat}
+.pw-stamp img{width:40px;height:auto;display:block}
+.pw-nav{display:flex;align-items:center;gap:14px;margin-top:8px}
+.pw-nav button,.pviewer .pw-step{width:52px;height:44px;padding:0;border-radius:10px;border:1px solid var(--gold-light);background:#fffaf0;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--ease-out)}
+.pw-nav button:active,.pviewer .pw-step:active{transform:scale(.96)}
+.pw-nav svg,.pw-step svg{width:20px;height:20px}
+.pw-count{min-width:104px;font-weight:700;font-size:15px;font-variant-numeric:lining-nums}
+.pw-hint{margin:4px 0 0;font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15px;line-height:1.4;text-wrap:balance}
+.pw-hint b{color:var(--maroon)}
+@media (prefers-reduced-motion:reduce){.pw-foot>*,.pw-nav button,.pviewer .pw-step{transition:none}}
 .plotus{display:block;width:92%;height:auto;margin-top:6px}
 .pviewer{position:fixed;inset:0;z-index:60;background:rgba(43,39,20,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   display:flex;align-items:center;justify-content:center;animation:pvin .3s ease;
   padding:calc(env(safe-area-inset-top,0px) + 64px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
 @keyframes pvin{from{opacity:0}}
-.pviewer .big{width:min(100%,calc((100dvh - 110px) * .75),520px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--page)}
-.pviewer .big b{font-size:22px}
+.pw-reel{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.pw-reel::-webkit-scrollbar{display:none}
+.pw-reel div{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 68px) 14px calc(env(safe-area-inset-bottom,0px) + 68px)}
+.pw-reel img{display:block;max-width:100%;max-height:100%;border-radius:4px}
+.pviewer .pw-step{position:absolute;z-index:1;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+.pviewer .pw-step::after{content:"";position:absolute;inset:-16px} /* a near miss still turns the photo; on the reel behind it would close the viewer */
+.pviewer .pw-step.pv{left:max(16px,env(safe-area-inset-left,0px))}
+.pviewer .pw-step.nx{right:max(16px,env(safe-area-inset-right,0px))}
+.pw-of{position:absolute;left:80px;right:80px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);height:44px;display:grid;place-items:center;color:#fff9ec;font-weight:600;font-size:15px}
 .pviewer .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;
   border:1px solid rgba(255,250,236,.6);background:rgba(255,250,236,.12);color:#fff9ec;font:300 28px/1 var(--f-text);cursor:pointer}
 .pviewer .close:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
@@ -342,11 +395,12 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .reach-panel{padding:30px 20px 24px}
 .rmap{align-self:stretch;margin:6px -20px 0}
 .rmap svg{display:block;width:100%;height:auto}
-.rmap .svgTitle{fill:var(--ink);font:700 12.5px var(--f-display)}
-.rmap .svgSub{fill:var(--gold-ink);font:italic 700 14px var(--f-text)}
-.rmap .svgNote{fill:var(--ink-soft);font:italic 600 13.5px var(--f-text)}
-.rmap .svgPlace{fill:var(--ink-soft);font:700 11px var(--f-display);letter-spacing:.04em}
-.rmap .svgNum{fill:var(--ink);font:700 11.5px var(--f-display)}
+.rmap .svgTitle{fill:var(--ink);font:700 14px var(--f-display)}
+.rmap .svgSub{fill:var(--gold-ink);font:italic 700 15px var(--f-text)}
+.rmap .svgNote{fill:var(--ink-soft);font:italic 600 15px var(--f-text)}
+.rmap .svgPlace{fill:var(--ink-soft);font:700 13px var(--f-display);letter-spacing:.04em}
+html[lang="hi"] .rmap .svgPlace{letter-spacing:0}
+.rmap .svgNum{fill:var(--ink);font:700 13px var(--f-text)}
 .rmap .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
 .rmap .rmtw{animation:rmtw .5s steps(2) infinite}
 @keyframes rmtw{to{opacity:.2}}
@@ -354,29 +408,30 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 @keyframes rmpulse{from{transform:scale(.7);opacity:.9}to{transform:scale(2);opacity:0}}
 .rmap .rmbubble{opacity:0;transform:scale(.86);transform-box:fill-box;transform-origin:100% 60%;transition:opacity 260ms ease,transform 320ms var(--ease-out)}
 .rmap .rmbubble.on{opacity:1;transform:none}
-.reach-panel h3{margin:10px 0 0;font-family:var(--f-display);font-weight:700;font-size:19px;color:var(--ink)}
+.reach-panel h3{margin:10px 0 0;font-family:var(--f-display);font-weight:700;font-size:17px;color:var(--ink)}
 .rsteps{list-style:none;margin:4px 0 0;padding:0;width:100%;text-align:left;display:flex;flex-direction:column}
 .rsteps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--gold-light)}
 .rsteps li:first-child{border-top:0;padding-top:4px}
-.rsteps .n{width:28px;height:28px;border-radius:50%;border:1.4px solid var(--gold);background:#fffaf0;display:grid;place-items:center;font:700 13px var(--f-display);color:var(--ink);margin-top:1px}
-.rsteps .t{min-width:0;font-weight:600;font-size:18px;line-height:1.32;color:var(--ink);text-wrap:pretty}
+.rsteps .n{width:28px;height:28px;border-radius:50%;border:1.4px solid var(--gold);background:#fffaf0;display:grid;place-items:center;font:700 13px var(--f-text);color:var(--ink);margin-top:1px}
+.rsteps .t{min-width:0;font-weight:600;font-size:17px;line-height:1.32;color:var(--ink);text-wrap:pretty}
 .rsteps .t b{font-weight:700}
-.rsteps .t small{display:block;font-style:italic;font-weight:600;font-size:16px;color:var(--gold-ink);margin-top:2px}
-.reach-panel .fine{font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15.5px;line-height:1.35;text-wrap:balance;margin-top:2px}
+.rsteps .t small{display:block;font-style:italic;font-weight:600;font-size:15px;color:var(--gold-ink);margin-top:2px}
+.reach-panel .fine{font-style:italic;font-weight:600;color:var(--gold-ink);font-size:15px;line-height:1.35;text-wrap:balance;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.rmap .flame,.rmap .rmtw,.rmap .rmpulse{animation:none!important}.rmap .rmbubble{transition:none}}
 /* venue card: the Maps button with its "tap here to open" pointer */
-.mapcta{display:flex;flex-direction:column;align-items:center;margin-top:6px}
-.mapcta .mapbtn{margin-top:0;min-height:48px;padding:10px 24px;color:#fffaf0;background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 0 rgba(142,27,58,.35);animation:mapGlow 2.4s ease-out infinite}
+.mapcta{display:flex;flex-direction:column;align-items:center;margin-top:6px;isolation:isolate} /* keeps the glow ring above the panel's background */
+.mapcta .mapbtn{margin-top:0;min-height:48px;padding:10px 24px;color:#fffaf0;background:var(--maroon);border-color:var(--maroon);position:relative}
+.mapcta .mapbtn::after{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:rgba(142,27,58,.35);pointer-events:none;animation:mapGlow 2.4s ease-out infinite}
 .mapcta .mapbtn svg{width:20px;height:20px;flex:none}
-@media (hover:hover) and (pointer:fine){.mapcta .mapbtn:hover{background:#2c2a17}}
-@keyframes mapGlow{0%{box-shadow:0 0 0 0 rgba(142,27,58,.35)}70%,100%{box-shadow:0 0 0 12px rgba(142,27,58,0)}}
-.tapnote{display:flex;align-items:flex-start;gap:2px;margin:4px 0 0 64px;color:#8e1b3a;font-style:italic;font-weight:700;font-size:17px;line-height:1;animation:tapBob 1.2s ease-in-out infinite}
-.tapnote svg{width:34px;height:26px;flex:none;margin-top:-2px}
-.tapnote span{padding-top:14px}
-@keyframes tapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (hover:hover) and (pointer:fine){.mapcta .mapbtn:hover{background:#7a1424}.mapcta .mapbtn:hover::after{animation:none;opacity:0}} /* a pressed button is its own stacking context, which would put the ring over its face */
+@keyframes mapGlow{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(1.09,1.5);opacity:0}}
+.tapnote{display:flex;align-items:flex-start;gap:6px;margin:-12px 0 0;position:relative;pointer-events:none;color:#8e1b3a;font-style:italic;font-weight:700;font-size:17px;line-height:1}
+.tapnote svg{width:34px;height:34px;flex:none;fill:#fffaf0;stroke:#8e1b3a;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;transform-origin:40% 10%;animation:tapBob 1.5s ease-in-out infinite} /* the same tapping hand as on Hop in */
+.tapnote span{padding-top:19px}
+@keyframes tapBob{0%,100%{transform:translateY(5px)}42%{transform:translateY(-1px)}50%{transform:translateY(-1px) scale(.88)}60%{transform:none}}
 .days-panel{padding-top:28px}
 .reach-panel>.italic{text-wrap:balance}
-@media (prefers-reduced-motion:reduce){.tapnote,.mapcta .mapbtn{animation:none}}
+@media (prefers-reduced-motion:reduce){.tapnote svg{animation:none}.mapcta .mapbtn::after{animation:none;opacity:0}}
 
 /* v11: scroll-up cue, Ganesh behind his board, firework pops; v12: the cover cue sits just under the idol */
 .c1 .tapcue{top:62.2%;bottom:auto}
@@ -384,7 +439,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
 .c1 .shloka{top:13.7%}
 .scrollcue{position:sticky;bottom:-10px;margin:auto -22px -10px;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:0;
   padding:22px 0 10px;border:0;background:linear-gradient(to bottom,rgba(254,250,238,0),#fefaee 42%);cursor:pointer;
-  font-family:var(--f-text);font-weight:700;font-size:15.5px;letter-spacing:.03em;color:#8e1b3a;transition:opacity .35s;z-index:1}
+  font-family:var(--f-text);font-weight:700;font-size:15px;letter-spacing:.03em;color:#8e1b3a;transition:opacity .35s;z-index:1}
 .scrollcue svg{width:24px;height:24px;animation:cueUp 1.4s ease-in-out infinite}
 .scrollcue.gone{opacity:0;pointer-events:none}
 @keyframes cueUp{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
@@ -400,25 +455,27 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(16
   color:var(--ink);background:#fffaf0;border:1px solid var(--gold);box-shadow:0 6px 16px -6px rgba(40,36,15,.5);transition:transform 160ms var(--ease-out)}
 .cardX svg{width:20px;height:20px}
 .cardX:active{transform:scale(.94)}
-.stopLayer.shut{background:none!important;pointer-events:none}
+.stopLayer.shut{pointer-events:none}
 .stopLayer.shut .fx,.stopLayer.shut .fnWrap,.stopLayer.shut .stopTag{display:none}
 .stopLayer.shut .stopInner{justify-content:flex-end}
 .stopLayer.shut .actions{pointer-events:auto}
-.stopLayer.shut.fx-fireworks button.primary{background:var(--ink);color:#fffaf0}
-.shutHint{margin:0;pointer-events:none;font-style:italic;font-weight:700;font-size:16.5px;color:var(--ink);background:rgba(254,250,238,.92);
+.stopLayer.shut.fx-fireworks button.primary{background:var(--maroon);color:#fffaf0}
+.shutHint{margin:0;pointer-events:none;font-style:italic;font-weight:700;font-size:15px;color:var(--ink);background:rgba(254,250,238,.92);
   border:1px solid var(--gold-light);border-radius:999px;padding:5px 14px;text-align:center}
 
 /* v13: Hindi / English switcher, add-to-calendar on the date pill, scroll-for-more on How to reach */
-:root{--f-display:"Cinzel Decorative","Cinzel","Noto Serif Devanagari","Trajan Pro",Georgia,serif;
-  --f-text:"Cormorant Garamond","Cormorant","Noto Serif Devanagari",Garamond,"Times New Roman",serif}
+:root{--f-display:"Cinzel","Laila","Trajan Pro",Georgia,serif;
+  --f-text:"Lora","Laila",Georgia,"Times New Roman",serif}
 .lang{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:#fffaf0;
   border:1px solid var(--gold-light);box-shadow:0 4px 12px -6px rgba(40,36,15,.35);flex:none}
 .lang button{border:0;margin:0;background:none;border-radius:999px;height:32px;min-width:36px;padding:0 9px;cursor:pointer;
-  font:700 14px/1 var(--f-text);letter-spacing:.04em;color:var(--ink);transition:background-color .2s ease,color .2s ease}
-.lang button.hi{font-family:var(--f-deva);font-size:14px;letter-spacing:0;line-height:1;padding-top:4px}
+  font:700 13px/1 var(--f-text);letter-spacing:.04em;color:var(--ink);transition:background-color .2s ease,color .2s ease}
+.lang button.hi{flex-grow:1;font-family:var(--f-deva);font-size:14px;letter-spacing:0;line-height:1;padding-top:4px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fffaf0}
 .lang button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-.lang.float{position:fixed;z-index:31;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px))}
+.topR{position:fixed;z-index:46;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px} /* above .ride, so Skip also works while the first ride plays */
+.topR .lang{transition:opacity .35s,visibility .35s}
+body:has(.ride.on) .topR .lang{opacity:0;visibility:hidden}
 @media (max-width:520px){
   .hud:not(.bare) .dots{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 62px)}
   .hudR{gap:8px}
@@ -429,9 +486,9 @@ html[lang="hi"] .eyebrow,html[lang="hi"] .and,html[lang="hi"] .fn .fday{letter-s
 html[lang="hi"] #root *{font-style:normal}
 html[lang="hi"] .name{line-height:1.32}
 html[lang="hi"] .fn .fname{line-height:1.25}
-html[lang="hi"] .fn .fdate{font-family:var(--f-deva);font-weight:600}
-html[lang="hi"] .cd .lbl{font-size:12px}
-html[lang="hi"] *{font-feature-settings:"lnum"!important} /* Cormorant's old-style 1 reads as a danda (।) beside Devanagari; forced because font: shorthands reset it */
+html[lang="hi"] .fn .fdate{font-family:"Lora",var(--f-deva);font-weight:600} /* Laila's 1 is a bare stroke that reads as l */
+html[lang="hi"] .eyebrow,html[lang="hi"] .sheet .and,html[lang="hi"] .calhint{font-size:15px}
+html[lang="hi"] *{font-feature-settings:"lnum"!important} /* an old-style 1 reads as a danda (।) beside Devanagari; forced because font: shorthands reset it */
 .shutHint{text-wrap:balance}
 .calwrap{display:flex;flex-direction:column;align-items:center;width:100%}
 button.datepill{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--f-text);line-height:1.3;min-height:40px;
@@ -440,13 +497,13 @@ button.datepill:active{transform:scale(.97)}
 button.datepill svg{width:18px;height:18px;flex:none;color:var(--gold-ink)}
 button.datepill[aria-expanded="true"]{background:var(--ink);color:#fffaf0;border-color:var(--ink)}
 button.datepill[aria-expanded="true"] svg{color:#e3c46b}
-.calhint{font-style:italic;font-weight:700;font-size:14.5px;color:#8e1b3a;margin-top:3px}
+.calhint{font-style:italic;font-weight:700;font-size:13px;color:#8e1b3a;margin-top:3px}
 .calmenu{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px;width:min(100%,290px);border:1px solid var(--gold-light);border-radius:14px;
   background:#fffaf0;box-shadow:0 8px 22px -12px var(--shadow);animation:pvin .2s ease}
 .calmenu a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold-light);
   background:var(--page);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}
 .calmenu a:active{transform:scale(.98)}
-.calmenu small{font-style:italic;font-weight:600;font-size:14px;color:var(--gold-ink);line-height:1.3}
+.calmenu small{font-style:italic;font-weight:600;font-size:13px;color:var(--gold-ink);line-height:1.3}
 html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 .reach-panel{overflow:clip}
 .reach-panel .scrollcue{margin:6px -20px -24px;bottom:0;padding:24px 0 12px;background:linear-gradient(to bottom,rgba(251,245,229,0),var(--page) 45%)}
@@ -457,7 +514,7 @@ html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 .lang .globe{width:19px;height:19px;flex:none;color:var(--gold-ink);margin-right:3px}
 .lang button{height:34px;min-width:0;padding:0 13px;font:700 15px/1 var(--f-text);letter-spacing:.01em;color:var(--ink)}
 .lang button.hi{font:600 14.5px/1 var(--f-deva);padding:2px 12px 0}
-.lang button[aria-pressed="true"]{background:linear-gradient(180deg,#c3a061,#a6824f);color:#fffdf6;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.lang button[aria-pressed="true"]{background:linear-gradient(180deg,#8f6d3b,var(--gold-ink));color:#fffdf6;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 @media (max-width:520px){
   /* the bigger pill takes its own row under the names, at the right, across from the progress dots */
   .hud:not(.bare) .mono,.hud:not(.bare) .dots{display:none}
@@ -471,11 +528,11 @@ html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 /* v14: closing section */
 .closing{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:6px}
 .closing .orn{display:block;width:100%;max-width:420px;height:auto}
-.closing-msg{font-weight:600;font-size:19.5px;line-height:1.42;color:var(--ink);text-wrap:balance;padding:0 6px}
-.closing-from{font-style:italic;font-weight:700;font-size:18px;color:var(--gold-ink);text-wrap:balance}
+.closing-msg{font-weight:600;font-size:17px;line-height:1.42;color:var(--ink);text-wrap:balance;padding:0 6px}
+.closing-from{font-style:italic;font-weight:700;font-size:17px;color:var(--gold-ink);text-wrap:balance}
 .closing-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;width:100%}
 .cbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:999px;cursor:pointer;
-  font:700 16.5px/1.15 var(--f-text);color:var(--ink);background:#fffdf7;border:1px solid var(--gold-light);text-decoration:none;
+  font:700 15px/1.15 var(--f-text);color:var(--ink);background:#fffdf7;border:1px solid var(--gold-light);text-decoration:none;
   box-shadow:0 6px 16px -12px rgba(78,66,30,.5);transition:transform 160ms var(--ease-out),background-color 160ms ease}
 .cbtn svg{width:19px;height:19px;flex:none}
 .cbtn:active{transform:scale(.97)}
@@ -485,27 +542,120 @@ html[lang="hi"] .calhint,html[lang="hi"] .calmenu small{font-style:normal}
 @media (hover:hover) and (pointer:fine){.cbtn:hover{background:#fbf3df}}
 @media (max-width:420px){.cbtn.wa,.cbtn:not(.wa):not(.gold){flex:1 1 100%}.cbtn.gold{flex:1 1 100%}}
 .closing-foot{width:100%;margin-top:16px;padding-top:14px;border-top:1px solid var(--gold-light);display:flex;flex-direction:column;align-items:center;gap:8px}
-.cf-where{font-weight:600;font-size:15.5px;line-height:1.4;color:var(--ink-soft);text-wrap:balance;padding:0 8px}
+.cf-where{font-weight:600;font-size:15px;line-height:1.4;color:var(--ink-soft);text-wrap:balance;padding:0 8px}
 .cf-where svg{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:5px;color:var(--gold-ink)}
-.cf-when{margin-top:-6px;font-weight:700;font-size:15.5px;color:var(--ink-soft);font-variant-numeric:lining-nums}
-.cf-love{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16.5px;color:var(--gold-ink)}
+.cf-when{margin-top:-6px;font-weight:700;font-size:15px;color:var(--ink-soft);font-variant-numeric:lining-nums}
+.cf-love{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--gold-ink)}
 .cf-love svg{width:17px;height:17px;flex:none}
-html[lang="hi"] .closing-msg{font-size:17.5px;line-height:1.6}
+html[lang="hi"] .closing-msg{font-size:17px;line-height:1.6}
+/* Dec 21: journey ticket ending */
+.tk-closing{gap:0;margin-top:4px}
+.tk-closing .orn{margin-bottom:2px}
+.tk-closing .eyebrow{margin:0}
+.tk-msg{margin:8px -8px 20px;width:calc(100% + 16px);font:italic 500 clamp(13px,3.95vw,16px)/1.45 var(--f-text);color:var(--ink-soft);text-wrap:balance} /* two lines from 320 px up (their ask, Dec 21) */
+html[lang="hi"] .tk-msg{font:500 clamp(13px,3.95vw,16px)/1.7 var(--f-deva)}
+.tk{position:relative;width:100%;text-align:left;background:var(--paper);border:1px solid var(--gold-light);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 1px 2px rgba(78,66,30,.16),0 14px 34px -14px rgba(78,66,30,.16)}
+.tk-band{position:absolute;left:0;right:0;top:0;height:5px;border-radius:14px 14px 0 0;background:var(--maroon)}
+.tk::before{content:"";position:absolute;inset:10px 6px 0;border:1px solid rgba(166,130,79,.45);border-bottom:0;border-radius:10px 10px 0 0;pointer-events:none}
+.tk-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 16px;padding:20px 0 11px;border-bottom:1px solid var(--gold-light)}
+.tk-eb{font:700 12px/1.3 var(--f-text);color:var(--gold-ink);text-transform:uppercase;letter-spacing:.2em}
+.tk-eb b{color:var(--maroon)}
+html[lang="hi"] .tk-eb{font:600 14px/1.3 var(--f-deva);letter-spacing:.02em;text-transform:none}
+.tk-sh{font:600 15px/1 var(--f-deva);color:var(--maroon);padding-top:3px;white-space:nowrap}
+.tk-k{display:block;font:700 11.5px/1 var(--f-text);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:6px}
+html[lang="hi"] .tk-k{font:600 13px/1 var(--f-deva);letter-spacing:0;text-transform:none}
+.tk-route{padding:14px 16px 10px;border-bottom:1px solid var(--gold-light)}
+.tk-ends{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tk-ends .tk-to{text-align:right}
+.tk-route .tk-v{display:block;font:700 18px/1.15 var(--f-display);color:var(--ink)}
+html[lang="hi"] .tk-route .tk-v{font:600 17px/1.3 var(--f-deva)}
+.tk-path{position:relative;height:46px;margin-top:6px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tk-path::after{content:"";position:absolute;left:8px;right:8px;bottom:7px;border-bottom:2px dotted var(--gold)}
+.tk-end{position:absolute;bottom:4px;width:8px;height:8px;background:var(--maroon);transform:rotate(45deg);z-index:1}
+.tk-end.a{left:12px}.tk-end.b{right:12px}
+.tk-path svg{position:absolute;left:0;bottom:7px;width:64px;height:auto;overflow:visible;will-change:transform;z-index:2}
+.tk-who{padding:13px 16px 12px;border-bottom:1px solid var(--gold-light)}
+.tk-names{display:flex;flex-wrap:wrap;align-items:baseline;margin:0;font:700 25px/1.1 var(--f-display);color:var(--maroon);letter-spacing:.01em}
+.tk-names i{font:italic 500 21px var(--f-text);color:var(--gold-ink);margin:0 .18em}
+.tk-tag{margin:6px 0 0;font:italic 600 17px/1.2 var(--f-text);color:var(--gold-ink)}
+html[lang="hi"] .tk-names{font:600 24px/1.3 var(--f-deva)}
+html[lang="hi"] .tk-names i{font:500 19px var(--f-deva)}
+.tk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tk-grid>div{padding:12px 16px 14px}
+.tk-grid>div:nth-child(odd){border-right:1px solid var(--gold-light)}
+.tk-grid>div:nth-child(-n+2){border-bottom:1px solid var(--gold-light)}
+.tk-grid .tk-v{display:block;font:700 15.5px/1.3 var(--f-text);color:var(--ink);font-variant-numeric:lining-nums}
+html[lang="hi"] .tk-grid .tk-v{font:600 15px/1.45 var(--f-deva)}
+.tk-stampc{display:flex;align-items:center;justify-content:center}
+.tk-stamp{transform:rotate(-8deg);padding:6px 10px 5px;border:2px solid rgba(142,27,58,.72);border-radius:3px;color:rgba(142,27,58,.82);font:700 12.5px/1.15 var(--f-display);letter-spacing:.16em;text-align:center;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -1.5 0 0 0 1.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -1.5 0 0 0 1.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.tk-stamp small{display:block;font:700 10px/1.2 var(--f-text);letter-spacing:.12em;margin-top:2px}
+.tk-grid>.tk-stampc{padding:10px 8px}.tk-stamp{white-space:nowrap;letter-spacing:.12em}.tk-stamp small{white-space:normal;letter-spacing:.05em;text-wrap:balance} /* "WITH LOVE" on one line; "Rathi & Ladha Family" wraps only on the narrowest phones */
+html[lang="hi"] .tk-stamp{font:700 14px/1.2 var(--f-deva);letter-spacing:0}
+html[lang="hi"] .tk-stamp small{font:600 11px/1.3 var(--f-deva);letter-spacing:0}
+.tk-notch{position:absolute;bottom:-10px;width:20px;height:20px;border-radius:50%;background:var(--page);z-index:2;box-shadow:inset 0 0 0 1px var(--gold-light)}
+.tk-notch.l{left:-10px}.tk-notch.r{right:-10px}
+.tk-stub{position:relative;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:16px 14px 14px;background:#f3ead6;border:1px solid var(--gold-light);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 14px 34px -14px rgba(78,66,30,.16)}
+.tk-stub::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:2px;background:radial-gradient(circle,var(--gold) 1.1px,transparent 1.5px) 0 0/8px 2px repeat-x}
+.tk-sb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:7px 6px;border-radius:10px;cursor:pointer;text-decoration:none;
+  font:700 14px/1.15 var(--f-text);color:var(--ink);background:#fffaf0;border:1px solid var(--gold-light);transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.tk-sb svg{width:19px;height:19px;flex:none}
+.tk-sb:active{transform:scale(.97)}
+.tk-sb.primary{background:var(--maroon);border-color:var(--maroon);color:#fffaf0}
+.tk-sb.done{color:#2f6b45;border-color:#a9c7b1}
+@media (hover:hover) and (pointer:fine){.tk-sb:hover{background:#fbf3df}.tk-sb.primary:hover{background:#7a1f3d}}
+html[lang="hi"] .tk-sb{font:600 14.5px/1.2 var(--f-deva)}
+.tk-peony{display:block;width:calc(100% + 32px);max-width:none;margin:10px -16px -18px;height:auto;transform:scaleY(-1);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.tk-sb{transition:none}}
 /* v15: calmer chrome */
-.hud{background:linear-gradient(180deg,rgba(251,245,229,.92),rgba(251,245,229,.6) 70%,rgba(251,245,229,0))}
+.hud{background:none}
+.hud::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(251,245,229,.92),rgba(251,245,229,.6) 70%,rgba(251,245,229,0));transition:opacity 250ms ease} /* on ::before so it can fade as a card opens or leaves */
+.hud.bare::before{opacity:0}
 .hud .music.inhud,.skip{height:38px;min-height:38px}
 .hud .music.inhud{width:38px}
-.skip{padding:0 14px;font-size:15.5px}
+.skip{padding:0 14px;font-size:15px}
 .lang{height:38px;padding:2px 2px 2px 8px}
 .lang .globe{width:16px;height:16px;margin-right:2px}
-.lang button{height:32px;padding:0 11px;font-size:14px}
-.lang button.hi{font-size:13.5px;padding:2px 10px 0}
+.lang button{height:32px;padding:0 11px;font-size:13px}
+.lang button.hi{font-size:13px;padding:2px 10px 0}
 .finaleTop{display:flex;justify-content:flex-end;margin-bottom:-6px}
 .sheetActions{gap:4px;padding-top:6px}
 .sheetActions .scrollcue{position:static;margin:0;padding:0;background:none;flex-direction:row;gap:5px;align-self:center;
-  font-size:14.5px;letter-spacing:.02em;min-height:24px}
+  font-size:13px;letter-spacing:.02em;min-height:24px}
 .sheetActions .scrollcue svg{width:18px;height:18px}
 .sheetActions .scrollcue.gone{opacity:0}
+/* ride: the logo with the car driving a dotted path, ~2 s between the cover and the welcome sheet,
+   Drive to the venue and the venue page, and Replay and the first celebration (from the cover preview's end page, Dec 9) */
+.ride{position:fixed;inset:0;z-index:45;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;
+  background:radial-gradient(120% 70% at 50% 40%,#fffaf0,var(--page))}
+.ride.on{pointer-events:auto}
+.ride .ridebg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+.ride .logo-hl{position:relative;display:grid;place-items:center;margin-top:-9vh}
+.ride .logo-hl img{width:min(40vw,26vh,300px);height:auto;mix-blend-mode:multiply;animation:hlLogo 2.4s ease-in-out infinite}
+@keyframes hlLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.ride .logo-hl img{animation:none}}
+/* Dec 12: the blessings moved from the welcome sheet onto the first ride (the cover tap) only: logo, then the two couples, the car's road low on the screen */
+.ride .ride-mid{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+.ride .bless-box{display:none}
+.ride.bless .ride-mid{margin-top:-17vh;margin-top:-17dvh}
+.ride.bless .logo-hl{margin-top:0}
+.ride.bless .logo-hl img{width:min(30vw,15vh,190px)}
+.ride.bless .bless-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1em;margin-top:clamp(6px,1.6vh,18px);
+  width:100%;padding:0 max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));max-width:640px;--bs:clamp(15px,min(4.3vw,2.6vh),23px)}
+/* Dec 23, their pick "Side by side": one family on each side of a gold hairline; titles and "and" step back so the names lead */
+.bless-box .bl-h{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--maroon);font-size:calc(var(--bs) * 1.55);line-height:1.25;margin:0 0 .8em}
+.bless-box .bl-two{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);width:100%;max-width:470px}
+.bless-box .bl-ln{background:linear-gradient(180deg,transparent,var(--gold) 14%,var(--gold) 86%,transparent)}
+.bless-box .bl-n{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:var(--bs);line-height:1.28;margin:0}
+.bless-box .bl-n span{display:block;white-space:nowrap}
+.bless-box .bl-n .bl-t{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--gold-ink);font-size:.86em;margin-bottom:.1em}
+.bless-box .bl-a{font-family:var(--f-text);font-style:italic;font-weight:500;color:var(--gold-ink);font-size:calc(var(--bs) * .92);line-height:1.2;margin:.5em 0 .45em}
+html[lang="hi"] .bless-box *{font-family:var(--f-deva);font-style:normal}
+html[lang="hi"] .bless-box .bl-h{font-weight:600;font-size:calc(var(--bs) * 1.7);margin-bottom:.6em}
+html[lang="hi"] .bless-box .bl-n{font-size:calc(var(--bs) * 1.16);line-height:1.34}
+html[lang="hi"] .bless-box .bl-n .bl-t{font-family:var(--f-deva);font-style:normal;font-size:.9em}
+@media (max-height:440px){.bless-box .bl-n span:not(.bl-t){display:inline}.bless-box .bl-h{margin-bottom:.35em!important}.bless-box .bl-a{margin:.15em 0}} /* a phone held sideways: each name on one line, to stay clear of the car */
 /* v16: two routes on the How to reach map, one colour each */
 .reach-panel .ri{--c:#8e1b3a}
 .reach-panel .rm{--c:#1d6b73}
@@ -514,6 +664,95 @@ html[lang="hi"] .closing-msg{font-size:17.5px;line-height:1.6}
 .reach-panel .routeh .sw{flex:none;width:30px;border-top:3.4px dotted var(--c)}
 .reach-panel .rsteps.ri .n,.reach-panel .rsteps.rm .n{border-color:var(--c);color:var(--c)}
 html[lang="hi"] .reach-panel .routeh{font:600 16px/1.4 var(--f-deva)}
+
+/* Dec 17: the cover is now option 2 of the cover preview, "Straight to the gate" (their ask: "move the option 2 over to the invite").
+   Their Ganesh page holds 5 s and turns by itself like a paper page onto their gate picture; Hop in drives the car up the road
+   and through the gate, and the logo page (with their side-view car) follows as before. Dec 18: it uses the page's own fonts (Cinzel, Lora, Laila) so the whole invite has one set. */
+.c2cover{cursor:default;isolation:isolate}
+/* full screen on phones: the 9:16 scene sits at the bottom and the plain sky above it fills whatever height is left */
+.cover:has(.c2cover){padding:0}
+.card.c2cover{width:100%;width:min(100%,calc(100vh * .5625));width:min(100%,calc(100dvh * .5625));height:100%;aspect-ratio:auto;border-radius:0;background:#fff6e5}
+.c2cover .s2stage{position:absolute;left:0;right:0;bottom:0;height:177.78cqw}
+.c2cover svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+/* the language switch and the sound button sit over the scene; on wide screens they move in to the edges of the centred frame */
+body:has(.c2cover) .topR{right:calc(max(0px,(100vw - 100dvh * .5625) / 2) + max(14px,env(safe-area-inset-right,0px)))}
+body:has(.c2cover) .music.float{right:calc(max(0px,(100vw - 100dvh * .5625) / 2) + max(14px,env(safe-area-inset-right,0px)))}
+.c2cover .s-kicker{font:700 15px var(--f-text);fill:var(--gold-ink);letter-spacing:.32em;text-transform:uppercase}
+.c2cover .s-head{font:italic 600 31px var(--f-text);fill:var(--maroon)}
+.c2cover .s-rule{stroke:var(--gold);stroke-width:1.1;fill:none}
+.c2cover .s-gem{fill:var(--gold)}
+.c2cover .s-name{font:700 25px var(--f-display);fill:#8e1b3a}
+.c2cover .s-amp{font:italic 600 26px var(--f-text);fill:var(--gold-ink)}
+/* wedding date under the names: lining figures so the digits stand as tall as the capitals */
+.c2cover .s-wdate{font:700 16px var(--f-text);fill:var(--ink);letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.c2cover .s-tag{font:italic 600 17px var(--f-text);fill:var(--gold-ink)}
+html[lang="hi"] .c2cover .s-kicker{font:600 17px var(--f-deva);letter-spacing:0} /* Hindi in SVG text takes no letter-spacing: Safari then draws each vowel sign apart */
+html[lang="hi"] .c2cover .s-head{font:700 30px var(--f-deva);font-style:normal}
+html[lang="hi"] .c2cover .s-name{font:700 34px var(--f-deva)}
+html[lang="hi"] .c2cover .s-amp{font:600 22px var(--f-deva);font-style:normal}
+.c2cover .s-ord{font-size:10px;text-transform:none;letter-spacing:.03em}
+html[lang="hi"] .c2cover .s-wdate{font:600 16px var(--f-deva);letter-spacing:0;text-transform:none}
+/* Hop in: in the plain sky under the date, clear of the car; a small hand taps at it and a soft ring goes out on each tap */
+.c2cover .s2tap{position:absolute;left:50%;top:50.5%;transform:translateX(-50%);margin:0;white-space:nowrap;border:1.2px solid var(--gold);background:#fffaf0;border-radius:999px;
+  padding:.45em 1.15em .5em;font-family:var(--f-text);font-style:italic;font-weight:700;font-size:max(16px,4.6cqw);color:var(--ink);cursor:pointer;
+  box-shadow:0 6px 16px -8px rgba(78,66,30,.45);display:inline-flex;align-items:center;gap:.5em;line-height:1.2}
+.c2cover .s2tap>i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:dot 1.8s ease-in-out infinite}
+html[lang="hi"] .c2cover .s2tap{font:600 max(16px,4.6cqw)/1.2 var(--f-deva);font-style:normal;padding-top:.6em}
+.c2cover .s2tap .nudge{position:absolute;right:.45em;bottom:-1.5em;width:1.9em;height:1.9em;fill:#fffaf0;stroke:var(--sindoor);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;transform-origin:40% 10%;
+  filter:drop-shadow(0 1px 1.5px rgba(78,66,30,.35));animation:s2nudge 1.5s ease-in-out .8s infinite;pointer-events:none}
+.c2cover .s2tap .ring{position:absolute;inset:-1.5px;border-radius:999px;border:1.5px solid var(--gold);opacity:0;animation:s2ring 1.5s ease-out .8s infinite;pointer-events:none}
+@keyframes s2nudge{0%,100%{transform:translate(.2em,.35em)}42%{transform:translate(-.05em,-.05em)}50%{transform:translate(-.05em,-.05em) scale(.88)}60%{transform:translate(0,0)}}
+@keyframes s2ring{0%,44%{opacity:0;transform:scale(1)}50%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.08,1.4)}}
+/* their Shri Ganesh page, shown first; the words sit in the plain cream band between the bells and Ganesha */
+.c2cover .s2intro{position:absolute;inset:0;z-index:8;background:#faf2e0;overflow:hidden;pointer-events:auto}
+/* their picture in two parts, the bells at the top and Ganesha at the bottom; on a tall phone the plain cream between them grows */
+.c2cover .s2art{position:absolute;inset:0;background:#faf2e0}
+.c2cover .s2art i{position:absolute;left:0;right:0;background:url(img/s2-ganesh-up3.webp) no-repeat;background-size:100% auto}
+.c2cover .s2art .s2top{top:0;height:61.33cqw;background-position:top center}
+.c2cover .s2art .s2bot{bottom:0;height:116.45cqw;background-position:bottom center}
+.c2cover .s2intro.run .s2art{animation:grow 1.6s cubic-bezier(.2,.7,.2,1) both}
+.c2cover .s2intro .center{position:absolute;left:0;right:0;text-align:center;display:block}
+.c2cover .s2intro .om{top:33.6cqw;font-family:var(--f-deva);font-weight:600;color:var(--sindoor);font-size:max(18px,5.4cqw)}
+.c2cover .s2intro .shloka{top:43.02cqw;font-family:var(--f-deva);font-weight:500;color:var(--sindoor);font-size:max(14px,4.1cqw);line-height:1.62;padding:0 9cqw}
+.c2cover .s2intro .w{display:inline-block;white-space:pre;opacity:0}
+.c2cover .s2intro.run .om{animation:word .8s var(--ease-out) both}
+.c2cover .s2intro.run .w{animation:word .6s var(--ease-out) both}
+/* the page turn, right to left */
+.c2cover .pf-band{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.c2cover .pf-cast{z-index:7;background:linear-gradient(to right,rgba(52,36,10,.42),rgba(52,36,10,.16) 35%,rgba(52,36,10,0))}
+.c2cover .pf-bend{z-index:3;background:linear-gradient(to right,rgba(60,40,15,0),rgba(60,40,15,.05) 55%,rgba(60,40,15,.24) 93%,rgba(255,248,230,.35))}
+.c2cover .pf-flap{position:absolute;inset:0;z-index:9;pointer-events:none;visibility:hidden;filter:drop-shadow(-5px 2px 9px rgba(52,36,10,.35))}
+.c2cover .pf-back{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden;background:#f3ead3;will-change:transform,clip-path}
+.c2cover .pf-back .s2art{opacity:.12;filter:saturate(.4)}
+.c2cover .pf-curl{background:linear-gradient(to right,rgba(70,48,16,.32),rgba(255,252,240,.7) 6%,rgba(255,252,240,.15) 16%,rgba(255,252,240,0) 30%,rgba(70,48,16,0) 70%,rgba(70,48,16,.14))}
+@media (prefers-reduced-motion:reduce){.c2cover .s2tap>i{animation:none}.c2cover .s2tap .nudge{animation:none;transform:none}.c2cover .s2tap .ring{animation:none;opacity:0}
+  .c2cover .s2intro .s2art,.c2cover .s2intro .om,.c2cover .s2intro .w{animation:none!important;opacity:1}}
+.sr2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Dec 18 mobile pass (mobile-native + break-ui) */ html[lang="hi"] .fn .fday{font-size:max(13px,4.1cqw)}
+button,a,[role=button]{touch-action:manipulation} /* no double-tap zoom on fast taps such as the guest stepper */
+.pin,.c2cover svg{-webkit-user-select:none;user-select:none} /* a long press on a pin or the cover must not select its SVG text */
+.c2cover .s2tap{transition:transform 160ms var(--ease-out)}
+.c2cover .s2tap:active{transform:translateX(-50%) scale(.97)}
+.lang button,.pviewer .close{transition:transform 160ms var(--ease-out),background-color .2s ease,color .2s ease}
+.lang button:active,.pviewer .close:active{transform:scale(.96)}
+.pin:active,.contacts .tel:active,.scrollcue:active{opacity:.7}
+/* 1fr tracks cannot shrink below their longest word, so on 320px phones the tiles ran past the card */
+.rs-seg,.rs-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rs-tile span{white-space:normal}
+.rs-tile span i{font-style:normal;white-space:nowrap}
+@media (max-width:300px){.rs-seg,.rs-tiles{grid-template-columns:1fr}} /* Galaxy Fold cover screen */
+/* Dec 18 animation pass */
+.rmap svg.rmoff .flame,.rmap svg.rmoff .rmtw,.rmap svg.rmoff .rmpulse{animation-play-state:paused} /* route map scrolled away */
+.music,.calmenu a{transition:transform 160ms var(--ease-out)}
+.rs-done{animation:rsDone 420ms var(--ease-out) both}
+@keyframes rsDone{from{opacity:0;transform:translateY(6px) scale(.97)}}
+.rs-send[aria-busy="true"]{opacity:1} /* sending is not disabled-looking */
+.rs-send[aria-busy="true"]::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold-light);margin:auto .55em auto 0;animation:dot 1.2s ease-in-out infinite}
+.stopLayer.shut::before,.stopLayer.shutting::before{opacity:0}
+.stopLayer.shutting .fx{opacity:0;transition:opacity 250ms ease}
+.fx,.shutHint{animation:pvin 250ms ease}
+.rs-hint[role="alert"]{animation:rsDone 300ms var(--ease-out) both} /* a failed send arrives like the thank-you, not like a reset */
+@media (prefers-reduced-motion:reduce){.rs-done,.rs-hint[role="alert"]{animation:pvin 300ms ease both}.rs-send[aria-busy="true"]::before{animation:none}}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -536,23 +775,26 @@ const {
 const W = 400;
 const H = 2510;
 const ROAD_D = "M200,170 C200,300 110,350 110,470 S290,630 290,750 S110,910 110,1030 S290,1190 290,1310 S110,1470 110,1590 S290,1750 290,1870 S110,2030 140,2150 S200,2200 200,2250";
+const ROAD_PX = 76; // the journey road's width in map units: the Gemini car (about 84 wide) sits on it with its tyres inside the edge lines (Dec 17)
 const ROAD_IN = "M200,-80 L200,170" + ROAD_D.slice(ROAD_D.indexOf(" C")); // drawn only: the road enters from above the screen
 const VENUE = "Heaven Space Resort";
 const ADDRESS = "Mhow-Manpur Road, Indore";
 const MAPS_URL = "https://www.google.com/maps/place/Heaven+sppace+resort/data=!4m2!3m1!1s0x0:0x61ed38f0ca569a2c?sa=X&ved=1t:2428&ictx=111";
 const RSVP_NUM = "917354513427";
 const RSVP_SHEET_URL = "https://script.google.com/macros/s/AKfycbyOca49kNm4bAesxob0rS1MSyFqWotZp7i8zOKKjtvTbXG9uRp9JiR2xmwVOtQQ9zVclg/exec"; // the Apps Script web app's /exec URL, see car-journey-source/rsvp-sheet.gs
-const TEAMS = [["groom", [["Nilesh Ji Rathi", "98930 00518"], ["Nitin Ji Rathi", "98260 95010"]]], ["bride", [["Madhav Ji Ladha", "87188 04645"], ["BalKrishna Ji Ladha", "98672 40136"]]]];
-const VARMAALA_AT = "2027-02-02T13:00:00+05:30"; // Varmaala at 1 PM, confirmed
+const TEAMS = [["groom", [["Nilesh Ji Rathi", "98930 00518"], ["Nitin Ji Rathi", "98260 95010"]]], ["bride", [["Madhav Ji Ladha", "87188 04645"], ["Balkrishna Ji Ladha", "98672 40136"]]]];
+const HASHTAG = "#JabVMetS";
+const VARMAALA_AT = "2027-02-02T12:45:00+05:30"; // Varmaala at 12:45 PM (their change, Dec 21; was 1 PM)
 const WEDDING_AT = "2027-02-02T00:00:00+05:30"; // the countdown ends at 12 AM on 2 Feb, as the user asked (Dec 4)
 
-/* Ganesh Pujan: 8 AM from the user; Mon 1 Feb assumed (before Maayra). Venues from the user, Dec 2: Ganesh Pujan in two halls (bride side, groom side);
+/* Ganesh Poojan: 8 AM from the user; Mon 1 Feb assumed (before Maayra). Venues from the user, Dec 2: Ganesh Poojan in two halls (bride side, groom side);
    Maayra on the groom side only; the Baraat goes from The Elegant Hall to The Golden Royal Hall. Baraat time and day still assumed. */
 const FUNCS = [{
-  name: "Ganesh Pujan",
+  name: "Ganesh Poojan",
   scene: "ganesh",
   fx: "petals",
   cls: "f5",
+  bg: "img/f5-ganesh.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -582,6 +824,7 @@ const FUNCS = [{
   scene: "maayra",
   fx: "maayra",
   cls: "f1",
+  bg: "img/f1-maayra.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -609,6 +852,7 @@ const FUNCS = [{
   fx: "smoke",
   feathers: true,
   cls: "f2",
+  bg: "img/f2-raas.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -634,6 +878,7 @@ const FUNCS = [{
   scene: "reception",
   fx: "fireworks",
   cls: "f3",
+  bg: "img/f3-reception.webp",
   d: "1",
   sfx: "st",
   day: "Feb 2027, Monday",
@@ -659,12 +904,15 @@ const FUNCS = [{
   scene: "baraat",
   fx: "petals",
   cls: "f6",
+  bg: "img/f6-baraat.webp",
   d: "2",
   sfx: "nd",
   day: "Feb 2027, Tuesday",
   short: "Tue 2 Feb",
   time: "10:00 AM onwards",
   t: "10:00 AM",
+  noCardVenue: true, // their ask Dec 21: the card shows no "from ... hall / to ... hall" lines
+  tag: "#VinamraKiBaraat",
   venues: [{
     w: "from",
     n: "The Elegant Hall",
@@ -674,7 +922,7 @@ const FUNCS = [{
     n: "The Golden Royal Hall",
     side: "bride"
   }],
-  dot: "#d4502a",
+  dot: "#7a1f3d",
   tint: "morning",
   anchor: {
     x: 110,
@@ -695,8 +943,8 @@ const FUNCS = [{
   sfx: "nd",
   day: "Feb 2027, Tuesday",
   short: "Tue 2 Feb",
-  time: "1:00 PM onwards",
-  t: "1:00 PM",
+  time: "12:45 PM onwards",
+  t: "12:45 PM",
   venues: [{
     n: "The Lotus"
   }],
@@ -722,19 +970,18 @@ const MAP_ART = [{
   w: 200,
   h: 108
 }, {
-  src: "img/c8-tr.jpg",
-  m: "T",
-  x: 310,
-  y: 530,
-  w: 90,
-  h: 196
+  src: "img/fl-c-garland.webp",
+  x: 350,
+  y: 540,
+  w: 40,
+  h: 195,
+  flip: true
 }, {
-  src: "img/c4-tl.jpg",
-  m: "T",
-  x: 0,
-  y: 810,
-  w: 80,
-  h: 158
+  src: "img/fl-c-garland.webp",
+  x: 10,
+  y: 830,
+  w: 38,
+  h: 185
 }, {
   src: "img/c2-br.jpg",
   m: "B",
@@ -764,20 +1011,28 @@ const MAP_ART = [{
   w: 150,
   h: 81
 }, {
-  src: "img/c8-bot.jpg",
-  x: 0,
-  y: 2250,
-  w: 400,
-  h: 256
-}];
+  src: "img/fl-b-bottom.webp",
+  x: 4,
+  y: 2282,
+  w: 120,
+  h: 163,
+  flip: true
+}, {
+  src: "img/fl-b-bottom.webp",
+  x: 276,
+  y: 2282,
+  w: 120,
+  h: 163
+}]; /* Dec 18: their Gemini peony art replaces the wildflower garlands and the painted garden (whole sprays, transparent, no cut edges) */
 const TINTS = ["morning", "afternoon", "night", "midday"];
 const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const nudge = el => el && el.animate && el.animate(reduceMotion ? [{ opacity: 0.35 }, { opacity: 1 }] : [{ transform: "none" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "none" }], { duration: 300, easing: "ease-in-out" }); // a dimmed button was tapped: shake the hint that says what is missing
 
 // Stop marker: pin, the function's little scene beside it (away from the road), title card underneath.
-const VIG_DX = 62,
-  VIG_DY = -4,
-  VIG_HW = 44,
-  VIG_H = 82;
+const VIG_DX = 78,
+  VIG_DY = -22,
+  VIG_HW = 59,
+  VIG_H = 76; // Dec 17: scenes about 112 wide (their "Make them bigger"), moved further from the pin and raised so the grass clears the pin and its label
 /* Stop scenes: small hand-drawn vignettes on a grass patch, one per celebration, drawn in code (no images).
    Local box: origin at the middle of the grass, x -44..44, y -80..4. */
 const VO = "stroke='#5b3b1e' stroke-width='1.2' stroke-linejoin='round'";
@@ -801,7 +1056,7 @@ const box = (x, y, w, h, c, lid, rib) => `<rect x='${x}' y='${y}' width='${w}' h
 <rect x='${x + w / 2 - 1.6}' y='${y}' width='3.2' height='${h}' fill='${rib}'/>
 <rect x='${x - 1.6}' y='${y - 3.6}' width='${w + 3.2}' height='4' rx='1' fill='${lid}' ${VO}/>`;
 const VIGNETTES = {
-  /* Ganesh Pujan: kalash with mango leaves and coconut on a draped chowki, two diyas, banana plants either side */
+  /* Ganesh Poojan: kalash with mango leaves and coconut on a draped chowki, two diyas, banana plants either side */
   ganesh: GRASS + bananaPlant(-32) + bananaPlant(32) + `
 <rect x='-23' y='-15' width='4' height='12' fill='#9a6332' ${VO}/><rect x='19' y='-15' width='4' height='12' fill='#9a6332' ${VO}/>
 <path d='M-24,-23 L24,-23 L27,-14 L-27,-14 Z' fill='#d23b2e' ${VO}/>
@@ -939,6 +1194,13 @@ ${[-17, -11, -5, 1, 7, 12].map(x => `<path d='M${x - 3},-62.4 a3,3 0 0 0 6,0 Z' 
 <circle cx='0' cy='-78' r='2.6' fill='#f2c14e' ${VO_THIN}/>
 ${[-28, 28].map(x => `<path d='M${x},-51 V-36' stroke='#f08a24' stroke-width='2.2' stroke-dasharray='2 1'/>`).join("")}`
 };
+/* Dec 17: the stop scenes are now their own Gemini pictures (objects on a grass oval, cut from green), in place of
+   the drawn vignettes above. Each is placed in the same local box: the grass oval's centre at the origin, about 112 wide. */
+const STOP_ART = {"ganesh":[-57.52,-61.54,115.81,83.56],"maayra":[-57.39,-37.19,113.54,67.7],"raas":[-56.0,-61.16,112.16,84.63],"reception":[-56.24,-61.81,112.4,89.0],"baraat":[-56.08,-69.65,112.15,93.35],"phere":[-56.0,-73.64,112.07,91.02]};
+Object.keys(STOP_ART).forEach(k => {
+  const [x, y, w, h] = STOP_ART[k];
+  VIGNETTES[k] = `<image href='img/stop-${k}.webp' x='${x}' y='${y}' width='${w}' height='${h}' preserveAspectRatio='none'/>`;
+});
 /* Card designs: finer line-and-colour art filling each 9:16 card (viewBox 0 0 90 160), a different set from the map scenes.
    .ca-t is the top motif and .ca-b the bottom one, animated in before the text. */
 const GOLD = "#c8a04a";
@@ -1053,7 +1315,7 @@ ${[[-3.4, -3.6], [0, -4.4], [3.4, -3.6], [-1.6, -7], [1.6, -7]].map(([a, b]) => 
 <path d='M0,-15.5 Q.8,-14.2 .58,-12.9 L-.58,-12.9 Q-.8,-14.2 0,-15.5 Z' fill='${SKIN}' stroke='#a8704a' stroke-width='.12'/></g>`;
 const coupleNamaste = (x, y, s) => brideNamaste(x - 6, y, s) + groomNamaste(x + 6, y, s);
 const CARD_ART = {
-  /* Ganesh Pujan: a mango-leaf and marigold toran, Shubh and Labh, a rangoli with diyas */
+  /* Ganesh Poojan: a mango-leaf and marigold toran, Shubh and Labh, a rangoli with diyas */
   ganesh: FRAME + `<g class='ca-t'><path d='M5,7.2 H85' stroke='${GOLD}' stroke-width='.8'/>
 ${Array.from({
     length: 13
@@ -1172,10 +1434,10 @@ ${[49, 75].map(x => `<path d='M${x - 6.4},144.4 A6.4,6.4 0 0 1 ${x + 6.4},144.4'
   phere: ""
 };
 function labelBox(f) {
-  // Sized for 14px bold labels; widths are checked against the real text in testing.
+  // Measured in the label fonts (Cinzel name, Lora italic date); the estimates are only a fallback.
   const sub = `${f.short} · ${f.t}`;
   const hs = `${tx(f.short)} · ${tx(f.t)}`;
-  const w = LANG === "hi" ? Math.round(Math.max(textW(tx(f.name), 9 * f.name.length), textW(hs, 7 * hs.length))) + 28 : Math.round(Math.max(f.name.length * 9.4, sub.length * 6.1)) + 24;
+  const w = LANG === "hi" ? Math.round(Math.max(textW(tx(f.name), 9 * f.name.length), textW(hs, 7 * hs.length))) + 28 : Math.round(Math.max(textW(f.name, f.name.length * 10.5, "700 13px Cinzel, serif"), textW(sub, sub.length * 7.4, "italic 700 13px Lora, serif"))) + 24;
   const x = f.side > 0 ? f.pin.x - 22 : f.pin.x + 22 - w;
   return {
     x,
@@ -1249,7 +1511,7 @@ function petals(count, kind) {
 }
 
 /* What the couple wear at each stop (placeholder art until the real couple art arrives).
-   Ganesh Pujan: haldi yellow kurta, yellow saree with the dupatta on the shoulder and gajra in the bun.
+   Ganesh Poojan: haldi yellow kurta, yellow saree with the dupatta on the shoulder and gajra in the bun.
    Maayra: Rajasthani poshak in bandhani with the odhni over the head; groom in an achkan with a leheriya safa.
    Raas Leela: kediyu with a mirror-work yoke and a dandiya; chaniya choli with mirror work.
    Reception: navy bandhgala with a safa; wine lehenga, open hair, statement necklace.
@@ -1277,15 +1539,14 @@ const LOOKS = [{
 }, {
   img: null,
   groomOnly: true,
-  // Maayra is on the groom's side only, so the bride steps out from Ganesh Pujan to Maayra (Dec 4)
+  // Maayra is on the groom's side only, so the bride steps out from Ganesh Poojan to Maayra (Dec 4)
   groom: {
-    top: "#1f6b4f",
-    kind: "sherwani",
-    trim: "#e3a531",
-    head: "safa",
-    safa: "#b3202e",
-    stripes: "#f2b705"
+    top: "#1f4e8c",
+    kind: "kurta",
+    trim: "#c9a24a",
+    head: "hair"
   },
+  // Dec 11: matches the Maayra card image, a royal blue kurta and no turban
   bride: {
     dress: "#b3202e",
     border: "#e3a531",
@@ -1299,45 +1560,42 @@ const LOOKS = [{
   }
 }, {
   img: null,
+  // Dec 11: matches the Raas Leela card image, a powder blue bandhgala and a blush lehenga with mint
   groom: {
-    top: "#1a9aa0",
-    kind: "kediyu",
-    trim: "#c2185b",
-    yoke: "#f2b705",
+    top: "#a9c7d4",
+    kind: "bandhgala",
+    trim: "#e9eef0",
     head: "hair",
-    band: "#c2185b",
-    dandiya: true
+    pocket: "#f6f2ea"
   },
   bride: {
-    dress: "#c2185b",
-    border: "#f2b705",
-    pattern: "mirror",
+    dress: "#f0c6bf",
+    border: "#c98b78",
+    pattern: "zari",
     drape: "shoulder",
-    dupatta: "#1a9aa0",
-    edge: "#f2b705",
+    dupatta: "#d6e9e2",
+    sheer: true,
+    edge: "#c98b78",
     hair: "bun",
-    gajra: true,
     jewel: "light"
   }
 }, {
   img: null,
+  // Dec 11: matches the Reception card image, a black tuxedo and a deep magenta lehenga
   groom: {
-    top: "#1f2a52",
-    kind: "bandhgala",
-    trim: "#c9a24a",
-    head: "safa",
-    safa: "#6e1f2a",
-    stripes: "#c9a24a",
-    pocket: "#c9a24a"
+    top: "#18181c",
+    kind: "tux",
+    trim: "#f4f1ea",
+    head: "hair"
   },
   bride: {
-    dress: "#6e1f2a",
+    dress: "#8e1748",
     border: "#c9a24a",
     pattern: "zari",
     drape: "shoulder",
-    dupatta: "#c9a24a",
+    dupatta: "#a51f57",
     sheer: true,
-    edge: "#a8812f",
+    edge: "#c9a24a",
     hair: "open",
     jewel: "statement"
   }
@@ -1626,6 +1884,16 @@ function Couple({
       stroke: g.trim,
       strokeWidth: 0.4
     })));
+  } else if (g.kind === "tux") {
+    groom.push(P("M-4.2,-61.2 L0,-48 L4.2,-61.2 Z", g.trim, {
+      key: "shirt"
+    }), P("M-4.2,-61.2 L0,-48 L-6.6,-60.6 Z M4.2,-61.2 L0,-48 L6.6,-60.6 Z", "#2a2a30", {
+      key: "lapel"
+    }), C(0, -53.4, 0.5, "#2a2a30", {
+      key: "stud"
+    }), C(0, -50.8, 0.5, "#2a2a30", {
+      key: "stud2"
+    }));
   } else {
     const full = g.kind !== "kurta";
     groom.push(P(full ? "M0,-57 L0,-37" : "M0,-57.4 L0,-49", "none", {
@@ -1669,7 +1937,9 @@ function Couple({
     height: 5,
     fill: skin
   }));
-  groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, {
+  if (g.kind === "tux") groom.push(P("M-3.4,-60.9 L-3.4,-58 L0,-59.45 Z M3.4,-60.9 L3.4,-58 L0,-59.45 Z", "#111114", {
+    key: "bow"
+  }));else groom.push(P("M-3.6,-61.6 L-3.2,-58.2 L3.2,-58.2 L3.6,-61.6 Z", g.kind === "bandhgala" ? g.top : g.trim, {
     key: "col",
     stroke: g.kind === "bandhgala" ? g.trim : "none",
     strokeWidth: 0.5
@@ -1836,7 +2106,7 @@ function SideTag({
     key: 4
   })] : [C(10, 12.6, 4.6, "#c08a64", {
     key: 1
-  }), P("M4.6,11.6 Q3.4,4.4 10,3.4 Q16.6,4.4 15.4,11.6 Q10,9 4.6,11.6 Z", "#d4502a", {
+  }), P("M4.6,11.6 Q3.4,4.4 10,3.4 Q16.6,4.4 15.4,11.6 Q10,9 4.6,11.6 Z", "#1b2f6b", {
     key: 2
   }), P("M10.6,4.2 Q11.4,1.6 13.8,0.6", "none", {
     key: 3,
@@ -1946,48 +2216,327 @@ function MusicBtn({
   }, P("M4 9v6h4l5 4V5L8 9H4z", "#a6824f"), on ? P("M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12", "none") : P("M17 9l5 6M22 9l-5 6", "none")));
 }
 
-/* ---------- Pre-wedding shoot (from the wedding guide): frames wait for the photos ---------- */
-const PHOTOS = [null, null, null, null, null]; // put each photo's path here, e.g. "img/pre-1.jpg"
-function PreWedding() {
-  const rowRef = useRef(null);
-  const [cur, setCur] = useState(0);
-  const [open, setOpen] = useState(-1);
-  const closeRef = useRef(null);
-  const lastFocus = useRef(null);
-  const onScroll = () => {
-    const row = rowRef.current;
-    if (!row) return;
-    const mid = row.scrollLeft + row.clientWidth / 2;
-    let best = 0,
-      bd = 1e9;
-    [...row.children].forEach((c, k) => {
-      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
-      if (d < bd) {
-        bd = d;
-        best = k;
+/* ---------- Pre-wedding shoot: a loose pile of postcards (Dec 23). The card stays off the page while PHOTOS is empty. ----------
+   Add one line per photo, in the order guests should see them. w and h are the photo's own pixel size, so nothing is cropped.
+   cap (English) and hi (Hindi) are the line under the photo; leave them out for none. Example:
+   { src: "img/pre-1.jpg", w: 900, h: 1200, cap: "Our first road trip", hi: "हमारी पहली रोड ट्रिप" }, */
+const PHOTOS = [
+  { src: "img/pre-1.jpg", w: 950, h: 1267 },
+  { src: "img/pre-2.jpg", w: 630, h: 840 },
+  { src: "img/pre-3.jpg", w: 960, h: 1280 },
+  { src: "img/pre-4.jpg", w: 1050, h: 1400 },
+  { src: "img/pre-5.jpg", w: 1050, h: 1400 }
+];
+const PW_TILT = [-2.2, 2.6, -3.4, 3.2, -1.2];
+const pwArrow = d => h("svg", {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": "true"
+}, h("path", {
+  d: d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"
+}));
+function PreWedding({
+  lang
+}) {
+  const hi = lang === "hi",
+    n = PHOTOS.length;
+  const T = hi ? {
+    of: i => `फ़ोटो ${i} / ${n}`,
+    open: i => `फ़ोटो ${i} खोलें`,
+    prev: "पिछली फ़ोटो",
+    next: "अगली फ़ोटो",
+    close: "बंद करें",
+    all: "प्री-वेडिंग फ़ोटो"
+  } : {
+    of: i => `Photo ${i} of ${n}`,
+    open: i => `Open photo ${i}`,
+    prev: "Previous photo",
+    next: "Next photo",
+    close: "Close",
+    all: "Pre-wedding photos"
+  };
+  const deckRef = useRef(null),
+    countRef = useRef(null),
+    pile = useRef(null),
+    ofRef = useRef(T.of);
+  const [open, setOpen] = useState(-1),
+    [at, setAt] = useState(0);
+  const viewRef = useRef(null),
+    reelRef = useRef(null),
+    closeRef = useRef(null),
+    leaving = useRef(false);
+  ofRef.current = T.of;
+
+  /* The pile is moved by hand, outside React: React draws the cards once and this effect places them. */
+  useLayoutEffect(() => {
+    const deck = deckRef.current,
+      cards = [...deck.children];
+    let order = cards.map((_, i) => i),
+      W = 0,
+      pend = null,
+      timer = 0,
+      left = n > 1 ? n : 0,
+      g = null,
+      moved = false;
+    const tilt = i => PW_TILT[i % PW_TILT.length];
+    const put = (c, x, deg, ms, ease = "var(--ease-out)") => {
+      c.style.transition = ms && !reduceMotion ? `transform ${ms}ms ${ease}` : "none";
+      c.style.transform = `translate(-50%,-50%) translate3d(${x}px,0,0) rotate(${deg}deg)`;
+    };
+    const size = () => {
+      W = deck.clientWidth;
+      let H = 0;
+      cards.forEach((c, i) => {
+        const p = PHOTOS[i],
+          r = p.w / p.h || .75,
+          w = Math.min(W * (r < 1 ? .72 : .88), r < 1 ? 300 : 380),
+          ph = (w - 18) / r;
+        c.style.width = w + "px";
+        c.firstChild.style.height = ph + "px";
+        H = Math.max(H, ph + 65);
+      });
+      deck.style.height = H + 34 + "px";
+    };
+    const lay = ms => {
+      order.forEach((i, d) => {
+        const c = cards[i];
+        c.style.zIndex = n - d;
+        c.tabIndex = d ? -1 : 0;
+        c.setAttribute("aria-hidden", d ? "true" : "false");
+        put(c, 0, tilt(i) * (d ? 1.25 : .5), ms);
+      });
+      if (countRef.current) countRef.current.textContent = ofRef.current(order[0] + 1);
+    };
+    const settle = () => {
+      if (!pend) return;
+      clearTimeout(pend);
+      pend = null;
+      order.push(order.shift());
+      lay(420);
+    };
+    const next = (dir = -1) => {
+      settle();
+      if (n < 2) return lay(360);
+      if (reduceMotion) {
+        order.push(order.shift());
+        return lay(0);
       }
+      put(cards[order[0]], dir * W * .82, dir * 11, 260, "cubic-bezier(.3,.6,.6,1)"); // off to the side, then back in under the pile
+      pend = setTimeout(settle, 250);
+    };
+    const prev = () => {
+      settle();
+      const i = order.pop(),
+        c = cards[i];
+      order.unshift(i);
+      if (!reduceMotion) {
+        c.style.zIndex = n + 1;
+        put(c, -W * .82, -11, 0);
+        c.getBoundingClientRect();
+      }
+      lay(420);
+    };
+    const quiet = () => { // any touch ends the one round it turns by itself
+      clearInterval(timer);
+      timer = left = 0;
+    };
+    const vv = window.visualViewport,
+      zoomed = () => vv && vv.scale > 1.01,
+      pan = () => deck.style.touchAction = zoomed() ? "manipulation" : "";
+    const down = e => {
+      if (e.button) return;
+      if (g) { // a second finger: a pinch, not a swipe
+        g.c.classList.remove("held");
+        g = null;
+        return lay(360);
+      }
+      quiet();
+      settle();
+      moved = false;
+      if (zoomed()) return; // zoomed in, one finger looks around the photo
+      g = { // from anywhere on the pile, not only on the photo
+        c: cards[order[0]],
+        x: e.clientX,
+        y: e.clientY,
+        id: e.pointerId,
+        dx: 0,
+        v: 0,
+        t: e.timeStamp,
+        live: false
+      };
+    };
+    const move = e => {
+      if (!g || e.pointerId !== g.id) return;
+      if (e.pointerType === "mouse" && !e.buttons) return drop(e); // let go outside the pile
+      const dx = e.clientX - g.x;
+      if (!g.live) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - g.y)) return; // a vertical move stays a page scroll
+        g.live = moved = true;
+        g.c.setPointerCapture(g.id);
+        g.c.classList.add("held");
+      }
+      const dt = e.timeStamp - g.t;
+      if (dt > 0) g.v = .6 * g.v + .4 * (dx - g.dx) / dt;
+      g.dx = dx;
+      g.t = e.timeStamp;
+      put(g.c, dx, tilt(order[0]) * .5 + dx * .035, 0);
+    };
+    const drop = e => {
+      if (!g || e.pointerId !== g.id) return;
+      const q = g;
+      g = null;
+      q.c.classList.remove("held");
+      if (!q.live) return;
+      if (e.timeStamp - q.t > 90) q.v = 0;
+      if (e.type === "pointerup" && (Math.abs(q.dx) > W * .22 || Math.abs(q.v) > .45 && q.v * q.dx > 0)) next(Math.sign(q.dx));else lay(360);
+    };
+    const click = e => {
+      if (moved) {
+        moved = false;
+        return;
+      }
+      if (e.target.closest(".pw-card")) {
+        quiet();
+        settle();
+        pile.current.show(order[0]);
+      }
+    };
+    const key = e => {
+      if (n < 2 || e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      quiet();
+      if (e.key === "ArrowRight") {
+        next();
+        settle();
+      } else prev();
+      cards[order[0]].focus({
+        preventScroll: true
+      });
+    };
+    const fit = () => {
+      if (deck.clientWidth !== W) {
+        size();
+        lay(0);
+      }
+    };
+    const on = [["pointerdown", down], ["pointermove", move], ["pointerup", drop], ["pointercancel", drop], ["click", click], ["keydown", key]];
+    on.forEach(([k, f]) => deck.addEventListener(k, f));
+    window.addEventListener("resize", fit);
+    vv && vv.addEventListener("resize", pan);
+    const io = new IntersectionObserver(([x]) => { // turns through every photo once while in view, then rests on the first
+      clearInterval(timer);
+      if (x.isIntersecting && left > 0 && !reduceMotion) timer = setInterval(() => {
+        if (left-- > 0) next();
+        if (left <= 0) clearInterval(timer);
+      }, 2800);
+    }, {
+      threshold: .7
     });
-    setCur(best);
-  };
+    io.observe(deck);
+    pile.current = {
+      next: () => {
+        quiet();
+        next();
+      },
+      prev: () => {
+        quiet();
+        prev();
+      },
+      quiet,
+      to: k => {
+        settle();
+        const a = order.indexOf(k);
+        order = order.slice(a).concat(order.slice(0, a));
+        lay(0);
+      },
+      say: () => countRef.current && (countRef.current.textContent = ofRef.current(order[0] + 1)),
+      top: () => cards[order[0]]
+    };
+    size();
+    lay(0);
+    return () => {
+      quiet();
+      clearTimeout(pend);
+      io.disconnect();
+      window.removeEventListener("resize", fit);
+      vv && vv.removeEventListener("resize", pan);
+      on.forEach(([k, f]) => deck.removeEventListener(k, f));
+    };
+  }, []);
   useEffect(() => {
+    pile.current.say();
+  }, [lang]);
+  useLayoutEffect(() => {
+    pile.current.show = k => {
+      if (leaving.current) return; // a second Enter on the cross lands on the card
+      setAt(k);
+      setOpen(k);
+    };
+  }, []);
+
+  /* full screen: every photo whole, swiped sideways */
+  const step = d => {
+    const r = reelRef.current,
+      k = Math.round(r.scrollLeft / r.clientWidth) + d;
+    if (k >= 0 && k < n) r.scrollTo({
+      left: k * r.clientWidth,
+      behavior: reduceMotion ? "auto" : "smooth"
+    });
+  };
+  const close = e => {
+    if (leaving.current) return; // a second tap or Escape while it fades
+    leaving.current = true;
+    if ((!e || e.type !== "popstate") && history.state && history.state.pw) history.back(); // closed by hand: take the viewer's entry back out
+    const v = viewRef.current,
+      r = reelRef.current;
+    v.removeAttribute("aria-modal"); // while it fades it must not hold VoiceOver, or the focus below is lost
+    v.setAttribute("aria-hidden", "true");
+    pile.current.to(Math.round(r.scrollLeft / r.clientWidth)); // the pile shows the photo last looked at
+    pile.current.top().focus({
+      preventScroll: true
+    });
+    gsap.to(v, {
+      opacity: 0,
+      duration: 0.2,
+      ease: "power2.out",
+      onComplete: () => {
+        leaving.current = false;
+        setOpen(-1);
+      }
+    }); // it faded in, so it fades out: no flash from dark to the cream page
+  };
+  useLayoutEffect(() => {
     if (open < 0) return;
-    closeRef.current && closeRef.current.focus();
-    const onKey = e => e.key === "Escape" && close();
+    const r = reelRef.current;
+    r.scrollLeft = open * r.clientWidth;
+    closeRef.current.focus();
+    const onKey = e => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        step(e.key === "ArrowRight" ? 1 : -1);
+      }
+      if (e.key === "Tab") { // keep focus inside the viewer
+        const f = [...viewRef.current.querySelectorAll("button")],
+          k = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    history.pushState({
+      pw: 1
+    }, ""); // the phone's Back closes the photo, not the invite
+    window.addEventListener("popstate", close);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", close);
+    };
   }, [open]);
-  const show = k => {
-    lastFocus.current = document.activeElement;
-    setOpen(k);
-  };
-  const close = () => {
-    setOpen(-1);
-    lastFocus.current && lastFocus.current.focus && lastFocus.current.focus();
-  };
-  const frame = (k, big) => PHOTOS[k] ? h("img", {
-    src: PHOTOS[k],
-    alt: `Pre-wedding photo ${k + 1}`
-  }) : h(React.Fragment, null, h("b", null, "Photo ", k + 1), h("span", null, big ? "Pre-wedding photo to be added" : "to be added"));
   return h("section", {
     className: "panel photos-panel"
   }, h("img", {
@@ -2001,42 +2550,92 @@ function PreWedding() {
   }, "Pre-wedding Shoot"), h("p", {
     className: "italic"
   }, "A few moments from before the big day"), h("div", {
-    className: "prow",
-    ref: rowRef,
-    onScroll,
-    "aria-label": "Pre-wedding photos, swipe sideways"
-  }, PHOTOS.map((_, k) => h("button", {
+    className: "pw-deck",
+    ref: deckRef,
+    role: "group",
+    "aria-label": T.all,
+    "data-noi18n": true
+  }, PHOTOS.map((p, k) => h("button", {
     key: k,
     type: "button",
-    className: `photo${PHOTOS[k] ? "" : " ph-box"}`,
-    onClick: () => show(k),
-    "aria-label": PHOTOS[k] ? `Open photo ${k + 1}` : `Photo ${k + 1}, to be added`
-  }, frame(k)))), h("div", {
-    className: "ppager",
-    "aria-hidden": "true"
-  }, PHOTOS.map((_, k) => h("i", {
-    key: k,
-    className: k === cur ? "on" : ""
-  }))), h("p", {
-    className: "phint"
-  }, "Swipe sideways \xB7 tap a photo to open it"), h("img", {
+    className: "pw-card",
+    "aria-label": T.open(k + 1)
+  }, h("span", {
+    className: "pw-ph"
+  }, h("img", {
+    src: p.src,
+    alt: "",
+    draggable: false,
+    decoding: "async"
+  })), h("span", {
+    className: "pw-foot"
+  }, h("span", {
+    className: "pw-cap"
+  }, (hi && p.hi || p.cap) || ""), h("span", {
+    className: "pw-stamp"
+  }, h("img", {
+    src: "img/s2-car.webp",
+    alt: "",
+    draggable: false
+  })))))), n > 1 && h("div", {
+    className: "pw-nav",
+    "data-noi18n": true
+  }, h("button", {
+    type: "button",
+    "aria-label": T.prev,
+    onClick: () => pile.current.prev()
+  }, pwArrow(-1)), h("span", {
+    className: "pw-count",
+    ref: countRef
+  }), h("button", {
+    type: "button",
+    "aria-label": T.next,
+    onClick: () => pile.current.next()
+  }, pwArrow(1))), n > 1 && h("p", {
+    className: "pw-hint"
+  }, "Swipe for the next photo, tap to open it"), h("p", {
+    className: "pw-hint",
+    "data-noi18n": true
+  }, hi ? "अपनी फ़ोटो " : "Share your photos with ", h("b", null, HASHTAG), hi && " के साथ शेयर करें"), h("img", {
     className: "plotus",
-    src: "img/c6-lotus.jpg",
+    src: "img/fl-d-row.webp",
     alt: ""
   }), open >= 0 && ReactDOM.createPortal(h("div", {
     className: "pviewer",
+    ref: viewRef,
     role: "dialog",
     "aria-modal": "true",
-    "aria-label": `Photo ${open + 1}`,
-    onClick: e => e.target === e.currentTarget && close()
-  }, h("button", {
+    "aria-label": T.all,
+    "data-noi18n": true
+  }, h("div", {
+    className: "pw-reel",
+    ref: reelRef,
+    onScroll: e => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth)),
+    onClick: e => e.target.tagName !== "IMG" && close()
+  }, PHOTOS.map((p, k) => h("div", {
+    key: k
+  }, h("img", {
+    src: p.src,
+    alt: (hi && p.hi || p.cap) || T.of(k + 1)
+  })))), h("button", {
     className: "close",
     ref: closeRef,
+    type: "button",
     onClick: close,
-    "aria-label": "Close"
-  }, "\xD7"), h("div", {
-    className: `big${PHOTOS[open] ? "" : " ph-box"}`
-  }, frame(open, true))), document.body));
+    "aria-label": T.close
+  }, "\xD7"), n > 1 && h("button", {
+    className: "pw-step pv",
+    type: "button",
+    onClick: () => step(-1),
+    "aria-label": T.prev
+  }, pwArrow(-1)), n > 1 && h("div", {
+    className: "pw-of"
+  }, T.of(at + 1)), n > 1 && h("button", {
+    className: "pw-step nx",
+    type: "button",
+    onClick: () => step(1),
+    "aria-label": T.next
+  }, pwArrow(1))), document.body));
 }
 /* ---------- How to reach: the hand-drawn map of the last 2 km (from the map-design page "Finding Heaven Space", Dec 2 version: starts from Indore, 5 steps) ----------
    Built once into its own svg; ids are prefixed rm so they don't clash with the journey map. */
@@ -2059,7 +2658,7 @@ const RM_ROUTES = [{
 let LANG = "en";
 const HI = {
   "Heaven Space Resort": "हेवन स्पेस रिसॉर्ट",
-  "Ganesh Pujan": "गणेश पूजन",
+  "Ganesh Poojan": "गणेश पूजन",
   "Maayra": "मायरा",
   "Raas Leela": "रास लीला",
   "Reception": "रिसेप्शन",
@@ -2071,12 +2670,12 @@ const HI = {
   "10:00 AM": "सुबह 10 बजे",
   "2:00 PM": "दोपहर 2 बजे",
   "8:00 PM": "रात 8 बजे",
-  "1:00 PM": "दोपहर 1 बजे",
+  "12:45 PM": "दोपहर 12:45 बजे",
   "8:00 AM onwards": "सुबह 8 बजे से",
   "10:00 AM onwards": "सुबह 10 बजे से",
   "2:00 PM onwards": "दोपहर 2 बजे से",
   "8:00 PM onwards": "रात 8 बजे से",
-  "1:00 PM onwards": "दोपहर 1 बजे से",
+  "12:45 PM onwards": "दोपहर 12:45 बजे से",
   "st": "",
   "nd": "",
   "Feb 2027, Monday": "फ़रवरी 2027, सोमवार",
@@ -2165,7 +2764,7 @@ const HI = {
   "Photo": "फ़ोटो",
   "to be added": "जल्द जोड़ी जाएगी",
   "Pre-wedding photo to be added": "प्री-वेडिंग फ़ोटो जल्द जोड़ी जाएगी",
-  "Swipe sideways · tap a photo to open it": "बगल में स्वाइप करें · खोलने के लिए फ़ोटो पर टैप करें",
+  "Swipe for the next photo, tap to open it": "अगली फ़ोटो के लिए स्वाइप करें, खोलने के लिए टैप करें",
   "For": "प्रिय",
   "Send Your Wishes": "अपनी शुभकामनाएँ भेजें",
   "Your name": "आपका नाम",
@@ -2173,6 +2772,8 @@ const HI = {
   "Write a message for the couple": "नव-दंपति के लिए संदेश लिखें",
   "Send to": "भेजें:",
   "Add your name and a message to send it.": "भेजने के लिए अपना नाम और संदेश लिखें।",
+  "Each button opens WhatsApp with your wish ready to send.": "हर बटन व्हाट्सऐप में आपकी शुभकामना तैयार करके खोलेगा।",
+  "Send it on WhatsApp instead": "इसके बजाय व्हाट्सऐप पर भेजें",
   "Your gracious presence will make our celebration truly special": "आपकी गरिमामयी उपस्थिति हमारे उत्सव को और भी ख़ास बना देगी",
   "RSVP": "कृपया सूचित करें",
   "Full name": "पूरा नाम",
@@ -2184,6 +2785,7 @@ const HI = {
   "Which ceremonies?": "किन रस्मों में आएँगे?",
   "All": "सभी",
   "six": "छह",
+  "Clear all": "सब हटाएँ",
   "Mon": "सोम",
   "Tue": "मंगल",
   "A note for us (optional)": "हमारे लिए संदेश (वैकल्पिक)",
@@ -2191,9 +2793,15 @@ const HI = {
   "Submit": "भेजें",
   "Sending…": "भेजा जा रहा है…",
   "That didn't go through.": "यह नहीं जा सका।",
+  "This preview can't reach the RSVP sheet. Your guest link can.": "यह झलक आरएसवीपी शीट तक नहीं पहुँच सकती। मेहमानों वाला लिंक पहुँच सकता है।",
   "Your reply goes straight to the family.": "आपका जवाब सीधे परिवार तक पहुँचेगा।",
   "Add your name and pick a ceremony to reply.": "जवाब देने के लिए अपना नाम लिखें और कोई रस्म चुनें।",
   "Add your name to reply.": "जवाब देने के लिए अपना नाम लिखें।",
+  "Phone number": "फ़ोन नंबर",
+  "10-digit mobile number": "10 अंकों का मोबाइल नंबर",
+  "Add your name, phone number and pick a ceremony to reply.": "जवाब देने के लिए अपना नाम और फ़ोन नंबर लिखें और कोई रस्म चुनें।",
+  "Add your name and phone number to reply.": "जवाब देने के लिए अपना नाम और फ़ोन नंबर लिखें।",
+  "Check the phone number: 10 digits, or + and the country code if outside India.": "फ़ोन नंबर जाँच लें: 10 अंक, या भारत से बाहर का नंबर हो तो + और देश का कोड।",
   "Or call us": "या हमें फ़ोन करें",
   "Team": "",
   "Groom": "वर पक्ष",
@@ -2201,7 +2809,7 @@ const HI = {
   "Nilesh Ji Rathi": "नीलेश जी राठी",
   "Nitin Ji Rathi": "नितिन जी राठी",
   "Madhav Ji Ladha": "माधव जी लड्ढा",
-  "BalKrishna Ji Ladha": "बालकृष्ण जी लड्ढा",
+  "Balkrishna Ji Ladha": "बालकृष्ण जी लड्ढा",
   "Replay the journey": "यात्रा दोबारा देखें",
   "We can't wait to celebrate love, laughter and memories to keep with our dear family and friends.": "अपने प्रिय परिवार और मित्रों के साथ प्रेम, हँसी और यादगार पलों का उत्सव मनाने की हमें प्रतीक्षा है।",
   "With warm regards from the Rathi & Ladha families": "राठी एवं लड्ढा परिवार की ओर से सप्रेम अभिवादन",
@@ -2347,10 +2955,10 @@ new MutationObserver(recs => {
   attributeFilter: ["placeholder"]
 });
 let measureCtx = null;
-function textW(s, fallback) {
+function textW(s, fallback, font = "700 14px 'Laila', 'Cinzel', serif") {
   try {
     measureCtx = measureCtx || document.createElement("canvas").getContext("2d");
-    measureCtx.font = "700 14px 'Noto Serif Devanagari', 'Cinzel Decorative', serif";
+    measureCtx.font = font;
     return measureCtx.measureText(s).width;
   } catch (e) {
     return fallback;
@@ -2358,11 +2966,33 @@ function textW(s, fallback) {
 }
 function LangSwitch({
   lang,
-  setLang,
-  float
+  setLang
 }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.minWidth = "";
+    if (lang !== "hi") return;
+    // keep the pill as wide as it was with "English", so हिंदी grows into the room "EN" frees
+    const measure = () => {
+      el.style.minWidth = "";
+      const cs = getComputedStyle(el.querySelector("button")),
+        font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const freed = textW("English", 0, font) - textW("EN", 0, font) + 5 * (parseFloat(cs.letterSpacing) || 0);
+      el.style.minWidth = el.getBoundingClientRect().width + freed + "px";
+    };
+    measure();
+    // Hindi picked before Lora and Laila arrive would keep the fallback font's width, so measure again once they load
+    let live = true;
+    document.fonts && document.fonts.ready.then(() => live && measure());
+    return () => {
+      live = false;
+    };
+  }, [lang]);
   return h("div", {
-    className: "lang" + (float ? " float" : ""),
+    ref,
+    className: "lang",
     role: "group",
     "aria-label": "Language / भाषा",
     "data-noi18n": true
@@ -2388,7 +3018,7 @@ function LangSwitch({
     "aria-pressed": lang === "en",
     lang: "en",
     onClick: () => setLang("en")
-  }, "English"), h("button", {
+  }, lang === "hi" ? "EN" : "English"), h("button", {
     type: "button",
     className: "hi",
     "aria-pressed": lang === "hi",
@@ -2679,14 +3309,14 @@ function buildRouteMap(svg) {
     y: 1048,
     "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("exit left"));
   el("text", {
     x: (svcX(1040) - 16).toFixed(1),
     y: 1063,
     "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("to the side road"));
   for (const [d, w] of [[HASALPUR, 18], [SLIP, 16], [RAMP, 14]]) {
     el("path", {
@@ -2713,32 +3343,32 @@ function buildRouteMap(svg) {
     fill: "#5b3b1e",
     opacity: .18
   }, sideG);
-  el("path", {
-    id: "rmHasalpurText",
-    d: "M12,428 C70,432 120,436 176,438",
-    fill: "none"
-  }, sideG);
-  el("text", {
+  el("text", { // tilted along the road, not a textPath: Safari breaks Hindi letters apart on a path
+    x: 14,
+    y: 428,
+    transform: "rotate(3.6 14 428)",
     class: "svgNote"
-  }, sideG, "<textPath href='#rmHasalpurText' startOffset='2'>" + T("Hasalpur Rd") + "</textPath>");
+  }, sideG, T("Hasalpur Rd"));
   el("text", {
     x: (roadLeft(under[1]) - 8).toFixed(1),
     y: (under[1] - 13).toFixed(1),
     "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("underpass"));
   el("text", {
-    x: 320,
+    x: 396,
     y: 384,
+    "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("exit left,"));
   el("text", {
-    x: 320,
+    x: 396,
     y: 399,
+    "text-anchor": "end",
     class: "svgNote",
-    style: "font-size:12.5px"
+    style: "font-size:14px"
   }, sideG, T("change lanes"));
   // Janapav Kuti village, east of the junction
   const vg = el("g", {}, sideG);
@@ -2783,7 +3413,7 @@ function buildRouteMap(svg) {
   // legend: one colour per route
   el("g", {
     transform: "translate(12,58)"
-  }, topG, `<rect width='170' height='56' rx='10' fill='#fffaf0' stroke='#d9c49a' stroke-width='1.2'/>
+  }, topG, `<rect width='188' height='56' rx='10' fill='#fffaf0' stroke='#d9c49a' stroke-width='1.2'/>
    <path d='M14,19 H46' stroke='#8e1b3a' stroke-width='3.2' stroke-dasharray='1 6.5' stroke-linecap='round'/>
    <text x='56' y='23.6' style='font:italic 700 14.5px var(--f-text);fill:#3b3920'>${T("From Indore")}</text>
    <path d='M14,39 H46' stroke='#1d6b73' stroke-width='3.2' stroke-dasharray='1 6.5' stroke-linecap='round'/>
@@ -2823,7 +3453,7 @@ function buildRouteMap(svg) {
     y: 166,
     "text-anchor": "middle",
     class: "svgNote",
-    style: "font-size:12px"
+    style: "font-size:13.5px"
   }, topG, T("not to scale"));
 
   /* ---------- hand-drawn scenes (same line and colour as the invite's map vignettes) ---------- */
@@ -3141,9 +3771,11 @@ ${plate(-96, 62, "HEAVEN SPACE")}
       const maxRight = st.side === 1 ? 392 : Math.min(392, roadLeft(top + 20) - 6, top + 20 > SVC_TOP - 20 && top + 20 < SVC_BOT + 20 ? svcX(top + 20) - 12 : 999),
         avail = maxRight - minLeft;
       if (w > avail) {
-        const k = (avail - 24) / (w - 24);
-        t1.style.fontSize = (12.5 * k).toFixed(2) + "px";
-        t2.style.fontSize = (14 * k).toFixed(2) + "px";
+        /* shrink only the line that does not fit, so a long subtitle does not shrink the name too */const room = avail - 24,
+          l1 = t1.getComputedTextLength(),
+          l2 = t2.getComputedTextLength();
+        if (l1 > room) t1.style.fontSize = (14 * room / l1).toFixed(2) + "px";
+        if (l2 > room) t2.style.fontSize = (15 * room / l2).toFixed(2) + "px";
         w = avail;
       }
       const x = Math.max(minLeft, Math.min(st.x - w / 2, maxRight - w));
@@ -3408,7 +4040,7 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
     x: BX + BW / 2,
     y: BY + 21,
     "text-anchor": "middle",
-    style: "font:italic 700 15px var(--f-text);fill:#3b3920"
+    style: "font:italic 700 14px var(--f-text);fill:#3b3920"
   }, bub, `<tspan x='${BX + BW / 2}'>${T("Hi we need to change")}</tspan><tspan x='${BX + BW / 2}' dy='16'>${T("lane from here")}</tspan>`);
   // how far along the trail the lane change happens
   let dLane = 0,
@@ -3450,6 +4082,9 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
     if (lastT != null) elapsed += Math.min(100, now - lastT);
     lastT = now;
     const t = elapsed % CYCLE;
+    const f = Math.min(1, (CYCLE - t) / 300, elapsed >= CYCLE ? t / 300 : 1).toFixed(2); // fade out at the gate and in at the start, not a blink; solid on first view
+    car.setAttribute("opacity", f);
+    car2.setAttribute("opacity", f);
     const k = t < HOLD_START ? 0 : t > HOLD_START + DRIVE ? 1 : ease((t - HOLD_START) / DRIVE);
     placeCar(k * TL);
     placeCar2((t < HOLD_START ? 0 : t > HOLD_START + DRIVE2 ? 1 : ease((t - HOLD_START) / DRIVE2)) * PARK2);
@@ -3464,6 +4099,7 @@ ${garland.join("")}${wheel(-33)}${wheel(33)}`;
   };
   const io = new IntersectionObserver(es => {
     onScreen = es[es.length - 1].isIntersecting;
+    svg.classList.toggle("rmoff", !onScreen);
     run();
   }, {
     threshold: .12
@@ -3556,20 +4192,12 @@ function MapsCta() {
     className: "tapnote",
     "aria-hidden": "true"
   }, h("svg", {
-    viewBox: "0 0 40 30"
+    viewBox: "0 0 24 24"
   }, h("path", {
-    d: "M30,27 C22,25 14,19 12,5",
-    fill: "none",
-    stroke: "#8e1b3a",
-    strokeWidth: 2,
-    strokeLinecap: "round"
+    d: "M8 12.6V3.6a1.7 1.7 0 0 1 3.4 0v5.6a1.6 1.6 0 0 1 3.1.4 1.6 1.6 0 0 1 3 .8 1.5 1.5 0 0 1 2.9.6v4.6c0 3.7-2.3 6.2-5.8 6.2h-1.4c-2.1 0-3.6-.8-4.8-2.4l-4.6-6a1.65 1.65 0 0 1 2.5-2.1z"
   }), h("path", {
-    d: "M6.5,10.5 L12,4 L16.5,10.8",
-    fill: "none",
-    stroke: "#8e1b3a",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round"
+    d: "M11.4 9.2v3.4M14.5 9.6v3M17.5 10.4v2.4",
+    fill: "none"
   })), h("span", null, "tap here to open")));
 }
 
@@ -3794,6 +4422,105 @@ function Car({
 }
 
 /* ---------- Card-opening effects: Raas Leela colour smoke, Reception fireworks ---------- */
+/* The same maroon-and-gold tourer seen from the front, for the drive on the map between celebrations, so the couple
+   ride toward the guest down the winding road instead of sliding along it side-on (their ask, Dec 9). It takes the
+   same refs as Car, so the bob, the outfit change, the waving arm and the sparkles all still work; the wheel refs are
+   empty groups because a tyre seen head-on does not turn. */
+/* The road car is now their own Gemini art (Dec 17): a cream convertible seen from the front, with the couple
+   painted in each function's outfit. Layers, back to front: the car's back half, the couple (static picture plus the
+   groom's forearm as its own piece, rocked at the elbow for the wave), then the car's front half with the windscreen,
+   so the couple sit behind the glass. The pictures are drawn in their own pixels, scaled to about 84 units wide, with
+   the tyres on the ground line (y 0) and the car centred on x 0. */
+const RIDE_ART = {"W":400,"H":479,"looks":[[["ride-l1-c.webp",51.3,34.7,352,210],["ride-l1-a.webp",369.5,85.7,39,109],[389.2,188.7]],[["ride-l2-c.webp",212.0,30.6,193,214],["ride-l2-a.webp",369.5,82.3,41,113],[389.2,188.7]],[["ride-l3-c.webp",51.7,35.1,351,209],["ride-l3-a.webp",369.5,86.1,39,109],[389.2,188.7]],[["ride-l4-c.webp",51.9,35.3,351,209],["ride-l4-a.webp",369.5,86.3,39,109],[389.2,188.7]],[["ride-l5-c.webp",212.0,5.1,191,239],["ride-l5-a.webp",369.5,86.3,39,109],[389.2,188.7]],[["ride-l6-c.webp",51.7,11.1,351,233],["ride-l6-a.webp",369.5,86.1,39,109],[389.2,188.7]]]};
+const RIDE_K = 0.21;
+function rideArtSrcs() {
+  const out = ["img/ride-car-back.webp", "img/ride-car-front.webp"];
+  RIDE_ART.looks.forEach(([c, a]) => out.push("img/" + c[0], "img/" + a[0]));
+  Object.keys(STOP_ART).forEach(k => out.push(`img/stop-${k}.webp`));
+  return out;
+}
+function PhotoCouple({
+  look,
+  armRef
+}) {
+  const E = React.createElement;
+  const [c, a, pv] = RIDE_ART.looks[Math.max(0, Math.min(RIDE_ART.looks.length - 1, look | 0))];
+  const img = (p, k) => E("image", {
+    key: k,
+    href: "img/" + p[0],
+    x: p[1],
+    y: p[2],
+    width: p[3],
+    height: p[4],
+    preserveAspectRatio: "none"
+  });
+  return E("g", null, img(c, "c"), E("g", {
+    ref: armRef,
+    "data-px": pv[0],
+    "data-py": pv[1]
+  }, img(a, "a")));
+}
+function CarFront({
+  look,
+  prevLook,
+  refs
+}) {
+  const E = React.createElement;
+  const W = RIDE_ART.W,
+    H = RIDE_ART.H;
+  const carImg = (f, k) => E("image", {
+    key: k,
+    href: "img/" + f,
+    x: 0,
+    y: 0,
+    width: W,
+    height: H,
+    preserveAspectRatio: "none"
+  });
+  return E("g", {
+    ref: refs.squash
+  }, E("g", {
+    ref: refs.bob
+  }, E("ellipse", {
+    cx: 0,
+    cy: 1,
+    rx: W * RIDE_K * 0.52,
+    ry: 3.6,
+    fill: "#3b3920",
+    opacity: 0.18
+  }), E("g", {
+    transform: `translate(${(-W * RIDE_K / 2).toFixed(2)},${(-H * RIDE_K).toFixed(2)}) scale(${RIDE_K})`
+  }, carImg("ride-car-back.webp", "back"), E("g", {
+    ref: refs.couple
+  }, E("g", {
+    ref: refs.prevCouple,
+    opacity: 0
+  }, prevLook != null && prevLook !== look && E(PhotoCouple, {
+    look: prevLook,
+    armRef: refs.prevArm
+  })), E("g", {
+    ref: refs.curCouple
+  }, E(PhotoCouple, {
+    look: look,
+    armRef: refs.arm
+  }))), carImg("ride-car-front.webp", "front")), E("g", {
+    ref: refs.sparkle,
+    pointerEvents: "none"
+  }, Array.from({
+    length: 10
+  }, (_, k) => E("path", {
+    key: k,
+    d: "M0,-3.4 L0.8,-0.8 L3.4,0 L0.8,0.8 L0,3.4 L-0.8,0.8 L-3.4,0 L-0.8,-0.8 Z",
+    fill: k % 3 ? "#f3d98a" : "#fffaf0",
+    opacity: 0,
+    stroke: "#c8a04a",
+    strokeWidth: 0.3
+  }))), E("g", {
+    ref: refs.w1
+  }), E("g", {
+    ref: refs.w2
+  })));
+}
 const GULAL = ["rgba(232,69,123,.68)", "rgba(243,156,18,.66)", "rgba(31,181,165,.58)", "rgba(247,208,56,.66)", "rgba(92,184,92,.52)", "rgba(59,130,246,.5)", "rgba(214,72,160,.56)"];
 const PUFFS = [[8, 12], [88, 10], [50, 2], [4, 58], [96, 52], [22, 96], [80, 94]];
 // Each source emits n puffs in a loop; each starts small, rises, swells and fades. Delays spread them so the stream never gaps.
@@ -3839,7 +4566,7 @@ function Smoke() {
     "aria-hidden": "true"
   }, plumes([[0, 1], [100, -1]], 5, 24)));
 }
-const SPARK = ["#ffd36b", "#ff7aa8", "#7fe3d6", "#fff4d6", "#ff9f43", "#c9a7ff"];
+const SPARK = ["#ffd36b", "#ff8fb8", "#bfe0ff", "#fff4d6", "#f7a8c4", "#e7c77a"]; // Dec 11: gold, rose, sky blue and white, to sit with the Reception image
 function Fireworks() {
   const ref = useRef(null);
   useEffect(() => {
@@ -3956,12 +4683,38 @@ function Fireworks() {
 }
 
 /* ---------- Function card (same layout as the invite) ---------- */
+/* Card backgrounds: fetched and decoded ahead, so a card never opens on a blank page (Dec 11) */
+const BG_READY = new Set();
+const BG_LOADING = {};
+function preloadBg(src) {
+  if (!src || BG_LOADING[src]) return;
+  const im = new Image();
+  im.decoding = "async";
+  im.src = src;
+  BG_LOADING[src] = im;
+  const done = () => BG_READY.add(src);
+  (im.decode ? im.decode() : Promise.reject()).then(done, () => {
+    im.complete ? done() : im.addEventListener("load", done, {
+      once: true
+    });
+  });
+}
+function preloadAllBgs(first) {
+  const order = FUNCS.map((f, k) => k);
+  if (first != null) order.sort((a, b) => (a < first) - (b < first) || a - b);
+  order.forEach(k => preloadBg(FUNCS[k].bg));
+}
 function FnCard({
   f
 }) {
+  const [bgOn, setBgOn] = useState(() => !f.bg || BG_READY.has(f.bg));
+  const bgRef = useRef(null);
+  useLayoutEffect(() => {
+    if (!bgOn && bgRef.current && bgRef.current.complete && bgRef.current.naturalWidth) setBgOn(true);
+  }, [f.bg]);
   return /*#__PURE__*/React.createElement("div", {
     className: `fn ${f.cls}`
-  }, f.feathers && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
+  }, f.feathers && !f.bg && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
     className: "feather tl",
     src: "img/feather-tl.webp",
     alt: "",
@@ -3974,12 +4727,18 @@ function FnCard({
     width: "211",
     height: "316"
   })), f.bg && /*#__PURE__*/React.createElement("img", {
-    className: "fbg",
+    className: bgOn ? "fbg ld" : "fbg",
+    ref: bgRef,
     src: f.bg,
     alt: "",
     width: "720",
-    height: "1280"
-  }), f.scene === "ganesh" && /*#__PURE__*/React.createElement("span", {
+    height: "1280",
+    decoding: "async",
+    onLoad: () => {
+      BG_READY.add(f.bg);
+      setBgOn(true);
+    }
+  }), f.scene === "ganesh" && !f.bg && /*#__PURE__*/React.createElement("span", {
     className: "gbg",
     "aria-hidden": "true"
   }), !f.bg && /*#__PURE__*/React.createElement("svg", {
@@ -4003,50 +4762,245 @@ function FnCard({
   }, f.name), /*#__PURE__*/React.createElement("span", {
     className: "ftime",
     "data-in": true
-  }, f.time), /*#__PURE__*/React.createElement("span", {
+  }, f.time), !f.noCardVenue && /*#__PURE__*/React.createElement("span", {
     className: "fvenue",
     "data-in": true
-  }, venueLines(f))));
+  }, venueLines(f)), f.tag && h("span", {
+    className: "fvenue",
+    "data-in": true
+  }, f.tag)));
 }
 
 /* ---------- Cover: Shri Ganesh ---------- */
+/* ---------- Cover (Dec 17): option 2 of the cover preview, "Straight to the gate" ----------
+   Their Shri Ganesh page holds 5 s, then turns by itself like a paper page (right to left) onto their gate picture:
+   road, palace gate with marigolds, and their car with the couple waiting at the bottom left. Hop in drives the car up
+   the road into the arch (it gets smaller as it goes, its size follows its height above the horizon); once it is through,
+   the gate is drawn over it again so only the opening shows it, the view pushes into the arch and the logo page takes over.
+   Units: the card is 360 x 640; the background picture is 864 x 1536 drawn at 360/864; the car picture is 469 x 269. */
+const S2 = (() => {
+  const SB = 360 / 864,
+    SC = { w: 469, h: 269 },
+    SP = { P0: [131.7, 600], C: [208.3, 560], P1: [259.2, 513.3], P2: [283.3, 504.2], s0: .275, yh: 464.2 };
+  const sScale = y => SP.s0 * (y - SP.yh) / (SP.P0[1] - SP.yh);
+  function roadAt(y) {
+    if (y <= SP.P1[1]) { const k = (SP.P1[1] - y) / (SP.P1[1] - SP.P2[1]); return SP.P1[0] + (SP.P2[0] - SP.P1[0]) * k; }
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2, yy = (1 - m) ** 2 * SP.P0[1] + 2 * m * (1 - m) * SP.C[1] + m * m * SP.P1[1]; if (yy > y) lo = m; else hi = m; }
+    const m = (lo + hi) / 2;
+    return (1 - m) ** 2 * SP.P0[0] + 2 * m * (1 - m) * SP.C[0] + m * m * SP.P1[0];
+  }
+  // the gate's front, less its opening (background picture px): drawn again over the car once it is through
+  const S_GATE = [[400, 455], [864, 455], [864, 886], [696, 866], [696, 702], [684, 676], [664, 660], [640, 651], [620, 648], [598, 651], [576, 660], [557, 677], [545, 702], [545, 848], [400, 841]];
+  const TX = {
+    en: { kick: "Buckle Up,", head: "We're Getting Married", a: "Vinamra", amp: "&", b: "Shreya", date: "1st & 2nd February 2027", tag: HASHTAG, tap: "Hop in, let's go to the shaadi" },
+    hi: { kick: "सीट बेल्ट बाँध लीजिए,", head: "हमारी शादी है", a: "विनम्र", amp: "एवं", b: "श्रेया", date: "1 और 2 फ़रवरी 2027", tag: HASHTAG, tap: "बैठ जाइए, शादी में चलते हैं" }
+  };
+  // Hindi names are set larger, so the three lines and the date sit a little further apart
+  const YS = [["s2NameA", "a", 194, 190], ["s2Amp", "amp", 218, 221], ["s2NameB", "b", 244, 253], ["s2Date", "date", 276, 286], ["s2Tag", "tag", 301, 309]];
+  const SHLOKA = ["वक्रतुण्ड", "महाकाय", "सूर्यकोटि", "समप्रभ।", null, "निर्विघ्नं", "कुरु", "मे", "देव", "सर्वकार्येषु", "सर्वदा॥"];
+  const INTRO_MS = 3300, FLIP_S = 1.4, S_DRIVE = 4.2, S_ARCH = 1.1;
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const G = "img/s2-ganesh-up3.webp";
+  let card = null, bob = { y: 0 }, tl = null, flipTw = null, fadeTw = null, hold = 0, going = false, cur = "en";
+  const $ = id => card && card.querySelector("#" + id);
+  function markup() {
+    const gate = "M" + S_GATE.map(([x, y]) => (x * SB).toFixed(1) + "," + ((y + 384) * SB).toFixed(1)).join("L") + "Z";
+    return `<span class="sr2" id="s2Sr"></span>
+<div class="s2stage">
+<svg class="scene" viewBox="0 0 360 640" aria-hidden="true">
+<defs>
+  <clipPath id="s2GateClip"><path d="${gate}"/></clipPath>
+  <filter id="s2ShadowBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="360" height="640" fill="#fef6e3"/>
+<g id="s2Zoom">
+  <image href="img/s2-bg.webp" x="0" y="0" width="360" height="640" preserveAspectRatio="none"/>
+  <text id="s2Kick" x="180" y="84" text-anchor="middle" class="s-kicker"></text>
+  <text id="s2Head" x="180" y="126" text-anchor="middle" class="s-head"></text>
+  <g><path class="s-rule" d="M96,150 H168 M192,150 H264"/><path class="s-gem" d="M180,144 L186,150 L180,156 L174,150 Z"/></g>
+  <text id="s2NameA" x="152" y="194" text-anchor="middle" class="s-name"></text>
+  <text id="s2Amp" x="180" y="218" text-anchor="middle" class="s-amp"></text>
+  <text id="s2NameB" x="208" y="244" text-anchor="middle" class="s-name"></text>
+  <text id="s2Date" x="180" y="276" text-anchor="middle" class="s-wdate"></text>
+  <text id="s2Tag" x="180" y="301" text-anchor="middle" class="s-tag"></text>
+  <g id="s2Car">
+    <ellipse cx="250" cy="226" rx="215" ry="30" transform="rotate(-12 250 226)" fill="#7a6440" opacity=".2" filter="url(#s2ShadowBlur)"/>
+    <image href="img/s2-car.webp" x="0" y="0" width="${SC.w}" height="${SC.h}"/>
+  </g>
+  <g id="s2GateFront" style="visibility:hidden" clip-path="url(#s2GateClip)"><image href="img/s2-bg.webp" x="0" y="0" width="360" height="640" preserveAspectRatio="none"/></g>
+</g>
+</svg>
+<button type="button" class="s2tap" id="s2Tap"><i></i><span id="s2TapT"></span><b class="ring" aria-hidden="true"></b><svg class="nudge" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.6V3.6a1.7 1.7 0 0 1 3.4 0v5.6a1.6 1.6 0 0 1 3.1.4 1.6 1.6 0 0 1 3 .8 1.5 1.5 0 0 1 2.9.6v4.6c0 3.7-2.3 6.2-5.8 6.2h-1.4c-2.1 0-3.6-.8-4.8-2.4l-4.6-6a1.65 1.65 0 0 1 2.5-2.1z"/><path d="M11.4 9.2v3.4M14.5 9.6v3M17.5 10.4v2.4" fill="none"/></svg></button>
+</div>
+<i class="pf-band pf-cast" aria-hidden="true"></i>
+<div class="s2intro" id="s2Intro" aria-hidden="true"><div class="s2art"><i class="s2top"></i><i class="s2bot"></i></div><span class="center om" lang="hi">ॐ श्री गणेशाय नमः</span><span class="center shloka" lang="hi"></span><i class="pf-band pf-bend"></i></div>
+<div class="pf-flap" aria-hidden="true"><div class="pf-back"><div class="s2art"><i class="s2top"></i><i class="s2bot"></i></div><i class="pf-band pf-curl"></i></div></div>`;
+  }
+  // y = where the car's wheels meet the road on the card; fade = how much of the car still shows
+  function place(y, fade) {
+    const x = roadAt(y), s = sScale(y), g = $("s2Car");
+    if (!g) return;
+    g.setAttribute("transform", `translate(${(x - SC.w / 2 * s).toFixed(2)},${(y - SC.h * s + bob.y * s).toFixed(2)}) scale(${s.toFixed(4)})`);
+    g.style.opacity = fade.toFixed(3);
+    $("s2GateFront").style.visibility = y < SP.P1[1] + .5 ? "visible" : "hidden";
+  }
+  function lang(l) {
+    cur = l === "hi" ? "hi" : "en";
+    if (!card) return;
+    const T = TX[cur];
+    $("s2Kick").textContent = T.kick;
+    $("s2Head").textContent = T.head;
+    YS.forEach(([id, k, en, hi]) => { const e = $(id); e.textContent = T[k]; e.setAttribute("y", cur === "hi" ? hi : en); });
+    // "1st & 2nd" (their ask, Dec 21): the st and nd sit small and raised, in lower case
+    if (cur === "en") $("s2Date").innerHTML = '1<tspan class="s-ord" baseline-shift="super">st</tspan> &amp; 2<tspan class="s-ord" baseline-shift="super">nd</tspan> February 2027';
+    $("s2TapT").textContent = T.tap;
+    $("s2Sr").textContent = `${T.kick} ${T.head}. ${T.a} ${T.amp} ${T.b}, ${T.date}. ${T.tag}`;
+  }
+  function pageFlip(intro) {
+    const flap = card.querySelector(".pf-flap"), back = flap.querySelector(".pf-back");
+    const curl = back.querySelector(".pf-curl"), bend = intro.querySelector(".pf-bend"), cast = card.querySelector(".pf-cast");
+    function band(el, x, phi, ox, w, H, op) {
+      el.style.width = w + "px"; el.style.height = 3 * H + "px";
+      el.style.transform = `translate(${x}px,0) rotate(${phi}rad) translate(${ox}px,${-H}px)`;
+      el.style.opacity = op;
+    }
+    return function set(p) {   // 0 = the page lies flat, 1 = the page has turned away
+      const W = card.offsetWidth, H = card.offsetHeight;
+      if (p <= 0 || p >= 1) {
+        intro.style.clipPath = ""; back.style.clipPath = ""; back.style.transform = "";
+        flap.style.visibility = "hidden"; cast.style.opacity = 0; bend.style.opacity = 0;
+        if (p >= 1) gsap.set(intro, { autoAlpha: 0 });
+        return;
+      }
+      const lift = Math.sin(Math.PI * p);
+      const s = W * 0.5 * lift;                 // the bottom right corner leads, as when a hand lifts the page
+      const c = W * (1 - p);                    // middle of the fold line, from the right edge to the spine
+      const fT = c + s / 2, fB = c - s / 2;
+      const len = Math.hypot(fB - fT, H), dx = (fB - fT) / len, dy = H / len;
+      const nx = dy, ny = -dx;
+      const k = 1 - 0.2 * lift;                 // the turned part looks a little narrower because it is curved
+      const a = 1 - (1 + k) * nx * nx, b = -(1 + k) * nx * ny, d = 1 - (1 + k) * ny * ny;
+      const phi = Math.atan2(-(fB - fT), H);
+      intro.style.clipPath = `polygon(${-2 * W}px 0,${fT}px 0,${fB}px ${H}px,${-2 * W}px ${H}px)`;
+      back.style.clipPath = `polygon(${fT}px 0,${3 * W}px 0,${3 * W}px ${H}px,${fB}px ${H}px)`;
+      back.style.transform = `matrix(${a},${b},${b},${d},${fT - a * fT},${-b * fT})`;
+      flap.style.visibility = "visible";
+      band(curl, fT, phi, 0, W, H, 1);
+      band(bend, fT, phi, -W * 0.3, W * 0.3, H, Math.min(1, lift * 1.6));
+      band(cast, fT, phi, 0, W * 0.22, H, Math.min(1, lift * 1.4));
+    };
+  }
+  function playIntro() {
+    const el = $("s2Intro");
+    let n = 0;   // Dec 21, their ask "under 2.5 seconds": first word at 0.35 s, then one every 0.15 s, 0.6 s fade, so the last is in by 2.3 s
+    el.querySelector(".shloka").innerHTML = SHLOKA.map(w => w === null ? "<br>" : `<span class="w" style="animation-delay:${(0.35 + n++ * 0.15).toFixed(2)}s">${w} </span>`).join("");
+    el.classList.add("run");
+    gsap.set(el, { autoAlpha: 1 });
+    const set = pageFlip(el);
+    set(0);
+    // the 3.3 s hold is kept in real time, also for anyone whose phone asks for less motion
+    hold = setTimeout(() => {
+      if (reduceMotion) { fadeTw = gsap.to(el, { autoAlpha: 0, duration: .8, ease: "power1.inOut" }); return; }   // soft fade, no page turn
+      const o = { p: 0 };
+      flipTw = gsap.to(o, { p: 1, duration: FLIP_S, ease: "power2.inOut", onUpdate: () => set(o.p), onComplete: () => set(1) });
+    }, INTRO_MS);
+  }
+  function go(onOpen) {
+    if (going) return;
+    going = true;
+    const zoom = $("s2Zoom");
+    if (reduceMotion) { gsap.set("#s2Tap", { autoAlpha: 0 }); onOpen(); return; }
+    // even speed on the ground: the car crosses the card fast while near and slowly once far away
+    const Z0 = 1 / (SP.P0[1] - SP.yh), Z1 = 1 / (SP.P1[1] - SP.yh), d = { u: 0, v: 0 };
+    const yA = u => SP.yh + 1 / (Z0 + (Z1 - Z0) * u);
+    const aim = { x: 262, y: 474 }, z = { s: 1 };
+    const applyZ = () => zoom.setAttribute("transform", `translate(${(aim.x - aim.x * z.s).toFixed(2)},${(aim.y - aim.y * z.s).toFixed(2)}) scale(${z.s.toFixed(3)})`);
+    tl = gsap.timeline();
+    tl.to("#s2Tap", { autoAlpha: 0, duration: .25 });
+    gsap.to(bob, { y: -1.6, duration: .2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    tl.to(d, { u: 1, duration: S_DRIVE, ease: "power2.in", onUpdate: () => place(yA(d.u), 1) }, .1);
+    // through the arch: on up the road into the light, fading as it goes
+    tl.to(d, { v: 1, duration: S_ARCH, ease: "none", onUpdate: () => place(SP.P1[1] + (SP.P2[1] - SP.P1[1]) * d.v, 1 - smooth(.25, 1, d.v)) }, .1 + S_DRIVE);
+    const ARCH = .1 + S_DRIVE + S_ARCH * .55;
+    tl.to(z, { s: 1.12, duration: ARCH, ease: "sine.inOut", onUpdate: applyZ }, .1);
+    tl.to(z, { s: 3.2, duration: 1.1, ease: "power2.in", onUpdate: applyZ }, ARCH);
+    tl.to(zoom, { opacity: 0, duration: .5, ease: "power1.in" }, ARCH + .6);
+    // the logo page (as before) comes in over the push into the arch
+    tl.call(() => { gsap.killTweensOf(bob); onOpen(); }, null, ARCH + .55);
+  }
+  function mount(el, onOpen) {
+    card = el;
+    going = false;
+    el.innerHTML = markup();
+    lang(cur);
+    place(SP.P0[1], 1);
+    $("s2Tap").addEventListener("click", () => go(onOpen));
+    playIntro();
+  }
+  function unmount() {
+    clearTimeout(hold);
+    [tl, flipTw, fadeTw].forEach(t => t && t.kill());
+    gsap.killTweensOf(bob);
+    tl = flipTw = fadeTw = null;
+    card = null;
+  }
+  return { mount, unmount, lang };
+})();
+
+/* the couple's own car seen side on (Dec 17), driving the logo page's dotted path on the cover-tap run: wheels roll, arms wave.
+   Picture px, measured from their side-view image; the couple are their own layers, grown 1.25x from the seat line so they stay seated */
+const SIDE = { r: 66, ground: 428, mid: 480, body: [32, 81, 830, 287], wheel: 216 * .623, couple: 1.25,
+  wheels: [["rsWheelR", 235, 362, "img/s2-wheel-rear.webp"], ["rsWheelF", 725, 362, "img/s2-wheel-front.webp"]],
+  groom: ["img/s2-side-groom.webp", 384, 81, 138, 146, 512, 226, 0],
+  bride: ["img/s2-side-bride.webp", 208, 106, 167, 121, 370, 226, -8],
+  front: ["img/s2-side-front.webp", 487, 140, 46, 88],
+  arms: [["rsArmB", "img/s2-arm-bride.webp", 206, 236, .31 * 1.25, [22, 155], [327, 172.25], -30, 6, 1.5, 0],
+         ["rsArmG", "img/s2-arm-groom-b.webp", 233, 281, .33 * 1.25, [30, 235], [422, 168.5], 0, 8, 1.15, 1.3]] };
+function sideCarMarkup() {
+  const [bx, by, bw, bh] = SIDE.body, W = SIDE.wheel, C = SIDE.couple;
+  const arm = ([id, src, w, h, sc, [px, py]]) => `<g id="${id}"><image href="${src}" x="${(-px * sc).toFixed(2)}" y="${(-py * sc).toFixed(2)}" width="${(w * sc).toFixed(2)}" height="${(h * sc).toFixed(2)}"/></g>`;
+  const person = ([src, x, y, w, h, ax, ay, dx]) => `<g transform="translate(${ax + dx},${ay}) scale(${C}) translate(${-ax},${-ay})"><image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`;
+  return `<defs><filter id="rsShadowBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+  <g transform="translate(${-SIDE.mid},${-SIDE.ground})">
+    <ellipse cx="${SIDE.mid}" cy="${SIDE.ground - 3}" rx="400" ry="16" fill="#7a6440" opacity=".22" filter="url(#rsShadowBlur)"/>
+    <g id="rsBody"><image href="img/s2-side-car.webp" x="${bx}" y="${by}" width="${bw}" height="${bh}"/>
+      ${arm(SIDE.arms[1])}${person(SIDE.groom)}${person(SIDE.bride)}${arm(SIDE.arms[0])}
+      <image href="${SIDE.front[0]}" x="${SIDE.front[1]}" y="${SIDE.front[2]}" width="${SIDE.front[3]}" height="${SIDE.front[4]}"/>
+    </g>
+    ${SIDE.wheels.map(([id, cx, cy, src]) => `<g id="${id}"><image href="${src}" x="${(cx - W / 2).toFixed(2)}" y="${(cy - W / 2).toFixed(2)}" width="${W.toFixed(2)}" height="${W.toFixed(2)}"/></g>`).join("")}
+  </g>`;
+}
+function sideWave(t) {   // each arm swings a few degrees from the shoulder, at its own pace
+  SIDE.arms.forEach(([id, , , , , , [tx, ty], rest, amp, per, ph]) => {
+    const e = document.getElementById(id);
+    e && e.setAttribute("transform", `translate(${tx},${ty}) rotate(${(rest + Math.sin((t / per + ph) * Math.PI * 2) * amp).toFixed(2)})`);
+  });
+}
+
 function Cover({
   onOpen,
-  coverRef
+  coverRef,
+  lang
 }) {
-  const words = ["वक्रतुण्ड", "महाकाय", "सूर्यकोटि", "समप्रभ।", null, "निर्विघ्नं", "कुरु", "मे", "देव", "सर्वकार्येषु", "सर्वदा॥"];
-  let n = 0;
+  const cardRef = useRef(null);
+  const openRef = useRef(onOpen);
+  openRef.current = onOpen;
+  useLayoutEffect(() => {
+    S2.mount(cardRef.current, () => openRef.current());
+    return () => S2.unmount();
+  }, []);
+  useLayoutEffect(() => S2.lang(lang), [lang]);
   return /*#__PURE__*/React.createElement("div", {
     className: "cover",
     ref: coverRef
-  }, /*#__PURE__*/React.createElement("button", {
-    className: "card c1",
-    type: "button",
-    onClick: onOpen,
-    "aria-label": "Shri Ganesh. Tap to open the invitation"
-  }, /*#__PURE__*/React.createElement("img", {
-    className: "full",
-    src: "img/c1-ganesh.jpg",
-    alt: "",
-    width: "780",
-    height: "1387"
-  }), /*#__PURE__*/React.createElement("span", {
-    className: "center om",
-    lang: "hi"
-  }, "\u0950 \u0936\u094D\u0930\u0940 \u0917\u0923\u0947\u0936\u093E\u092F \u0928\u092E\u0903"), /*#__PURE__*/React.createElement("span", {
-    className: "center shloka",
-    lang: "hi"
-  }, words.map((w, k) => w === null ? /*#__PURE__*/React.createElement("br", {
-    key: k
-  }) : /*#__PURE__*/React.createElement("span", {
-    key: k,
-    className: "w",
-    style: {
-      animationDelay: (0.7 + n++ * 0.28).toFixed(2) + "s"
-    }
-  }, w, " "))), /*#__PURE__*/React.createElement("span", {
-    className: "center tapcue"
-  }, /*#__PURE__*/React.createElement("i", null), "Tap to begin the journey")));
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "card c2cover",
+    ref: cardRef,
+    role: "group",
+    "aria-label": lang === "hi" ? "शादी का निमंत्रण" : "Wedding invitation",
+    "data-noi18n": true
+  }));
 }
 
 /* ---------- Invitation sheet ---------- */
@@ -4105,27 +5059,7 @@ function IntroSheet({
   }, "Shri Madhav Ladha & Smt. Meena Ladha"), /*#__PURE__*/React.createElement(CalAdd, null), /*#__PURE__*/React.createElement("p", {
     className: "venue",
     "data-reveal": true
-  }, VENUE, ",", /*#__PURE__*/React.createElement("br", null), ADDRESS), /*#__PURE__*/React.createElement("div", {
-    className: "blessings",
-    "data-reveal": true
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "italic"
-  }, "With the blessings of"), /*#__PURE__*/React.createElement("p", {
-    className: "name sm"
-  }, "Lt. Shri Govind Narayan Rathi"), /*#__PURE__*/React.createElement("p", {
-    className: "and"
-  }, "and"), /*#__PURE__*/React.createElement("p", {
-    className: "name sm"
-  }, "Smt. Shashi Bala Rathi"), /*#__PURE__*/React.createElement("span", {
-    className: "pair-gap",
-    "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement("p", {
-    className: "name sm"
-  }, "Shri Gopal Ji Ladha"), /*#__PURE__*/React.createElement("p", {
-    className: "and"
-  }, "and"), /*#__PURE__*/React.createElement("p", {
-    className: "name sm"
-  }, "Smt. Sarla Devi Ladha"))), /*#__PURE__*/React.createElement("div", {
+  }, VENUE, ",", /*#__PURE__*/React.createElement("br", null), ADDRESS)), /*#__PURE__*/React.createElement("div", {
     className: "sheetActions"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -4173,7 +5107,11 @@ function Wishes() {
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
   const ready = name.trim() && msg.trim();
-  const href = num => "https://wa.me/" + num + "?text=" + encodeURIComponent(msg.trim() + "\n\n- " + name.trim());
+  const hint = e => !ready && nudge(e.currentTarget.closest("form").querySelector(".wa-note"));
+  // the wish as agreed Dec 19: greeting, their note, signed with their name, then where it came from; Hindi when the invite is in Hindi
+  const wish = who => LANG === "hi" ? "नमस्ते " + (who === "Vinamra" ? "विनम्र" : "श्रेया") + "! 🎉\n\n" + msg.trim() + "\n\nढेर सारे प्यार के साथ,\n" + name.trim() + " ❤️\n\nहमारे विवाह निमंत्रण से भेजा गया · 2 फ़रवरी 2027" : "Hi " + who + "! 🎉\n\n" + msg.trim() + "\n\nWith love,\n" + name.trim() + " ❤️\n\nSent from our wedding invite · 2 Feb 2027";
+  // api.whatsapp.com/send, not wa.me: wa.me's redirect can turn emoji into "?" (Dec 21)
+  const href = (num, who) => "https://api.whatsapp.com/send?phone=" + num + "&text=" + encodeURIComponent(wish(who));
   return /*#__PURE__*/React.createElement("section", {
     className: "panel"
   }, /*#__PURE__*/React.createElement("img", {
@@ -4196,7 +5134,10 @@ function Wishes() {
     onChange: e => setName(e.target.value),
     placeholder: "Your name",
     maxLength: 80,
-    autoComplete: "name"
+    autoComplete: "name",
+    autoCapitalize: "words",
+    autoCorrect: "off",
+    spellCheck: false
   }), /*#__PURE__*/React.createElement("label", {
     htmlFor: "wishMsg",
     className: "sr"
@@ -4210,16 +5151,18 @@ function Wishes() {
     className: "wa-btns"
   }, /*#__PURE__*/React.createElement("a", {
     className: "wa-btn",
-    href: ready ? href("917354513427") : undefined,
+    href: ready ? href("917354513427", "Vinamra") : undefined,
     "aria-disabled": !ready,
+    onClick: hint,
     target: "_blank",
     rel: "noopener"
   }, "Send to ", /*#__PURE__*/React.createElement("b", null, "Vinamra"), " ", /*#__PURE__*/React.createElement(SideTag, {
     side: "groom"
   })), /*#__PURE__*/React.createElement("a", {
     className: "wa-btn",
-    href: ready ? href("916262734181") : undefined,
+    href: ready ? href("916262734181", "Shreya") : undefined,
     "aria-disabled": !ready,
+    onClick: hint,
     target: "_blank",
     rel: "noopener"
   }, "Send to ", /*#__PURE__*/React.createElement("b", null, "Shreya"), " ", /*#__PURE__*/React.createElement(SideTag, {
@@ -4228,15 +5171,35 @@ function Wishes() {
     className: "wa-note"
   }, ready ? "Each button opens WhatsApp with your wish ready to send." : "Add your name and a message to send it.")));
 }
+// true inside claude.ai's preview frame, where the page may not call other sites (the RSVP sheet works only on the guest link)
+const IN_PREVIEW = (() => {
+  try {
+    return window.top !== window;
+  } catch (e) {
+    return true;
+  }
+})();
+// the number as the sheet keeps it: an Indian one as its 10 digits, any other as + and its country code, "" while it isn't a full number
+function fullPhone(s) {
+  const abroad = /^[\s-]*(\+|00)/.test(s),
+    d = s.replace(/\D/g, "").replace(/^00(11)?/, ""); // 0011 is how Australia dials abroad
+  const inr = d.match(abroad ? /^910?([1-9]\d{9})$/ : /^(?:0?910?|0)?([1-9]\d{9})$/);
+  if (inr) return inr[1];
+  // shortcut: a local 0 after the country code (+44 07911…) is dropped only for these countries, add one if a guest needs it; Italy keeps its 0
+  return abroad && /^(?!91)[1-9]\d{7,14}$/.test(d) ? "+" + d.replace(/^(971|966|977|880|353|254|44|61|64|49|41|46|33|31|27|60|66|81|94)0/, "$1") : "";
+}
 function Rsvp() {
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState(""); // the sheet keeps one row per phone number (Dec 21)
+  const phoneFull = fullPhone(phone);
   const [going, setGoing] = useState(true);
   const [count, setCount] = useState(1);
   const [cer, setCer] = useState([]);
   const [note, setNote] = useState("");
   const toggle = n => setCer(c => c.includes(n) ? c.filter(x => x !== n) : [...c, n]);
-  const ready = name.trim() && (!going || cer.length);
-  const lines = ["RSVP for the wedding of Vinamra & Shreya", "Name: " + name.trim()];
+  const allPicked = FUNCS.every(f => cer.includes(f.name));
+  const ready = name.trim() && phoneFull && (!going || cer.length);
+  const lines = ["RSVP for the wedding of Vinamra & Shreya", "Name: " + name.trim(), "Phone: " + phone.trim()];
   if (going) {
     lines.push("Attending: Yes", "Guests: " + count, "Ceremonies: " + FUNCS.filter(f => cer.includes(f.name)).map(f => f.name).join(", "));
   } else lines.push("Attending: Regretfully declining");
@@ -4245,7 +5208,8 @@ function Rsvp() {
   const [sent, setSent] = useState(""); // "", "sending", "done", "error"
   async function submit(e) {
     e.preventDefault();
-    if (!ready || sent === "sending") return;
+    if (!ready) return nudge(e.currentTarget.querySelector(".rs-hint:not([role=alert])")); // a tap on the dimmed Submit, or Enter, points at what is missing
+    if (sent === "sending" || sent === "done") return; // Enter in the name field would post a second row
     if (!RSVP_SHEET_URL) return window.open(href, "_blank", "noopener"); // shortcut: WhatsApp until the sheet URL is set, then the sheet
     setSent("sending");
     const ceremonies = going ? FUNCS.filter(f => cer.includes(f.name)).map(f => f.name).join(", ") : "";
@@ -4254,8 +5218,10 @@ function Rsvp() {
       await fetch(RSVP_SHEET_URL, {
         method: "POST",
         mode: "no-cors",
+        signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, // a stalled connection shows the WhatsApp fallback
         body: new URLSearchParams({
           name: name.trim(),
+          phone: phoneFull,
           attending: going ? "Yes" : "No",
           guests: going ? count : 0,
           ceremonies,
@@ -4263,6 +5229,7 @@ function Rsvp() {
         })
       });
       setSent("done");
+      if (going) petals(14); // a small shower for a yes
     } catch {
       setSent("error");
     }
@@ -4289,7 +5256,23 @@ function Rsvp() {
     onChange: e => setName(e.target.value),
     placeholder: "Full name",
     maxLength: 80,
-    autoComplete: "name"
+    autoComplete: "name",
+    autoCapitalize: "words",
+    autoCorrect: "off",
+    spellCheck: false,
+    readOnly: sent === "done"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "rs-q",
+    htmlFor: "rsPhone"
+  }, "Phone number"), /*#__PURE__*/React.createElement("input", {
+    id: "rsPhone",
+    type: "tel",
+    inputMode: "tel",
+    value: phone,
+    onChange: e => setPhone(e.target.value.replace(/[०-९]/g, c => c.charCodeAt(0) - 0x966).replace(/[^\d+\s-]/g, "")), // no maxLength: it cut pasted numbers short
+    placeholder: "10-digit mobile number",
+    autoComplete: "tel",
+    readOnly: sent === "done"
   })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "rs-q"
   }, "Will you be there?"), /*#__PURE__*/React.createElement("div", {
@@ -4330,8 +5313,8 @@ function Rsvp() {
   }, "Which ceremonies?"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: "rs-all",
-    onClick: () => setCer(FUNCS.map(f => f.name))
-  }, "All ", NUM_WORDS[FUNCS.length])), /*#__PURE__*/React.createElement("div", {
+    onClick: () => setCer(allPicked ? [] : FUNCS.map(f => f.name)) // once all six are picked it clears them (Dec 21)
+  }, allPicked ? "Clear all" : ["All ", NUM_WORDS[FUNCS.length]])), /*#__PURE__*/React.createElement("div", {
     className: "rs-tiles"
   }, FUNCS.map(f => /*#__PURE__*/React.createElement("button", {
     key: f.name,
@@ -4340,7 +5323,7 @@ function Rsvp() {
     role: "checkbox",
     "aria-checked": cer.includes(f.name),
     onClick: () => toggle(f.name)
-  }, /*#__PURE__*/React.createElement("b", null, f.name), /*#__PURE__*/React.createElement("span", null, f.short.slice(0, 3), " ", f.t))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("b", null, f.name), /*#__PURE__*/React.createElement("span", null, f.short.slice(0, 3), " ", /*#__PURE__*/React.createElement("i", null, f.t)))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "rs-q",
     htmlFor: "rsNote"
   }, "A note for us (optional)"), /*#__PURE__*/React.createElement("textarea", {
@@ -4352,20 +5335,22 @@ function Rsvp() {
   })), sent === "done" ? /*#__PURE__*/React.createElement("p", {
     className: "rs-done",
     role: "status"
-  }, LANG === "hi" ? "धन्यवाद, " + name.trim().split(" ")[0] + "! आपका जवाब हमें मिल गया है।" : "Thank you, " + name.trim().split(" ")[0] + "! Your reply has reached us.") : /*#__PURE__*/React.createElement("button", {
+  }, LANG === "hi" ? "धन्यवाद, " + tnorm(name) + "! आपका जवाब हमें मिल गया है।" : "Thank you, " + tnorm(name) + "! Your reply has reached us.") : /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "rs-send",
-    disabled: !ready || sent === "sending"
+    disabled: sent === "sending",
+    "aria-disabled": !ready,
+    "aria-busy": sent === "sending"
   }, sent === "sending" ? "Sending…" : "Submit"), sent === "error" && /*#__PURE__*/React.createElement("p", {
     className: "rs-hint",
     role: "alert"
-  }, "That didn't go through. ", /*#__PURE__*/React.createElement("a", {
+  }, IN_PREVIEW ? "This preview can't reach the RSVP sheet. Your guest link can. " : "That didn't go through. ", /*#__PURE__*/React.createElement("a", {
     href: href,
     target: "_blank",
     rel: "noopener"
-  }, "Send it on WhatsApp instead"), "."), !sent && /*#__PURE__*/React.createElement("p", {
+  }, "Send it on WhatsApp instead"), "."), (!sent || sent === "error" && !ready) && /*#__PURE__*/React.createElement("p", {
     className: "rs-hint"
-  }, ready ? "Your reply goes straight to the family." : going ? "Add your name and pick a ceremony to reply." : "Add your name to reply.")), /*#__PURE__*/React.createElement("div", {
+  }, ready ? "Your reply goes straight to the family." : phone.trim() && !phoneFull ? "Check the phone number: 10 digits, or + and the country code if outside India." : going ? "Add your name, phone number and pick a ceremony to reply." : "Add your name and phone number to reply.")), /*#__PURE__*/React.createElement("div", {
     className: "contacts"
   }, /*#__PURE__*/React.createElement("p", {
     className: "eyebrow"
@@ -4393,6 +5378,7 @@ function Finale({
   setLang
 }) {
   const cd = useCountdown(WEDDING_AT);
+  const past = Date.now() > Date.parse(WEDDING_AT) + 864e5; // after 2 Feb the countdown panel keeps only the ceremony list
   const pad = v => String(v).padStart(2, "0");
   return /*#__PURE__*/React.createElement("div", {
     className: "finale",
@@ -4409,8 +5395,8 @@ function Finale({
   })), /*#__PURE__*/React.createElement("section", {
     className: "panel venue-panel"
   }, /*#__PURE__*/React.createElement("img", {
-    className: "corner tr",
-    src: "img/c8-tr.jpg",
+    className: "corner tr garland",
+    src: "img/fl-c-garland.webp",
     alt: ""
   }), /*#__PURE__*/React.createElement("p", {
     className: "eyebrow"
@@ -4422,9 +5408,9 @@ function Finale({
     lang: lang
   }), /*#__PURE__*/React.createElement("section", {
     className: "panel days-panel"
-  }, /*#__PURE__*/React.createElement("p", {
+  }, !past && /*#__PURE__*/React.createElement("p", {
     className: "eyebrow"
-  }, "Counting down"), cd.done ? /*#__PURE__*/React.createElement("p", {
+  }, "Counting down"), past ? null : cd.done ? /*#__PURE__*/React.createElement("p", {
     className: "name cd-done"
   }, "The wedding day is here") : /*#__PURE__*/React.createElement("div", {
     className: "cd",
@@ -4447,14 +5433,11 @@ function Finale({
     className: "ln"
   }, /*#__PURE__*/React.createElement("b", null, f.name), /*#__PURE__*/React.createElement("small", null, venueLines(f, true))), /*#__PURE__*/React.createElement("span", {
     className: "when"
-  }, f.short, /*#__PURE__*/React.createElement("small", null, f.t)))))), /*#__PURE__*/React.createElement(PreWedding, null), /*#__PURE__*/React.createElement(Wishes, null), /*#__PURE__*/React.createElement(Rsvp, null), /*#__PURE__*/React.createElement("div", {
-    className: "endActions"
-  }, /*#__PURE__*/React.createElement("button", {
-    id: "replay",
-    className: "primary",
-    onClick: onReplay
-  }, "Replay the journey")), /*#__PURE__*/React.createElement(Closing, {
-    finaleRef: finaleRef
+  }, f.short, /*#__PURE__*/React.createElement("small", null, f.t)))))), /*#__PURE__*/React.createElement(Rsvp, null), PHOTOS.length > 0 && /*#__PURE__*/React.createElement(PreWedding, {
+    lang: lang
+  }), /*#__PURE__*/React.createElement(Wishes, null), /*#__PURE__*/React.createElement(Closing, {
+    onReplay: onReplay,
+    lang: lang
   })));
 }
 
@@ -4467,7 +5450,7 @@ function inviteUrl() {
   return INVITE_FALLBACK_URL;
 }
 function shareText() {
-  return LANG === "hi" ? "विनम्र एवं श्रेया के विवाह में आप सादर आमंत्रित हैं। 1–2 फ़रवरी 2027, हेवन स्पेस रिसॉर्ट, इंदौर। निमंत्रण यहाँ देखें: " + inviteUrl() : "You're invited to Vinamra & Shreya's wedding, 1–2 February 2027 at Heaven Space Resort, Indore. Open the invitation: " + inviteUrl();
+  return LANG === "hi" ? "विनम्र एवं श्रेया के विवाह में आप सादर आमंत्रित हैं। 1–2 फ़रवरी 2027, हेवन स्पेस रिसॉर्ट, इंदौर। निमंत्रण यहाँ देखें: " + inviteUrl() + "\n\n" + HASHTAG : "You're invited to Vinamra & Shreya's wedding, 1–2 February 2027 at Heaven Space Resort, Indore. Open the invitation: " + inviteUrl() + "\n\n" + HASHTAG;
 }
 function copyText(s) {
   const legacy = () => {
@@ -4487,29 +5470,71 @@ function copyText(s) {
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(s).then(() => true, legacy);
   return Promise.resolve(legacy());
 }
+/* Dec 21: the ending is a journey ticket (their pick Dec 20): From your home to Heaven Space, the couple's side-view car looping on a dotted road,
+   names, date, Varmaala time, venue, a WITH LOVE stamp, and a perforated strip with Share / Copy link / Replay. Maroon only as accents.
+   Their pink-tinted lotus divider (gold outline kept) sits above it. Text is chosen by language here, so the subtree is left out of the page's word-swap. */
 function Closing({
-  finaleRef
+  onReplay,
+  lang
 }) {
+  const hi = lang === "hi";
+  const L = (en, hiTx) => hi ? hiTx : en;
   const [copied, setCopied] = useState(false);
   const tRef = useRef(0);
+  const pathRef = useRef(null);
+  const carRef = useRef(null);
   useEffect(() => () => clearTimeout(tRef.current), []);
   const copy = () => copyText(inviteUrl()).then(ok => {
     if (!ok) {
-      window.prompt("Copy this link", inviteUrl());
+      window.prompt(L("Copy this link", "यह लिंक कॉपी करें"), inviteUrl());
       return;
     }
     setCopied(true);
     clearTimeout(tRef.current);
     tRef.current = setTimeout(() => setCopied(false), 2200);
   });
-  const top = () => {
-    const sc = finaleRef.current;
-    if (sc) sc.scrollTo({
-      top: 0,
-      behavior: reduceMotion ? "auto" : "smooth"
+  // the car drives the road all the time while the ticket is on screen: in from the left, out on the right, round again
+  useEffect(() => {
+    const car = carRef.current, road = pathRef.current;
+    if (!car || !road) return;
+    car.innerHTML = sideCarMarkup().replace(/rs(WheelR|WheelF|ArmB|ArmG|ShadowBlur|Body)/g, "tk$1");
+    const wave = t => SIDE.arms.forEach(([id, , , , , , [tx, ty], rest, amp, per, ph]) => {
+      const e = car.querySelector("#" + id.replace(/^rs/, "tk"));
+      e && e.setAttribute("transform", `translate(${tx},${ty}) rotate(${(rest + (reduceMotion ? 0 : Math.sin((t / per + ph) * Math.PI * 2) * amp)).toFixed(2)})`);
     });
-  };
-  const ico = d => h("svg", {
+    const wheels = SIDE.wheels.map(([id, cx, cy]) => [car.querySelector("#" + id.replace(/^rs/, "tk")), cx, cy]);
+    const LAP = 7; // seconds for one pass
+    let raf = 0, on = false;
+    const frame = now => {
+      const T = now / 1000, pw = road.clientWidth, cw = car.clientWidth;
+      wave(T);
+      if (pw && cw) {
+        const x = -cw + T % LAP / LAP * (pw + cw);
+        car.style.transform = `translateX(${x.toFixed(1)}px)`;
+        const r = x / (cw * .0745) * 57.3; // the wheel's radius is about 7.45% of the car's width
+        wheels.forEach(([e, cx, cy]) => e && e.setAttribute("transform", `rotate(${r.toFixed(1)} ${cx} ${cy})`));
+      }
+      if (on) raf = requestAnimationFrame(frame);
+    };
+    const park = () => {
+      wave(0);
+      car.style.transform = `translateX(${((road.clientWidth - car.clientWidth) / 2).toFixed(1)}px)`;
+    };
+    if (reduceMotion) {
+      park();
+      addEventListener("resize", park);
+      return () => removeEventListener("resize", park);
+    }
+    const start = () => { if (!on) { on = true; raf = requestAnimationFrame(frame); } };
+    const stop = () => { on = false; cancelAnimationFrame(raf); };
+    let io = null;
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(es => es[0].isIntersecting ? start() : stop());
+      io.observe(road);
+    } else start();
+    return () => { stop(); io && io.disconnect(); };
+  }, []);
+  const ico = (d, fill) => h("svg", {
     viewBox: "0 0 24 24",
     "aria-hidden": "true"
   }, h("path", {
@@ -4519,13 +5544,25 @@ function Closing({
     strokeWidth: 1.8,
     strokeLinecap: "round",
     strokeLinejoin: "round"
+  }), fill && h("path", {
+    d: fill,
+    fill: "currentColor"
   }));
   const spark = (x, y, s) => h("path", {
     d: `M${x},${y - s} Q${x + s * .18},${y - s * .18} ${x + s},${y} Q${x + s * .18},${y + s * .18} ${x},${y + s} Q${x - s * .18},${y + s * .18} ${x - s},${y} Q${x - s * .18},${y - s * .18} ${x},${y - s} Z`,
     fill: "#c9a96a"
   });
+  const kv = (k, v, cls) => h("div", {
+    className: cls
+  }, h("span", {
+    className: "tk-k"
+  }, k), h("span", {
+    className: "tk-v"
+  }, v));
   return h("section", {
-    className: "closing"
+    className: "closing tk-closing",
+    "data-noi18n": true,
+    "aria-label": L("Closing", "समापन")
   }, h("svg", {
     className: "orn",
     viewBox: "0 0 400 64",
@@ -4538,10 +5575,10 @@ function Closing({
     y2: 1
   }, h("stop", {
     offset: 0,
-    stopColor: "#e3c98f"
+    stopColor: "#fbd3dc"
   }), h("stop", {
     offset: 1,
-    stopColor: "#a6824f"
+    stopColor: "#e07f95"
   })), h("linearGradient", {
     id: "ornL",
     x1: 0,
@@ -4616,56 +5653,79 @@ function Closing({
     r: 2.2,
     fill: "#fffaf0"
   }), spark(30, 24, 4.5), spark(370, 24, 4.5), spark(64, 12, 3), spark(338, 12, 3)), h("p", {
-    className: "closing-msg"
-  }, "We can't wait to celebrate love, laughter and memories to keep with our dear family and friends."), h("p", {
-    className: "closing-from"
-  }, "With warm regards from the Rathi & Ladha families"), h("div", {
-    className: "closing-btns"
+    className: "eyebrow"
+  }, L("Until we meet", "मिलते हैं")), h("p", {
+    className: "tk-msg"
+  }, L("We can't wait to celebrate love, laughter and memories to keep with our dear family and friends.", "अपने प्रिय परिवार और मित्रों के साथ प्रेम, हँसी और यादगार पलों का उत्सव मनाने की हमें प्रतीक्षा है।")), h("div", {
+    className: "tk"
+  }, h("span", {
+    className: "tk-band",
+    "aria-hidden": "true"
+  }), h("div", {
+    className: "tk-hd"
+  }, h("span", {
+    className: "tk-eb"
+  }, L("Wedding special", "विवाह विशेष"), " · ", h("b", null, "Nº 0202")), h("span", {
+    className: "tk-sh",
+    lang: "hi"
+  }, "शुभ विवाह")), h("div", {
+    className: "tk-route"
+  }, h("div", {
+    className: "tk-ends"
+  }, kv(L("From", "कहाँ से"), L("Your home", "आपका घर")), kv(L("To", "कहाँ तक"), L("Heaven Space", "हेवन स्पेस"), "tk-to")), h("div", {
+    className: "tk-path",
+    ref: pathRef,
+    "aria-hidden": "true"
+  }, h("span", {
+    className: "tk-end a"
+  }), h("span", {
+    className: "tk-end b"
+  }), h("svg", {
+    ref: carRef,
+    viewBox: "-470 -400 900 425"
+  }))), h("div", {
+    className: "tk-who"
+  }, h("span", {
+    className: "tk-k"
+  }, L("Travelling with", "सहयात्री")), h("p", {
+    className: "tk-names"
+  }, L("Vinamra", "विनम्र"), h("i", null, L("&", "एवं")), L("Shreya", "श्रेया")), h("p", {
+    className: "tk-tag"
+  }, HASHTAG)), h("div", {
+    className: "tk-grid"
+  }, kv(L("Date", "तिथि"), L("2 February 2027", "2 फ़रवरी 2027")), kv(L("Varmaala", "वरमाला"), L("12:45 PM", "दोपहर 12:45")), kv(L("Venue", "स्थान"), L("Heaven Space Resort, Indore", "हेवन स्पेस रिसॉर्ट, इंदौर")), h("div", {
+    className: "tk-stampc"
+  }, h("div", {
+    className: "tk-stamp"
+  }, L("WITH LOVE", "सप्रेम"), h("small", null, L("Rathi & Ladha Family", "राठी एवं लड्ढा परिवार"))))), h("span", {
+    className: "tk-notch l",
+    "aria-hidden": "true"
+  }), h("span", {
+    className: "tk-notch r",
+    "aria-hidden": "true"
+  })), h("div", {
+    className: "tk-stub"
   }, h("a", {
-    className: "cbtn wa",
+    className: "tk-sb primary",
     href: "https://wa.me/?text=" + encodeURIComponent(shareText()),
     target: "_blank",
     rel: "noopener"
-  }, ico("M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 10.5l6.8-4M8.6 13.5l6.8 4"), "Share on WhatsApp"), h("button", {
+  }, ico("M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.6z", "M9 8.6c.3 2.6 2.8 5.2 5.6 5.7l1.1-1.2-1.6-.9-.8.8c-1-.4-2-1.4-2.5-2.5l.8-.8-.9-1.6z"), h("span", null, L("Share", "शेयर करें"))), h("button", {
     type: "button",
-    className: "cbtn" + (copied ? " done" : ""),
+    className: "tk-sb" + (copied ? " done" : ""),
     onClick: copy
   }, copied ? ico("M5 12.5l4.5 4.5L19 7.5") : ico("M9 9h10v11H9zM5 15V4h10"), h("span", {
     key: copied ? "c" : "n"
-  }, copied ? "Link copied" : "Copy Invitation Link")), h("button", {
+  }, copied ? L("Copied", "कॉपी हुआ") : L("Copy link", "लिंक कॉपी करें"))), h("button", {
     type: "button",
-    className: "cbtn gold",
-    onClick: top
-  }, ico("M12 19V5M6 11l6-6 6 6"), "Back to Top")), h("footer", {
-    className: "closing-foot"
-  }, h("p", {
-    className: "cf-where"
-  }, h("svg", {
-    viewBox: "0 0 24 24",
-    "aria-hidden": "true"
-  }, h("path", {
-    d: "M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.7
-  }), h("circle", {
-    cx: 12,
-    cy: 10,
-    r: 2.3,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.7
-  })), h("span", null, "Heaven Space Resort, Mhow‑Manpur Road, Indore")), h("p", {
-    className: "cf-when"
-  }, "1–2 February 2027"), h("p", {
-    className: "cf-love"
-  }, h("span", null, "Crafted with love for Vinamra & Shreya"), h("svg", {
-    viewBox: "0 0 24 24",
-    "aria-hidden": "true"
-  }, h("path", {
-    d: "M12 20.5S3.5 15 3.5 9.2A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.6C20.5 15 12 20.5 12 20.5z",
-    fill: "#8e1b3a"
-  })))));
+    id: "replay",
+    className: "tk-sb",
+    onClick: onReplay
+  }, ico("M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.2v4.3h4.3"), h("span", null, L("Replay", "दोबारा देखें")))), h("img", {
+    className: "tk-peony",
+    src: "img/fl-d-row.webp",
+    alt: ""
+  }));
 }
 
 /* ---------- App ---------- */
@@ -4707,11 +5767,166 @@ function App() {
   };
   const armApply = useRef(() => {});
   useLayoutEffect(() => armApply.current(), [look, prevLook]);
+  const rideRef = useRef(null);
+  const ridePathRef = useRef(null);
+  const rideCarRef = useRef(null);
+  const rideScale = useRef(0.83);
+  const rideSideRef = useRef(null);
+  const rideSideScale = useRef(0.18);
+  useLayoutEffect(() => {
+    if (rideSideRef.current) rideSideRef.current.innerHTML = sideCarMarkup();
+  }, []);
+  useEffect(() => {
+    // decode the logo ahead, so the first run (the cover tap) does not stall while the phone unpacks it
+    const im = new Image();
+    im.src = "img/logo.webp";
+    im.decode && im.decode().catch(() => {});
+    // then the six card backgrounds, first card first, while the guest reads the cover and the invitation
+    const t = setTimeout(() => preloadAllBgs(0), 700);
+    // the road car and its six outfits, so an outfit change never waits on a picture
+    rideArtSrcs().forEach(preloadBg);
+    return () => clearTimeout(t);
+  }, []);
+  /* the road is drawn in screen pixels for the screen at hand, so on a wide or landscape screen it stays in view:
+     it runs from a quarter-screen off the left edge to a quarter off the right, 78% of the way down,
+     and the car and the road's bends grow with the screen (a 393px phone is the base) */
+  function sizeRide() {
+    const path = ridePathRef.current;
+    if (!path) return;
+    const W = window.innerWidth,
+      H = window.innerHeight,
+      u = Math.min(W, H * 0.56) / 393,
+      ay = 1.33 * u,
+      y0 = H * (rideRef.current && rideRef.current.classList.contains("bless") ? 0.82 : 0.78),
+      X = f => (f * W).toFixed(1),
+      Y = d => (y0 + d * ay).toFixed(1);
+    rideScale.current = 0.83 * u;
+    rideSideScale.current = 0.135 * 0.83 * u / 0.62; // their side-view car, 1.44x the drawn car, as on the cover preview's logo page
+    path.ownerSVGElement.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    path.setAttribute("d", `M${X(-0.25)},${Y(0)} C${X(10 / 360)},${Y(-50)} ${X(80 / 360)},${Y(60)} ${X(0.5)},${Y(20)} S${X(330 / 360)},${Y(-60)} ${X(1.25)},${Y(0)}`);
+    path.setAttribute("stroke-width", Math.min(4.6, 3.7 * u).toFixed(1));
+    path.setAttribute("stroke-dasharray", `1 ${(12 * u).toFixed(1)}`);
+  }
+  const riding = useRef(false);
+  const rideTl = useRef(null);
+  const rideRefs = {
+    squash: useRef(null),
+    bob: useRef(null),
+    couple: useRef(null),
+    arm: useRef(null),
+    w1: useRef(null),
+    w2: useRef(null),
+    prevArm: useRef(null),
+    prevCouple: useRef(null),
+    curCouple: useRef(null),
+    sparkle: useRef(null)
+  };
+  function placeRideCar(q) {
+    const path = ridePathRef.current;
+    if (!path || !rideCarRef.current) return;
+    const L = path.getTotalLength();
+    const a = path.getPointAtLength(L * q),
+      b = path.getPointAtLength(Math.min(L, L * q + 6)),
+      c = path.getPointAtLength(Math.max(0, L * q - 6));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+    // Dec 17: their own side-view car drives the path on every run (cover tap, Drive to the venue, Replay) instead of the drawn car
+    const side = !!rideSideRef.current;
+    rideCarRef.current.style.display = side ? "none" : "";
+    if (rideSideRef.current) rideSideRef.current.style.display = side ? "" : "none";
+    if (side) {
+      const sc = rideSideScale.current,
+        rotS = (L * q / sc / SIDE.r * 180 / Math.PI) % 360,
+        // wheels roll without slipping
+        bobS = Math.sin(q * Math.PI * 2 * 14) * 2.2; // the body rides a little on its springs, wheels stay down
+      rideSideRef.current.setAttribute("transform", `translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) rotate(${(ang * .7).toFixed(1)}) scale(${sc.toFixed(4)})`);
+      const body = document.getElementById("rsBody");
+      body && body.setAttribute("transform", `translate(0,${bobS.toFixed(2)})`);
+      SIDE.wheels.forEach(([id, cx, cy]) => {
+        const e = document.getElementById(id);
+        e && e.setAttribute("transform", `rotate(${rotS.toFixed(1)} ${cx} ${cy})`);
+      });
+      sideWave(performance.now() / 1000);
+      return;
+    }
+    rideCarRef.current.setAttribute("transform", `translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) rotate(${(ang * .6).toFixed(1)}) scale(${rideScale.current.toFixed(3)})`);
+    const rot = (q * 2600 % 360).toFixed(1);
+    rideRefs.w1.current && rideRefs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`);
+    rideRefs.w2.current && rideRefs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
+  }
+  /* the logo page covers the screen for about 4.5 s (their ask, Dec 9) while the car drives the whole dotted path, off-screen to off-screen: `under` runs once it is fully in, `reveal` as it starts to fade, `done` at the end */
+  /* short: the cover-tap run; the car starts off the page once the screen is fully in, so it is seen driving in, as on Replay.
+     Dec 12: it now carries the blessings, so it runs 5.6 s in all (was 2.7 s): the heading and the two families settle in by about 1.2 s and hold some 4 s to be read */
+  function ride(under, reveal, done, short) {
+    if (!rideRef.current || reduceMotion && !short) { // reduced motion keeps the cover-tap run, as fades, because it carries the blessings
+      under && under();
+      reveal && reveal();
+      done && done();
+      return;
+    }
+    riding.current = true;
+    const el = rideRef.current,
+      o = {
+        q: 0
+      };
+    el.classList.toggle("bless", !!short);
+    sizeRide();
+    placeRideCar(o.q);
+    el.classList.add("on");
+    const tl = rideTl.current = gsap.timeline({
+      onComplete: () => {
+        el.classList.remove("on");
+        riding.current = false;
+        done && done();
+      }
+    });
+    tl.fromTo(el, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 0.35,
+      ease: "power1.out"
+    }, 0);
+    const T = short ? {
+      car: 0.3,
+      dur: 4.9,
+      reveal: 5.05,
+      fade: 5.15
+    } : {
+      car: 0,
+      dur: 4.5,
+      reveal: 4.0,
+      fade: 4.1
+    };
+    if (!reduceMotion) tl.to(o, {
+      q: 1,
+      duration: T.dur,
+      ease: "none",
+      onUpdate: () => placeRideCar(o.q)
+    }, T.car);
+    if (short) tl.fromTo(el.querySelectorAll(".bless-box > *"), {
+      opacity: 0,
+      y: reduceMotion ? 0 : 10
+    }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      stagger: 0.13,
+      ease: "power2.out"
+    }, 0.3);
+    if (under) tl.call(under, null, 0.4);
+    if (reveal) tl.call(reveal, null, T.reveal);
+    tl.to(el, {
+      autoAlpha: 0,
+      duration: 0.45,
+      ease: "power1.in"
+    }, T.fade);
+  }
   const lenRef = useRef(0);
   const facingRef = useRef(1);
   const busy = useRef(false);
   const bobTween = useRef(null);
   const driveTween = useRef(null);
+  const armTw = useRef(null);
   const arriveTimer = useRef(0);
   const skipped = useRef(false);
   const cam = useRef({
@@ -4728,7 +5943,9 @@ function App() {
     const dx = b.x - a.x;
     if (Math.abs(dx) > 0.6) facingRef.current = dx > 0 ? 1 : -1;
     carRef.current.setAttribute("transform", `translate(${pt.x.toFixed(2)},${(pt.y + 8).toFixed(2)})`);
-    flipRef.current.setAttribute("transform", facingRef.current < 0 ? "scale(-1,1)" : "");
+    // front view: no mirror flip (it would swap the bride and groom); a slight lean toward the way the road turns
+    const lean = Math.max(-1, Math.min(1, dx / Math.max(0.01, Math.hypot(dx, b.y - a.y))));
+    flipRef.current.setAttribute("transform", `rotate(${(lean * 4).toFixed(2)})`);
     const rot = len * 5 % 360;
     refs.w1.current.setAttribute("transform", `translate(-33,-10) rotate(${rot})`);
     refs.w2.current.setAttribute("transform", `translate(33,-10) rotate(${rot})`);
@@ -4740,7 +5957,7 @@ function App() {
   }, []);
   const setCam = (r, instant) => {
     gsap.killTweensOf(cam.current);
-    if (instant) {
+    if (instant || reduceMotion) {
       cam.current.r = r;
       placeCar(lenRef.current);
       return;
@@ -4790,8 +6007,9 @@ function App() {
     const arm = {
       r: 0
     };
-    armApply.current = () => [refs.arm.current, refs.prevArm.current].forEach(el => el && el.setAttribute("transform", `rotate(${arm.r.toFixed(2)} 10.2 -57)`));
-    gsap.to(arm, {
+    armApply.current = () => [refs.arm.current, refs.prevArm.current].forEach(el => el && el.setAttribute("transform", `rotate(${(7 + arm.r / 2).toFixed(2)} ${el.dataset.px} ${el.dataset.py})`));
+    if (reduceMotion) armApply.current(); // rest at 7deg, no wave
+    armTw.current = reduceMotion ? null : gsap.to(arm, {
       r: -28,
       duration: 0.45,
       repeat: -1,
@@ -4801,12 +6019,21 @@ function App() {
     });
     const onResize = () => placeCar(lenRef.current);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      armTw.current && armTw.current.kill();
+    };
   }, [geo]);
+  // 2: the wave runs only while the map shows, not under the cover, an open card or the finale
+  const worldHidden = phase === "cover" || phase === "finale" || phase === "arrived" && !cardShut;
+  useEffect(() => {
+    armTw.current && armTw.current.paused(worldHidden);
+  }, [worldHidden, geo]);
 
   /* entrance of whichever panel is showing */
   useLayoutEffect(() => {
-    if (phase === "intro" && sheetRef.current) {
+    if (phase === "intro" && sheetRef.current && reduceMotion) gsap.fromTo(sheetRef.current, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }); // a fade, no slide
+    else if (phase === "intro" && sheetRef.current) {
       const el = sheetRef.current;
       gsap.fromTo(el, {
         yPercent: 100
@@ -4827,18 +6054,11 @@ function App() {
         ease: "expo.out"
       });
     }
-    if (phase === "arrived" && stopRef.current) {
+    if (phase === "arrived" && stopRef.current && reduceMotion) gsap.fromTo(stopRef.current, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }); // a fade, no flight from the pin
+    else if (phase === "arrived" && stopRef.current) {
       const el = stopRef.current;
       const card = el.querySelector(".fn");
-      const pin = pinRefs.current[stop];
-      let dx = 0,
-        dy = 0;
-      if (pin && card) {
-        const a = pin.getBoundingClientRect(),
-          b = card.getBoundingClientRect();
-        dx = a.left + a.width / 2 - (b.left + b.width / 2);
-        dy = a.top + a.height / 2 - (b.top + b.height / 2);
-      }
+      const [dx, dy] = pinDelta(card);
       const tl = gsap.timeline();
       tl.fromTo(el, {
         opacity: 0
@@ -4897,7 +6117,7 @@ function App() {
         duration: 0.5,
         ease: "expo.out"
       }, 0.6);
-      tl.fromTo([time, venue], {
+      tl.fromTo([time, venue].filter(Boolean), {
         x: -12,
         opacity: 0
       }, {
@@ -4923,7 +6143,7 @@ function App() {
     if (phase === "finale" && finaleRef.current) {
       gsap.fromTo(finaleRef.current, {
         opacity: 0,
-        y: 24
+        y: reduceMotion ? 0 : 24
       }, {
         opacity: 1,
         y: 0,
@@ -4933,15 +6153,42 @@ function App() {
       document.querySelectorAll(".petal").forEach(el => el.remove()); // the last card's shower stops at the resort
     }
   }, [phase, stop]);
+  function pinDelta(node) {
+    // from node's centre to the current stop's pin, in px
+    const pin = pinRefs.current[stop];
+    if (!pin || !node) return [0, 0];
+    const a = pin.getBoundingClientRect(),
+      b = node.getBoundingClientRect();
+    return [a.left + a.width / 2 - (b.left + b.width / 2), a.top + a.height / 2 - (b.top + b.height / 2)];
+  }
   function closeCard() {
+    if (busy.current) return; // the card is already leaving
     const el = stopRef.current;
-    const parts = el ? el.querySelectorAll(".fnWrap, .stopTag") : [];
-    if (!parts.length) return setCardShut(true);
-    gsap.to(parts, {
+    const wrap = el && el.querySelector(".fnWrap");
+    if (!wrap) return setCardShut(true);
+    el.classList.add("shutting"); // the backdrop and smoke or fireworks fade with the card
+    gsap.to(el.querySelectorAll(".stopTag"), {
       opacity: 0,
-      scale: 0.92,
-      duration: 0.25,
-      ease: "power2.in",
+      duration: 0.2,
+      ease: "power2.out"
+    });
+    gsap.killTweensOf(wrap); // a second tap on the cross restarts the flight from where the card is
+    const open = wrap.getAnimations ? wrap.getAnimations() : []; // a close during the reopen starts from where the card is
+    if (open.length) {
+      const cs = getComputedStyle(wrap),
+        m = new DOMMatrix(cs.transform);
+      gsap.set(wrap, { x: m.e, y: m.f, scale: m.a, opacity: cs.opacity });
+      open.forEach(a => a.cancel());
+    }
+    const [dx, dy] = reduceMotion ? [0, 0] : pinDelta(wrap);
+    gsap.to(wrap, {
+      x: "+=" + dx,
+      y: "+=" + dy,
+      scale: reduceMotion ? 1 : 0.4,
+      opacity: 0,
+      duration: reduceMotion ? 0.2 : 0.25,
+      ease: "power2.out",
+      // back into its pin, the one the hint names
       onComplete: () => {
         wasShut.current = true;
         setCardShut(true);
@@ -4955,15 +6202,25 @@ function App() {
     if (cardShut || !wasShut.current || phase !== "arrived" || !stopRef.current) return;
     wasShut.current = false;
     const el = stopRef.current;
-    gsap.fromTo(el.querySelectorAll(".fnWrap, .stopTag"), {
-      opacity: 0,
-      scale: 0.92
+    const wrap = el.querySelector(".fnWrap");
+    gsap.set(wrap, { x: 0, y: 0, scale: 1, opacity: 1 }); // clear the close's flight before measuring; also where the flight lands
+    const [dx, dy] = reduceMotion ? [0, 0] : pinDelta(wrap);
+    gsap.fromTo(el.querySelectorAll(".stopTag"), {
+      opacity: 0
     }, {
       opacity: 1,
-      scale: 1,
       duration: 0.4,
       ease: "expo.out"
     });
+    // WAAPI, not GSAP: its clock starts at the first painted frame, so a phone's slow first paint of the card can't skip the flight
+    // gated on getAnimations, not animate: closeCard must be able to cancel it (Chrome < 84 has only animate; the card then just appears)
+    if (wrap.getAnimations) wrap.animate([{
+      transform: `translate(${dx}px,${dy}px) scale(${reduceMotion ? 1 : 0.4})`,
+      opacity: 0
+    }, {
+      transform: "translate(0px,0px) scale(1)",
+      opacity: 1
+    }], { duration: 400, easing: "cubic-bezier(0.16,1,0.3,1)" }); // back out of its pin, like the first open (expo.out)
     const x = el.querySelector(".cardX");
     if (x) x.focus({
       preventScroll: true
@@ -4983,13 +6240,14 @@ function App() {
     if (!els.length) return cb();
     gsap.to(els, {
       opacity: 0,
-      y: 16,
+      y: reduceMotion ? 0 : 16,
       duration: 0.2,
       ease: "power2.out",
       onComplete: cb
     });
   }
   function burstAt(x, y, color) {
+    if (reduceMotion) return;
     const g = burstRef.current;
     g.setAttribute("transform", `translate(${x},${y})`);
     const dots = g.querySelectorAll("circle");
@@ -5012,8 +6270,8 @@ function App() {
   function sparkles(tl, at) {
     const stars = [...refs.sparkle.current.children];
     stars.forEach((s, k) => {
-      const x = -34 + Math.random() * 52,
-        y = -98 + Math.random() * 50;
+      const x = -30 + Math.random() * 64,
+        y = -96 + Math.random() * 46;
       tl.fromTo(s, {
         x,
         y,
@@ -5046,6 +6304,7 @@ function App() {
     const prev = refs.prevCouple.current,
       cur = refs.curCouple.current,
       both = refs.couple.current;
+    if (reduceMotion) { gsap.set(prev, { opacity: 0 }); gsap.set(cur, { opacity: 1 }); return cb(); } // a swap, no sparkles
     gsap.set(prev, {
       opacity: 1
     });
@@ -5085,6 +6344,7 @@ function App() {
   }
   function drive(to, cb) {
     if (skipped.current) return;
+    if (reduceMotion) { placeCar(to); return cb(); } // a cut, not a pan
     const from = lenRef.current;
     const dur = Math.min(3.6, Math.max(1.3, Math.abs(to - from) / 170));
     bobTween.current = gsap.to(refs.bob.current, {
@@ -5111,10 +6371,10 @@ function App() {
       }
     });
   }
-  function arrive(i) {
+  function arrive(i, again) {
     if (skipped.current) return;
     const f = FUNCS[i];
-    gsap.fromTo(refs.squash.current, {
+    if (!reduceMotion) gsap.fromTo(refs.squash.current, {
       scaleY: 0.92,
       scaleX: 1.03,
       transformOrigin: "50% 100%"
@@ -5126,14 +6386,16 @@ function App() {
     });
     setVisited(v => v.includes(i) ? v : [...v, i]);
     burstAt(f.pin.x, f.pin.y - 28, f.dot);
-    setCam(0.11);
+    // park the stop just below the top buttons (they sit lower on notched phones), not at a fixed 11%
+    const hudB = Math.max(0, ...[...document.querySelectorAll(".skip, .lang, .music")].map(e => e.getBoundingClientRect().bottom));
+    setCam(Math.max(0.11, (hudB + 70) / sceneRef.current.clientHeight));
     arriveTimer.current = setTimeout(() => {
       setCardShut(false);
       wasShut.current = false;
       setStop(i);
       setPhase("arrived");
       busy.current = false;
-    }, reduceMotion ? 0 : 1250); // the pin finishes popping up before the card opens
+    }, reduceMotion ? 0 : again ? 750 : 1250); // the pin finishes popping up before the card opens; on a revisit only the camera settles
   }
   function goTo(i) {
     if (busy.current || !geo || phase === "cover") return;
@@ -5142,30 +6404,34 @@ function App() {
       return;
     }
     busy.current = true;
+    preloadAllBgs(i);
+    const pin = pinRefs.current[i] && pinRefs.current[i].closest(".pin");
+    const again = !!pin && !pin.classList.contains("unseen"); // Back or a visited pin, read from the DOM (stale after Replay only under reduced motion, where it changes nothing)
     hidePanels(() => {
       setPhase("driving");
       setCam(0.32);
-      changeOutfit(i, () => {
+      const go = () => {
         setTint(FUNCS[i].tint);
-        drive(geo.stopLens[i], () => arrive(i));
-      });
+        drive(geo.stopLens[i], () => arrive(i, again));
+      };
+      if (again) {
+        changeOutfit(i, () => {}); // the outfit dissolves while the car drives
+        go();
+      } else changeOutfit(i, go);
     });
   }
   function openCover() {
-    if (phase !== "cover") return;
-    gsap.to(coverRef.current, {
-      opacity: 0,
-      scale: 1.04,
-      duration: 0.8,
-      ease: "power2.inOut",
-      onComplete: () => setPhase("intro")
-    });
+    if (phase !== "cover" || riding.current || skipped.current) return;
+    ride(() => coverRef.current && gsap.set(coverRef.current, {
+      opacity: 0
+    }), () => setPhase("intro"), null, true);
   }
   function start() {
     if (busy.current) return;
     busy.current = true;
     hidePanels(() => {
       setPhase("driving");
+      if (reduceMotion) return drive(geo.stopLens[0], () => arrive(0));
       const tl = gsap.timeline({
         onComplete: () => drive(geo.stopLens[0], () => arrive(0))
       });
@@ -5180,16 +6446,28 @@ function App() {
       setCam(0.3);
       drive(geo.total, () => {
         burstAt(200, 2220, "#c8a04a");
-        setStop(-2);
-        setPhase("finale");
-        busy.current = false;
+        ride(null, () => {
+          setStop(-2);
+          setPhase("finale");
+        }, () => {
+          busy.current = false;
+        });
       });
     });
   }
   function replay() {
+    if (busy.current || riding.current) return;
     skipped.current = false;
-    setVisited([]);
-    goTo(0);
+    ride(() => {
+      // under the logo page: the venue page goes and the car is back at the start of the road
+      finaleRef.current && gsap.set(finaleRef.current, {
+        opacity: 0
+      });
+      document.querySelectorAll(".petal").forEach(el => el.remove());
+      setVisited([]);
+      setTint("morning", true);
+      placeCar(0);
+    }, () => goTo(0));
   }
   function skip() {
     if (!geo || skipped.current) return;
@@ -5197,14 +6475,32 @@ function App() {
     if (driveTween.current) driveTween.current.kill();
     if (bobTween.current) bobTween.current.kill();
     clearTimeout(arriveTimer.current);
-    hidePanels(() => {
+    const toVenue = () => {
       setCam(0.3, true);
       placeCar(geo.total);
       setVisited(FUNCS.map((_, i) => i));
       setStop(-2);
       setPhase("finale");
       busy.current = false;
-    });
+    };
+    if (riding.current) { // stop the ride, or it would open the welcome sheet at its end; it fades off the venue page
+      rideTl.current.kill();
+      toVenue();
+      gsap.to(rideRef.current, {
+        autoAlpha: 0,
+        duration: 0.45,
+        ease: "power1.in",
+        onComplete: () => {
+          rideRef.current.classList.remove("on");
+          riding.current = false;
+        }
+      });
+    } else if (coverRef.current) gsap.to(coverRef.current, {
+      opacity: 0,
+      duration: 0.2,
+      ease: "power2.out",
+      onComplete: toVenue
+    });else hidePanels(toVenue);
   }
   const onPinKey = i => e => {
     if (e.key === "Enter" || e.key === " ") {
@@ -5213,6 +6509,12 @@ function App() {
     }
   };
   const f = stop >= 0 ? FUNCS[stop] : null;
+  const skipBtn = h("button", {
+    type: "button",
+    className: "skip",
+    onClick: skip,
+    "aria-label": "Skip to the venue and RSVP"
+  }, tx("Skip")); // tx: the word swap doesn't reach the cover's copy, outside #root
   return /*#__PURE__*/React.createElement("div", {
     className: "scene",
     ref: sceneRef
@@ -5252,8 +6554,9 @@ function App() {
     y: -150,
     width: 140,
     height: 113
-  }))), MAP_ART.map(a => /*#__PURE__*/React.createElement("image", {
-    key: a.src,
+  }))), MAP_ART.map((a, ai) => /*#__PURE__*/React.createElement("image", {
+    key: a.src + ai,
+    transform: a.flip ? `translate(${2 * a.x + a.w},0) scale(-1,1)` : undefined,
     mask: a.m ? `url(#artFade${a.m})` : undefined,
     href: a.src,
     x: a.x,
@@ -5264,22 +6567,48 @@ function App() {
   })), /*#__PURE__*/React.createElement("path", {
     d: ROAD_IN,
     fill: "none",
-    stroke: "#e4d3ab",
-    strokeWidth: 46,
-    strokeLinecap: "round"
+    stroke: "#d8c49a",
+    strokeWidth: ROAD_PX + 12,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    opacity: 0.55
   }), /*#__PURE__*/React.createElement("path", {
     d: ROAD_IN,
     fill: "none",
-    stroke: "#f6eed8",
-    strokeWidth: 39,
-    strokeLinecap: "round"
+    stroke: "#6b5a3e",
+    strokeWidth: ROAD_PX + 3,
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: ROAD_IN,
+    fill: "none",
+    stroke: "#cfc5b2",
+    strokeWidth: ROAD_PX,
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
   }), /*#__PURE__*/React.createElement("path", {
     d: ROAD_IN,
     fill: "none",
     stroke: "#fffaf0",
-    strokeWidth: 30,
+    strokeWidth: ROAD_PX - 7,
     strokeLinecap: "round",
-    opacity: 0.55
+    strokeLinejoin: "round",
+    opacity: 0.95
+  }), /*#__PURE__*/React.createElement("path", {
+    d: ROAD_IN,
+    fill: "none",
+    stroke: "#cfc5b2",
+    strokeWidth: ROAD_PX - 10,
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: ROAD_IN,
+    fill: "none",
+    stroke: "#c6bba6",
+    strokeWidth: ROAD_PX * 0.42,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    opacity: 0.6
   }), /*#__PURE__*/React.createElement("path", {
     ref: pathRef,
     d: ROAD_D,
@@ -5288,10 +6617,11 @@ function App() {
   }), /*#__PURE__*/React.createElement("path", {
     d: ROAD_IN,
     fill: "none",
-    stroke: "#c4a46c",
-    strokeWidth: 1.6,
-    strokeDasharray: "7 9",
-    strokeLinecap: "round"
+    stroke: "#fffaf0",
+    strokeWidth: 2.6,
+    strokeLinecap: "butt",
+    strokeLinejoin: "round",
+    strokeDasharray: "12 13"
   }), /*#__PURE__*/React.createElement("g", {
     transform: "translate(200,2222)"
   }, /*#__PURE__*/React.createElement("rect", {
@@ -5410,7 +6740,7 @@ function App() {
     ref: carRef
   }, /*#__PURE__*/React.createElement("g", {
     ref: flipRef
-  }, /*#__PURE__*/React.createElement(Car, {
+  }, /*#__PURE__*/React.createElement(CarFront, {
     look: look,
     prevLook: prevLook,
     refs: refs
@@ -5437,11 +6767,7 @@ function App() {
     className: `d ${visited.includes(i) ? "on" : ""} ${stop === i ? "cur" : ""}`
   }))), phase !== "arrived" && /*#__PURE__*/React.createElement(MusicBtn, {
     className: "inhud"
-  }), /*#__PURE__*/React.createElement("button", {
-    className: "skip",
-    onClick: skip,
-    "aria-label": "Skip to the venue and RSVP"
-  }, "Skip"), /*#__PURE__*/React.createElement(LangSwitch, {
+  }), skipBtn, /*#__PURE__*/React.createElement(LangSwitch, {
     lang: lang,
     setLang: setLang
   }))), phase === "intro" && /*#__PURE__*/React.createElement("div", {
@@ -5461,7 +6787,7 @@ function App() {
     onKeyDown: e => {
       if (e.key === "Escape" && !cardShut) closeCard();
     }
-  }, f.fx === "smoke" && /*#__PURE__*/React.createElement(Smoke, null), f.fx === "fireworks" && /*#__PURE__*/React.createElement(Fireworks, null), /*#__PURE__*/React.createElement("div", {
+  }, f.fx === "smoke" && /*#__PURE__*/React.createElement(Smoke, null), f.fx === "fireworks" && !cardShut && /*#__PURE__*/React.createElement(Fireworks, null), /*#__PURE__*/React.createElement("div", {
     className: "stopInner"
   }, /*#__PURE__*/React.createElement("p", {
     className: "stopTag",
@@ -5508,16 +6834,84 @@ function App() {
     setLang: setLang
   }), phase === "cover" && /*#__PURE__*/React.createElement(Cover, {
     onOpen: openCover,
-    coverRef: coverRef
+    coverRef: coverRef,
+    lang: lang
   }), (phase === "cover" || phase === "finale") && /*#__PURE__*/React.createElement(MusicBtn, {
     className: "float"
-  }), phase === "cover" && /*#__PURE__*/React.createElement(LangSwitch, {
-    lang: lang,
-    setLang: setLang,
-    float: true
-  }));
+  }), phase === "cover" && ReactDOM.createPortal(h("div", { // outside .scene, whose layer the ride covers
+    className: "topR"
+  }, skipBtn, h(LangSwitch, {
+    lang,
+    setLang
+  })), document.body), ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+    className: "ride",
+    ref: rideRef,
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("svg", {
+    className: "ridebg",
+    viewBox: "0 0 360 640",
+    preserveAspectRatio: "xMidYMid slice"
+  }, /*#__PURE__*/React.createElement("path", {
+    ref: ridePathRef,
+    d: "M-90,500 C10,450 80,560 180,520 S330,440 450,500",
+    fill: "none",
+    stroke: "#b8925a",
+    strokeWidth: 2.8,
+    strokeDasharray: "1 9",
+    strokeLinecap: "round"
+  }), /*#__PURE__*/React.createElement("g", {
+    ref: rideCarRef,
+    transform: "translate(-200,0)"
+  }, /*#__PURE__*/React.createElement(Car, {
+    look: look,
+    prevLook: null,
+    refs: rideRefs
+  })), /*#__PURE__*/React.createElement("g", {
+    ref: rideSideRef,
+    style: {
+      display: "none"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "ride-mid"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "logo-hl"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: "img/logo.webp",
+    alt: "",
+    width: "300",
+    height: "300"
+  })), /*#__PURE__*/React.createElement(Blessings, {
+    lang: lang
+  }))), document.body));
 }
-if (reduceMotion) gsap.globalTimeline.timeScale(6);
+/* the blessings, shown on the first ride only (Dec 12); the ride is portalled outside #root, so the Hindi comes straight from the HI map */
+function Blessings({
+  lang
+}) {
+  const e = React.createElement;
+  const hi = lang === "hi";
+  const t = s => hi && HI[s] ? HI[s] : s;
+  /* [title of respect, name, surname]; joined, each reads exactly as before */
+  const families = hi ? [[["स्व. श्री", "गोविंद नारायण", "राठी"], ["श्रीमती", "शशि बाला", "राठी"]], [["श्री", "गोपाल जी", "लड्ढा"], ["श्रीमती", "सरला देवी", "लड्ढा"]]] : [[["Lt. Shri", "Govind Narayan", "Rathi"], ["Smt.", "Shashi Bala", "Rathi"]], [["Shri", "Gopal Ji", "Ladha"], ["Smt.", "Sarla Devi", "Ladha"]]];
+  const name = ([title, first, last]) => e("p", {
+    className: "bl-n"
+  }, e("span", {
+    className: "bl-t"
+  }, title), " ", e("span", null, first), " ", e("span", null, last));
+  const side = ([his, hers]) => e("div", null, name(his), e("p", {
+    className: "bl-a"
+  }, t("and")), name(hers));
+  return e("div", {
+    className: "bless-box"
+  }, e("p", {
+    className: "bl-h"
+  }, t("With the blessings of")), e("div", {
+    className: "bl-two"
+  }, side(families[0]), e("i", {
+    className: "bl-ln",
+    "aria-hidden": "true"
+  }), side(families[1])));
+}
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 </script>
 
